@@ -400,3 +400,22 @@ test_that("end to end: real predecessor state survives upload and restore byte f
   expect_identical(a, b)
   expect_identical(unname(tools::md5sum(file.path(src, a))), unname(tools::md5sum(file.path(dest, b))))
 })
+
+test_that("the index can be read as committed at a git ref, not as checked out", {
+  skip_if(Sys.which("git") == "", "git needed")
+  repo <- withr::local_tempdir()
+  git <- function(...) system2("git", c("-C", repo, ...), stdout = TRUE, stderr = TRUE)
+  git("init", "-q")
+  git("config", "user.email", "t@example.com")
+  git("config", "user.name", "t")
+  index <- file.path(repo, "data", "state", "index")
+  state_write_index(.st_index_row("state-1-1", "archive"), file.path(index, "state-1-1.csv"))
+  git("add", ".")
+  git("commit", "-q", "-m", "one")
+  unlink(file.path(repo, "data"), recursive = TRUE)
+  # The working tree has no index at all; the ref still does.
+  expect_identical(nrow(state_read_index(index)), 0L)
+  got <- state_read_index(index, git_ref = "HEAD")
+  expect_identical(got$tag, "state-1-1")
+  expect_identical(got$bytes, 1)
+})

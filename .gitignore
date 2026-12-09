@@ -42,9 +42,12 @@ Stan/*/*
 # Scheduled-task runtime lock
 .claude/scheduled_tasks.lock
 
-# Stan fit objects (10MB+ each, regenerable from data/facts/)
-data/beliefs/fits/
-data/beliefs/fits_by_round/
+# Model state lives in GitHub releases, not git (R/state-store.R): workflows
+# restore it with scripts/state_restore.R. Only the publish accumulator
+# round_predictions_history/ stays tracked. fits/ and fits_by_round/ (Stan fit
+# objects, 10MB+ each) are covered too.
+data/beliefs/*
+!data/beliefs/round_predictions_history/
 .worktrees/
 
 # World Cup: large/regenerable artifacts. Kept out of git:

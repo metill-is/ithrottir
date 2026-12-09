@@ -120,6 +120,12 @@ jobs:
         if: steps.cache-cmdstan.outputs.cache-hit != 'true'
         run: Rscript -e 'cmdstanr::install_cmdstan(version = Sys.getenv("CMDSTAN_VERSION"), cores = 2)'
 
+      # Model state is not in git (R/state-store.R). fv2_previous_hyper() reads
+      # a cell's earlier diagnostics rows, possibly older than the newest, so
+      # restore all of them (small: one row per fit).
+      - name: Restore fit diagnostics
+        run: Rscript scripts/state_restore.R --stores diagnostics --scope all
+
       # Every sport: the script's default. A cell that fails does not stop the
       # others; the script then exits non-zero after the rest have run.
       - name: Fit every football, handball and basketball cell with R-INLA and NUTS and compare

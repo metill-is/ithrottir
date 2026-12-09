@@ -44,6 +44,12 @@ jobs:
         run: |
           Rscript -e 'install.packages("V8", type = "source", repos = c(CRAN = "https://cloud.r-project.org"))'
 
+      # Model state is not in git (R/state-store.R). The freshness checks read
+      # each cell's latest, its newest extracts, archive and diagnostics
+      # partitions; without them every cell reads 'no fit', so fail closed.
+      - name: Restore model state
+        run: Rscript scripts/state_restore.R --stores latest,extracts,archive,diagnostics --scope newest --assert health
+
       - name: Compute health snapshot
         run: Rscript scripts/07_healthcheck.R
 

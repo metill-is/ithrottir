@@ -406,15 +406,24 @@ state_extract_tarball <- function(path, beliefs_root, rel_dir) {
 #' @noRd
 state_read_index <- function(index_dir, git_ref = NULL) {
   if (!is.null(git_ref)) {
-    rel <- system2("git", c("ls-tree", "--name-only", git_ref, paste0(index_dir, "/")),
-      stdout = TRUE, stderr = TRUE
-    )
+    anchor <- index_dir
+    while (!dir.exists(anchor) && dirname(anchor) != anchor) anchor <- dirname(anchor)
+    git <- function(dir, ...) {
+      suppressWarnings(system2("git", c("-C", shQuote(dir), ...), stdout = TRUE, stderr = TRUE))
+    }
+    top <- git(anchor, "rev-parse", "--show-toplevel")
+    if (!is.null(attr(top, "status"))) stop("Not inside a git checkout: ", index_dir, call. = FALSE)
+    top <- normalizePath(top[[1]])
+    rest <- substring(index_dir, nchar(anchor) + 2L)
+    full <- if (nzchar(rest)) file.path(normalizePath(anchor), rest) else normalizePath(anchor)
+    rel_dir <- substring(full, nchar(top) + 2L)
+    rel <- git(top, "ls-tree", "--name-only", git_ref, paste0(rel_dir, "/"))
     if (!is.null(attr(rel, "status"))) {
       stop("git ls-tree failed for ", git_ref, ": ", paste(rel, collapse = " "), call. = FALSE)
     }
     rel <- rel[grepl("\\.csv$", rel)]
     texts <- lapply(rel, function(p) {
-      t <- system2("git", c("show", paste0(git_ref, ":", p)), stdout = TRUE, stderr = TRUE)
+      t <- git(top, "show", paste0(git_ref, ":", p))
       if (!is.null(attr(t, "status"))) stop("git show failed for ", p, call. = FALSE)
       paste(t, collapse = "\n")
     })

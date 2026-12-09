@@ -139,39 +139,54 @@ jobs:
         if: steps.cache-cmdstan.outputs.cache-hit != 'true'
         run: Rscript -e 'cmdstanr::install_cmdstan(version = Sys.getenv("CMDSTAN_VERSION"), cores = 2)'
 
+      # Model state (data/beliefs/ but round_predictions_history/) is not in
+      # git: it lives in GitHub releases, one asset per partition, listed by
+      # the index files under data/state/index/ (R/state-store.R). Restore the
+      # newest partition of every store per cell, which is all 03_fit.R reads,
+      # and fail closed if any of it is missing or does not hash. The index is
+      # read from main as it is NOW, not from this run's checkout: a queued
+      # run checked out main before the previous fit committed its index.
+      - name: Restore model state
+        id: restore
+        run: |
+          git fetch --no-tags --depth=1 origin main
+          Rscript scripts/state_restore.R --stores latest,extracts,archive,diagnostics --scope newest --assert fit --index-ref FETCH_HEAD
+
       - name: Fit (skips when no new games unless --force)
         env:
           FORCE_FLAG: ${{ inputs.force == true && '--force' || '' }}
           LEAGUE_FLAG: ${{ inputs.league != '' && format('--league {0}', inputs.league) || '' }}
         run: Rscript scripts/03_fit.R $FORCE_FLAG $LEAGUE_FLAG
 
-      - name: Commit if beliefs changed
+      - name: Upload changed model state to a release
         # A partially failed fit run exits non-zero (one 2DT diagnostics-gate
         # abort must not hide the targets that DID fit), but the posteriors it
         # wrote are real and are the publish input. Without always(), a red run
-        # throws away football's fit along with basketball's failure.
+        # throws away football's fit along with basketball's failure. Not after
+        # a failed restore: a half-extracted partition must never be uploaded.
+        # One new release per run that changed anything, tagged
+        # state-<run id>-<attempt>; the index file is written only once the
+        # release is published and verified.
+        if: ${{ always() && steps.restore.outcome == 'success' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: Rscript scripts/state_upload.R
+
+      - name: Commit the state index
+        # always(): the upload above may have published even though the fit
+        # step failed. Only data/state/index/ is staged; each run writes its
+        # own new <tag>.csv, so two runs never touch the same path and a plain
+        # rebase is enough.
         if: always()
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/beliefs/latest/ data/beliefs/archive/ data/beliefs/extracts/
-          # diagnostics/ is absent on skip-only fit runs (only a real fit writes it);
-          # tolerate the missing pathspec so a no-op fit doesn't fail the workflow
-          # (the failure email is the health alert channel -- keep it signal, not noise)
-          git add data/beliefs/diagnostics/ 2>/dev/null || true
+          if [ -d data/state/index ]; then git add data/state/index/; fi
           if git diff --cached --quiet; then
-            echo "No new fits"
+            echo "No new model state"
             exit 0
           fi
-          git commit -m "data: stan fit $(date -u +%Y-%m-%dT%H:%MZ)"
+          git commit -m "data: model state index $(date -u +%Y-%m-%dT%H:%MZ)"
           # Concurrent sibling workflows push to main constantly; retry the
           # fetch/rebase/push cycle instead of losing the run to a race.
-          # --prefer-ours: two fit runs in this concurrency group can fit the
-          # same cell on the same day (the queued run's checkout predates the
-          # running run's push by seconds), and both write the same
-          # fit_date=<today> partition. Run 33960811873 (2026-09-05) fitted
-          # handball's first two cells of the season and then lost the whole
-          # commit to a binary add/add conflict on football's parquets. Every
-          # path staged above is regenerated from the freshest data by the run
-          # that writes it, so the later fit is authoritative.
-          .github/scripts/push-with-retry.sh --prefer-ours
+          .github/scripts/push-with-retry.sh
