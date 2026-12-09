@@ -37,7 +37,7 @@ jobs:
           extra-packages: |
             any::devtools
             any::testthat
-            any::cmdstanr
+            github::stan-dev/cmdstanr
 
       - name: Reinstall V8 from source with bundled static libv8
         env:
@@ -49,7 +49,8 @@ jobs:
       # test in test-model-fit.R both skip ("cmdstan not installed"), so no
       # Stan model was compiled by any CI run: a broken .stan file passed green.
       # The cmdstanr R package is a Suggests entry, which `dependencies: "hard"`
-      # skips, so it is listed in extra-packages above, as fit.yml does.
+      # skips (and with it the Remotes entry), so extra-packages above names its
+      # GitHub source; it is not on CRAN, so `any::cmdstanr` cannot resolve here.
       #
       # ~/.cmdstan holds compiled objects (main.o, libtbb, the precompiled
       # header) that every model is linked against, so a cached copy is only
