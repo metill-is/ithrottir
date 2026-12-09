@@ -1,0 +1,134 @@
+Package: sports
+Title: Bayesian Forecasts for Icelandic and International Sports
+Version: 0.1.0
+Authors@R: person("Brynjólfur Gauti", "Jónsson", email = "metill@metill.is", role = c("aut", "cre"))
+Description: Pipeline for ingesting Icelandic and international sports
+    results, fitting Bayesian models with Stan and R-INLA, and publishing
+    posterior forecasts to metill.is.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Depends: R (>= 4.0)
+Imports:
+    arrow,
+    chromote,
+    cli,
+    DBI,
+    dplyr,
+    duckdb,
+    fs,
+    here,
+    httr2,
+    janitor,
+    jsonlite,
+    jsonvalidate,
+    lubridate,
+    Matrix,
+    posterior,
+    readr,
+    readxl,
+    rlang,
+    rvest,
+    stringi,
+    stringr,
+    tibble,
+    tidyr,
+    withr,
+    xml2,
+    yaml
+Suggests:
+    cmdstanr,
+    digest,
+    INLA,
+    testthat (>= 3.0.0)
+Remotes:
+    stan-dev/cmdstanr
+Additional_repositories: https://inla.r-inla-download.org/R/stable
+Config/testthat/edition: 3
+RoxygenNote: 7.3.3
+Collate:
+    'storage-schemas.R'
+    'storage.R'
+    'round-cutoff.R'
+    'config.R'
+    'model-prepare.R'
+    'publish-iceland-league.R'
+    'publish-divisions.R'
+    'extract-football-iceland.R'
+    'simulate-league-season.R'
+    'backfill-final-positions.R'
+    'backtest-pit.R'
+    'cumulative-xpts.R'
+    'derive-round.R'
+    'duckdb-views.R'
+    'publish-profile.R'
+    'publish-format.R'
+    'publish-iceland-2dt-helpers.R'
+    'extract-iceland-2dt-shared.R'
+    'extract-basketball-iceland.R'
+    'extract-handball-iceland.R'
+    'extract-iceland-read.R'
+    'extract-strength-trajectory.R'
+    'extracts-retention.R'
+    'ingest.R'
+    'federation-seasons.R'
+    'forecast-archive.R'
+    'validate-publish.R'
+    'publish-next-games.R'
+    'publish-pipeline.R'
+    'pipeline-freshness.R'
+    'health.R'
+    'health-publish.R'
+    'ingest-kki-basketball.R'
+    'ingest-hsi-handball.R'
+    'health-season.R'
+    'ih-data.R'
+    'v2-margin-total-data.R'
+    'v2-margin-total-inla.R'
+    'ih-model.R'
+    'ih-simulate.R'
+    'ih-publish.R'
+    'ih-replay.R'
+    'ingest-kki-periods.R'
+    'ingest-kki-regulation.R'
+    'ingest-ksi-football.R'
+    'ingest-log.R'
+    'model-fit.R'
+    'model-posteriors.R'
+    'model-league.R'
+    'model-v2-adapter.R'
+    'model-v2-fit.R'
+    'model-v2-reference.R'
+    'model-v2-hbbb.R'
+    'model-v2-hbbb-reference.R'
+    'model-v2-inla.R'
+    'model-v2-spec.R'
+    'nt-data.R'
+    'nt-baselines.R'
+    'nt-model.R'
+    'nt-qualifying.R'
+    'nt-euro2028.R'
+    'nt-euro2028-draw.R'
+    'nt-euro2028-publish.R'
+    'nt-score.R'
+    'nt-simulate.R'
+    'nt-stan.R'
+    'nt-wwc2027-auto.R'
+    'nt-wwc2027.R'
+    'publish-quantile-grid.R'
+    'replay.R'
+    'schedule-active.R'
+    'season-structure-2dt.R'
+    'simulate-2dt.R'
+    'simulate-cup-bracket.R'
+    'storage-validate.R'
+    'v2-margin-total-adapter.R'
+    'v2-margin-total-predict.R'
+    'wc-structure.R'
+    'wc-simulate.R'
+    'wc-publish.R'
+    'wc-accountability.R'
+    'wc-ingest.R'
+    'wc-knockout.R'
+    'wc-render-html.R'
+    'wc-schedule.R'
+    'zzz.R'

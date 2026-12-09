@@ -1,0 +1,63 @@
+# R
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+
+# Environment
+.Renviron
+
+# Derived artefacts (regenerable from Parquet)
+sports.duckdb
+sports.duckdb.wal
+
+# Testing
+.testthat/
+
+# Editor
+.DS_Store
+*.swp
+
+# Temporary
+*.tmp
+sports-backup-*/
+
+# Reel strength-trajectory export — isolated re-fit scratch (regenerable; can be large)
+data_reel/
+out/wc_strength_trajectory*.json
+
+# Stan build artefacts
+*.exe
+*.hpp
+**/*.stan.d
+Stan/*/*
+!Stan/*/*.stan
+
+# Personal Claude Code preferences (not shared)
+.claude/settings.local.json
+
+# Subagent worktrees (ephemeral)
+.claude/worktrees/
+
+# Scheduled-task runtime lock
+.claude/scheduled_tasks.lock
+
+# Stan fit objects (10MB+ each, regenerable from data/facts/)
+data/beliefs/fits/
+data/beliefs/fits_by_round/
+.worktrees/
+
+# World Cup: large/regenerable artifacts. Kept out of git:
+#   fit/  — 900MB+ Stan fit + extracted draws (regenerable via scripts/wc/fit.R)
+#   raw/  — bulk international-results CSV (re-downloaded; updates through the tournament)
+#   forecast.html — self-contained render (regenerable via wc_render_html())
+# Tracked: data/wc/structure/ (groups, FIFA Annex-C table, Icelandic names) +
+# data/publish/football/world/ (the JSON data contract metill-platform consumes).
+data/wc/fit/
+data/wc/raw/
+data/wc/forecast.html
+
+# Isolated "what-if" replay tree (data/publish_replay/2026-05-15/, etc.)
+# — produced by scripts/0Nr_replay.R --publish-to, never meant to ship
+data/publish_replay/
+

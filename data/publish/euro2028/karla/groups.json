@@ -1,0 +1,1283 @@
+{
+  "generated_at": "2026-12-07T18:47:49Z",
+  "groups": [
+    {
+      "group": "A",
+      "size": 4,
+      "slots": [
+        {
+          "slot": "QF1 winner",
+          "team": null,
+          "team_is": null,
+          "placeholder": {
+            "quarter_final": 1,
+            "role": "winner",
+            "role_is": "sigurvegari",
+            "teams": [
+              "Spain",
+              "France"
+            ],
+            "teams_is": [
+              "Spánn",
+              "Frakkland"
+            ]
+          },
+          "pot": 1,
+          "p_positions": [
+            0.9288,
+            0.0636,
+            0.0073,
+            0.0003
+          ],
+          "p_winner": 0.9288,
+          "p_second": 0.0636,
+          "p_qualify_direct": 0.9878,
+          "p_host_place": 0,
+          "p_playoff": 0.011,
+          "p_qualify": 0.9956,
+          "exp_points": 15.55
+        },
+        {
+          "slot": "Poland",
+          "team": "Poland",
+          "team_is": "Pólland",
+          "placeholder": null,
+          "pot": 3,
+          "p_positions": [
+            0.0449,
+            0.5068,
+            0.3677,
+            0.0805
+          ],
+          "p_winner": 0.0449,
+          "p_second": 0.5068,
+          "p_qualify_direct": 0.351,
+          "p_host_place": 0,
+          "p_playoff": 0.2197,
+          "p_qualify": 0.444,
+          "exp_points": 8.26
+        },
+        {
+          "slot": "Czech Republic",
+          "team": "Czech Republic",
+          "team_is": "Tékkland",
+          "placeholder": null,
+          "pot": 2,
+          "p_positions": [
+            0.0256,
+            0.3932,
+            0.4682,
+            0.113
+          ],
+          "p_winner": 0.0256,
+          "p_second": 0.3932,
+          "p_qualify_direct": 0.2492,
+          "p_host_place": 0,
+          "p_playoff": 0.3466,
+          "p_qualify": 0.3548,
+          "exp_points": 7.47
+        },
+        {
+          "slot": "Faroe Islands",
+          "team": "Faroe Islands",
+          "team_is": "Færeyjar",
+          "placeholder": null,
+          "pot": 4,
+          "p_positions": [
+            0.0008,
+            0.0363,
+            0.1568,
+            0.8062
+          ],
+          "p_winner": 0.0008,
+          "p_second": 0.0363,
+          "p_qualify_direct": 0.0064,
+          "p_host_place": 0,
+          "p_playoff": 0.0306,
+          "p_qualify": 0.0112,
+          "exp_points": 2.76
+        }
+      ]
+    },
+    {
+      "group": "B",
+      "size": 4,
+      "slots": [
+        {
+          "slot": "QF1 defeated",
+          "team": null,
+          "team_is": null,
+          "placeholder": {
+            "quarter_final": 1,
+            "role": "defeated",
+            "role_is": "taplið",
+            "teams": [
+              "Spain",
+              "France"
+            ],
+            "teams_is": [
+              "Spánn",
+              "Frakkland"
+            ]
+          },
+          "pot": 1,
+          "p_positions": [
+            0.9364,
+            0.0598,
+            0.0037,
+            0
+          ],
+          "p_winner": 0.9364,
+          "p_second": 0.0598,
+          "p_qualify_direct": 0.9947,
+          "p_host_place": 0,
+          "p_playoff": 0.0051,
+          "p_qualify": 0.9981,
+          "exp_points": 15.87
+        },
+        {
+          "slot": "Republic of Ireland",
+          "team": "Republic of Ireland",
+          "team_is": "Írland",
+          "placeholder": null,
+          "pot": 2,
+          "p_positions": [
+            0.058,
+            0.7204,
+            0.184,
+            0.0376
+          ],
+          "p_winner": 0.058,
+          "p_second": 0.7204,
+          "p_qualify_direct": 0.5462,
+          "p_host_place": 0.4057,
+          "p_playoff": 0.0004,
+          "p_qualify": 0.9522,
+          "exp_points": 9.47
+        },
+        {
+          "slot": "North Macedonia",
+          "team": "North Macedonia",
+          "team_is": "Norður-Makedónía",
+          "placeholder": null,
+          "pot": 3,
+          "p_positions": [
+            0.0052,
+            0.1732,
+            0.5552,
+            0.2664
+          ],
+          "p_winner": 0.0052,
+          "p_second": 0.1732,
+          "p_qualify_direct": 0.0785,
+          "p_host_place": 0,
+          "p_playoff": 0.0999,
+          "p_qualify": 0.0958,
+          "exp_points": 5.54
+        },
+        {
+          "slot": "Armenia",
+          "team": "Armenia",
+          "team_is": "Armenía",
+          "placeholder": null,
+          "pot": 4,
+          "p_positions": [
+            0.0006,
+            0.0465,
+            0.257,
+            0.696
+          ],
+          "p_winner": 0.0006,
+          "p_second": 0.0465,
+          "p_qualify_direct": 0.0088,
+          "p_host_place": 0,
+          "p_playoff": 0.0383,
+          "p_qualify": 0.0118,
+          "exp_points": 3.16
+        }
+      ]
+    },
+    {
+      "group": "C",
+      "size": 4,
+      "slots": [
+        {
+          "slot": "QF3 winner",
+          "team": null,
+          "team_is": null,
+          "placeholder": {
+            "quarter_final": 3,
+            "role": "winner",
+            "role_is": "sigurvegari",
+            "teams": [
+              "Netherlands",
+              "Portugal"
+            ],
+            "teams_is": [
+              "Holland",
+              "Portúgal"
+            ]
+          },
+          "pot": 1,
+          "p_positions": [
+            0.8578,
+            0.1194,
+            0.022,
+            0.0008
+          ],
+          "p_winner": 0.8578,
+          "p_second": 0.1194,
+          "p_qualify_direct": 0.9663,
+          "p_host_place": 0,
+          "p_playoff": 0.0297,
+          "p_qualify": 0.9862,
+          "exp_points": 14.58
+        },
+        {
+          "slot": "Slovenia",
+          "team": "Slovenia",
+          "team_is": "Slóvenía",
+          "placeholder": null,
+          "pot": 2,
+          "p_positions": [
+            0.0876,
+            0.4833,
+            0.3572,
+            0.072
+          ],
+          "p_winner": 0.0876,
+          "p_second": 0.4833,
+          "p_qualify_direct": 0.4036,
+          "p_host_place": 0,
+          "p_playoff": 0.2956,
+          "p_qualify": 0.5026,
+          "exp_points": 8.64
+        },
+        {
+          "slot": "Iceland",
+          "team": "Iceland",
+          "team_is": "Ísland",
+          "placeholder": null,
+          "pot": 3,
+          "p_positions": [
+            0.0532,
+            0.3587,
+            0.473,
+            0.1152
+          ],
+          "p_winner": 0.0532,
+          "p_second": 0.3587,
+          "p_qualify_direct": 0.2671,
+          "p_host_place": 0,
+          "p_playoff": 0.7156,
+          "p_qualify": 0.4472,
+          "exp_points": 7.66
+        },
+        {
+          "slot": "Bulgaria",
+          "team": "Bulgaria",
+          "team_is": "Búlgaría",
+          "placeholder": null,
+          "pot": 4,
+          "p_positions": [
+            0.0014,
+            0.0386,
+            0.1478,
+            0.8122
+          ],
+          "p_winner": 0.0014,
+          "p_second": 0.0386,
+          "p_qualify_direct": 0.0104,
+          "p_host_place": 0,
+          "p_playoff": 0.0297,
+          "p_qualify": 0.0152,
+          "exp_points": 2.87
+        }
+      ]
+    },
+    {
+      "group": "D",
+      "size": 4,
+      "slots": [
+        {
+          "slot": "QF2 defeated",
+          "team": null,
+          "team_is": null,
+          "placeholder": {
+            "quarter_final": 2,
+            "role": "defeated",
+            "role_is": "taplið",
+            "teams": [
+              "Norway",
+              "England"
+            ],
+            "teams_is": [
+              "Noregur",
+              "England"
+            ]
+          },
+          "pot": 1,
+          "p_positions": [
+            0.8442,
+            0.1316,
+            0.0221,
+            0.0022
+          ],
+          "p_winner": 0.8442,
+          "p_second": 0.1316,
+          "p_qualify_direct": 0.9594,
+          "p_host_place": 0.004,
+          "p_playoff": 0.0261,
+          "p_qualify": 0.9794,
+          "exp_points": 14.49
+        },
+        {
+          "slot": "Serbia",
+          "team": "Serbia",
+          "team_is": "Serbía",
+          "placeholder": null,
+          "pot": 2,
+          "p_positions": [
+            0.1143,
+            0.5429,
+            0.2702,
+            0.0725
+          ],
+          "p_winner": 0.1143,
+          "p_second": 0.5429,
+          "p_qualify_direct": 0.477,
+          "p_host_place": 0,
+          "p_playoff": 0.3172,
+          "p_qualify": 0.584,
+          "exp_points": 9.09
+        },
+        {
+          "slot": "Israel",
+          "team": "Israel",
+          "team_is": "Ísrael",
+          "placeholder": null,
+          "pot": 3,
+          "p_positions": [
+            0.0375,
+            0.2668,
+            0.4827,
+            0.213
+          ],
+          "p_winner": 0.0375,
+          "p_second": 0.2668,
+          "p_qualify_direct": 0.1804,
+          "p_host_place": 0,
+          "p_playoff": 0.124,
+          "p_qualify": 0.2146,
+          "exp_points": 6.74
+        },
+        {
+          "slot": "Estonia",
+          "team": "Estonia",
+          "team_is": "Eistland",
+          "placeholder": null,
+          "pot": 4,
+          "p_positions": [
+            0.004,
+            0.0587,
+            0.225,
+            0.7123
+          ],
+          "p_winner": 0.004,
+          "p_second": 0.0587,
+          "p_qualify_direct": 0.0188,
+          "p_host_place": 0,
+          "p_playoff": 0.0439,
+          "p_qualify": 0.0256,
+          "exp_points": 3.46
+        }
+      ]
+    },
+    {
+      "group": "E",
+      "size": 4,
+      "slots": [
+        {
+          "slot": "QF2 winner",
+          "team": null,
+          "team_is": null,
+          "placeholder": {
+            "quarter_final": 2,
+            "role": "winner",
+            "role_is": "sigurvegari",
+            "teams": [
+              "Norway",
+              "England"
+            ],
+            "teams_is": [
+              "Noregur",
+              "England"
+            ]
+          },
+          "pot": 1,
+          "p_positions": [
+            0.8518,
+            0.13,
+            0.017,
+            0.0012
+          ],
+          "p_winner": 0.8518,
+          "p_second": 0.13,
+          "p_qualify_direct": 0.9715,
+          "p_host_place": 0.0104,
+          "p_playoff": 0.0127,
+          "p_qualify": 0.9896,
+          "exp_points": 14.7
+        },
+        {
+          "slot": "Sweden",
+          "team": "Sweden",
+          "team_is": "Svíþjóð",
+          "placeholder": null,
+          "pot": 2,
+          "p_positions": [
+            0.1235,
+            0.615,
+            0.2183,
+            0.0432
+          ],
+          "p_winner": 0.1235,
+          "p_second": 0.615,
+          "p_qualify_direct": 0.5575,
+          "p_host_place": 0,
+          "p_playoff": 0.4425,
+          "p_qualify": 0.7302,
+          "exp_points": 9.65
+        },
+        {
+          "slot": "Romania",
+          "team": "Romania",
+          "team_is": "Rúmenía",
+          "placeholder": null,
+          "pot": 3,
+          "p_positions": [
+            0.0226,
+            0.2115,
+            0.5546,
+            0.2112
+          ],
+          "p_winner": 0.0226,
+          "p_second": 0.2115,
+          "p_qualify_direct": 0.1364,
+          "p_host_place": 0,
+          "p_playoff": 0.0978,
+          "p_qualify": 0.1658,
+          "exp_points": 6.36
+        },
+        {
+          "slot": "Belarus",
+          "team": "Belarus",
+          "team_is": "Belarús",
+          "placeholder": null,
+          "pot": 4,
+          "p_positions": [
+            0.0021,
+            0.0435,
+            0.21,
+            0.7444
+          ],
+          "p_winner": 0.0021,
+          "p_second": 0.0435,
+          "p_qualify_direct": 0.0124,
+          "p_host_place": 0,
+          "p_playoff": 0.0332,
+          "p_qualify": 0.0176,
+          "exp_points": 3.1
+        }
+      ]
+    },
+    {
+      "group": "F",
+      "size": 4,
+      "slots": [
+        {
+          "slot": "QF4 winner",
+          "team": null,
+          "team_is": null,
+          "placeholder": {
+            "quarter_final": 4,
+            "role": "winner",
+            "role_is": "sigurvegari",
+            "teams": [
+              "Belgium",
+              "Germany"
+            ],
+            "teams_is": [
+              "Belgía",
+              "Þýskaland"
+            ]
+          },
+          "pot": 1,
+          "p_positions": [
+            0.8936,
+            0.0925,
+            0.0136,
+            0.0003
+          ],
+          "p_winner": 0.8936,
+          "p_second": 0.0925,
+          "p_qualify_direct": 0.9808,
+          "p_host_place": 0,
+          "p_playoff": 0.0164,
+          "p_qualify": 0.9918,
+          "exp_points": 15.06
+        },
+        {
+          "slot": "Wales",
+          "team": "Wales",
+          "team_is": "Wales",
+          "placeholder": null,
+          "pot": 2,
+          "p_positions": [
+            0.0661,
+            0.4974,
+            0.3748,
+            0.0616
+          ],
+          "p_winner": 0.0661,
+          "p_second": 0.4974,
+          "p_qualify_direct": 0.3872,
+          "p_host_place": 0.538,
+          "p_playoff": 0.0184,
+          "p_qualify": 0.9296,
+          "exp_points": 8.55
+        },
+        {
+          "slot": "Georgia",
+          "team": "Georgia",
+          "team_is": "Georgía",
+          "placeholder": null,
+          "pot": 3,
+          "p_positions": [
+            0.0398,
+            0.3786,
+            0.479,
+            0.1026
+          ],
+          "p_winner": 0.0398,
+          "p_second": 0.3786,
+          "p_qualify_direct": 0.2636,
+          "p_host_place": 0,
+          "p_playoff": 0.1549,
+          "p_qualify": 0.3124,
+          "exp_points": 7.67
+        },
+        {
+          "slot": "Cyprus",
+          "team": "Cyprus",
+          "team_is": "Kýpur",
+          "placeholder": null,
+          "pot": 4,
+          "p_positions": [
+            0.0005,
+            0.0314,
+            0.1326,
+            0.8355
+          ],
+          "p_winner": 0.0005,
+          "p_second": 0.0314,
+          "p_qualify_direct": 0.0062,
+          "p_host_place": 0,
+          "p_playoff": 0.0257,
+          "p_qualify": 0.0085,
+          "exp_points": 2.6
+        }
+      ]
+    },
+    {
+      "group": "G",
+      "size": 5,
+      "slots": [
+        {
+          "slot": "QF3 defeated",
+          "team": null,
+          "team_is": null,
+          "placeholder": {
+            "quarter_final": 3,
+            "role": "defeated",
+            "role_is": "taplið",
+            "teams": [
+              "Netherlands",
+              "Portugal"
+            ],
+            "teams_is": [
+              "Holland",
+              "Portúgal"
+            ]
+          },
+          "pot": 1,
+          "p_positions": [
+            0.9274,
+            0.068,
+            0.0042,
+            0.0004,
+            0
+          ],
+          "p_winner": 0.9274,
+          "p_second": 0.068,
+          "p_qualify_direct": 0.9866,
+          "p_host_place": 0,
+          "p_playoff": 0.012,
+          "p_qualify": 0.995,
+          "exp_points": 20.79
+        },
+        {
+          "slot": "Northern Ireland",
+          "team": "Northern Ireland",
+          "team_is": "Norður-Írland",
+          "placeholder": null,
+          "pot": 2,
+          "p_positions": [
+            0.0643,
+            0.6491,
+            0.203,
+            0.0659,
+            0.0177
+          ],
+          "p_winner": 0.0643,
+          "p_second": 0.6491,
+          "p_qualify_direct": 0.4302,
+          "p_host_place": 0,
+          "p_playoff": 0.5698,
+          "p_qualify": 0.5878,
+          "exp_points": 13.43
+        },
+        {
+          "slot": "Montenegro",
+          "team": "Montenegro",
+          "team_is": "Svartfjallaland",
+          "placeholder": null,
+          "pot": 3,
+          "p_positions": [
+            0.0065,
+            0.1814,
+            0.4256,
+            0.252,
+            0.1346
+          ],
+          "p_winner": 0.0065,
+          "p_second": 0.1814,
+          "p_qualify_direct": 0.0683,
+          "p_host_place": 0,
+          "p_playoff": 0.9313,
+          "p_qualify": 0.1404,
+          "exp_points": 9.3
+        },
+        {
+          "slot": "Luxembourg",
+          "team": "Luxembourg",
+          "team_is": "Lúxemborg",
+          "placeholder": null,
+          "pot": 4,
+          "p_positions": [
+            0.0013,
+            0.0645,
+            0.218,
+            0.3694,
+            0.3468
+          ],
+          "p_winner": 0.0013,
+          "p_second": 0.0645,
+          "p_qualify_direct": 0.0168,
+          "p_host_place": 0,
+          "p_playoff": 0.049,
+          "p_qualify": 0.0213,
+          "exp_points": 6.78
+        },
+        {
+          "slot": "Lithuania",
+          "team": "Lithuania",
+          "team_is": "Litháen",
+          "placeholder": null,
+          "pot": 5,
+          "p_positions": [
+            0.0006,
+            0.037,
+            0.1492,
+            0.3123,
+            0.501
+          ],
+          "p_winner": 0.0006,
+          "p_second": 0.037,
+          "p_qualify_direct": 0.0081,
+          "p_host_place": 0,
+          "p_playoff": 0.0295,
+          "p_qualify": 0.011,
+          "exp_points": 5.71
+        }
+      ]
+    },
+    {
+      "group": "H",
+      "size": 5,
+      "slots": [
+        {
+          "slot": "Greece",
+          "team": "Greece",
+          "team_is": "Grikkland",
+          "placeholder": null,
+          "pot": 1,
+          "p_positions": [
+            0.4537,
+            0.3078,
+            0.2047,
+            0.0338,
+            0
+          ],
+          "p_winner": 0.4537,
+          "p_second": 0.3078,
+          "p_qualify_direct": 0.6849,
+          "p_host_place": 0,
+          "p_playoff": 0.1928,
+          "p_qualify": 0.7616,
+          "exp_points": 16.71
+        },
+        {
+          "slot": "Hungary",
+          "team": "Hungary",
+          "team_is": "Ungverjaland",
+          "placeholder": null,
+          "pot": 2,
+          "p_positions": [
+            0.289,
+            0.3316,
+            0.3218,
+            0.0572,
+            0.0006
+          ],
+          "p_winner": 0.289,
+          "p_second": 0.3316,
+          "p_qualify_direct": 0.5243,
+          "p_host_place": 0,
+          "p_playoff": 0.1529,
+          "p_qualify": 0.5748,
+          "exp_points": 15.37
+        },
+        {
+          "slot": "Ukraine",
+          "team": "Ukraine",
+          "team_is": "Úkraína",
+          "placeholder": null,
+          "pot": 3,
+          "p_positions": [
+            0.2493,
+            0.326,
+            0.349,
+            0.0754,
+            0.0004
+          ],
+          "p_winner": 0.2493,
+          "p_second": 0.326,
+          "p_qualify_direct": 0.4787,
+          "p_host_place": 0,
+          "p_playoff": 0.1605,
+          "p_qualify": 0.5287,
+          "exp_points": 15
+        },
+        {
+          "slot": "Kazakhstan",
+          "team": "Kazakhstan",
+          "team_is": "Kasakstan",
+          "placeholder": null,
+          "pot": 4,
+          "p_positions": [
+            0.008,
+            0.0348,
+            0.124,
+            0.8058,
+            0.0274
+          ],
+          "p_winner": 0.008,
+          "p_second": 0.0348,
+          "p_qualify_direct": 0.02,
+          "p_host_place": 0,
+          "p_playoff": 0.0227,
+          "p_qualify": 0.0227,
+          "exp_points": 8.32
+        },
+        {
+          "slot": "Liechtenstein",
+          "team": "Liechtenstein",
+          "team_is": "Liechtenstein",
+          "placeholder": null,
+          "pot": 5,
+          "p_positions": [
+            0,
+            0,
+            0.0006,
+            0.0279,
+            0.9716
+          ],
+          "p_winner": 0,
+          "p_second": 0,
+          "p_qualify_direct": 0,
+          "p_host_place": 0,
+          "p_playoff": 0,
+          "p_qualify": 0,
+          "exp_points": 1.16
+        }
+      ]
+    },
+    {
+      "group": "I",
+      "size": 5,
+      "slots": [
+        {
+          "slot": "QF4 defeated",
+          "team": null,
+          "team_is": null,
+          "placeholder": {
+            "quarter_final": 4,
+            "role": "defeated",
+            "role_is": "taplið",
+            "teams": [
+              "Belgium",
+              "Germany"
+            ],
+            "teams_is": [
+              "Belgía",
+              "Þýskaland"
+            ]
+          },
+          "pot": 1,
+          "p_positions": [
+            0.8136,
+            0.1572,
+            0.0287,
+            0.0005,
+            0
+          ],
+          "p_winner": 0.8136,
+          "p_second": 0.1572,
+          "p_qualify_direct": 0.962,
+          "p_host_place": 0,
+          "p_playoff": 0.0323,
+          "p_qualify": 0.9823,
+          "exp_points": 20.39
+        },
+        {
+          "slot": "Turkey",
+          "team": "Turkey",
+          "team_is": "Tyrkland",
+          "placeholder": null,
+          "pot": 2,
+          "p_positions": [
+            0.142,
+            0.5734,
+            0.2646,
+            0.02,
+            0
+          ],
+          "p_winner": 0.142,
+          "p_second": 0.5734,
+          "p_qualify_direct": 0.5844,
+          "p_host_place": 0,
+          "p_playoff": 0.2603,
+          "p_qualify": 0.6906,
+          "exp_points": 15.87
+        },
+        {
+          "slot": "Slovakia",
+          "team": "Slovakia",
+          "team_is": "Slóvakía",
+          "placeholder": null,
+          "pot": 3,
+          "p_positions": [
+            0.0442,
+            0.2586,
+            0.6164,
+            0.0807,
+            0.0002
+          ],
+          "p_winner": 0.0442,
+          "p_second": 0.2586,
+          "p_qualify_direct": 0.2193,
+          "p_host_place": 0,
+          "p_playoff": 0.708,
+          "p_qualify": 0.3886,
+          "exp_points": 13.31
+        },
+        {
+          "slot": "Azerbaijan",
+          "team": "Azerbaijan",
+          "team_is": "Aserbaídsjan",
+          "placeholder": null,
+          "pot": 5,
+          "p_positions": [
+            0.0003,
+            0.0108,
+            0.0902,
+            0.8776,
+            0.0211
+          ],
+          "p_winner": 0.0003,
+          "p_second": 0.0108,
+          "p_qualify_direct": 0.0027,
+          "p_host_place": 0,
+          "p_playoff": 0.0084,
+          "p_qualify": 0.0037,
+          "exp_points": 7.25
+        },
+        {
+          "slot": "San Marino",
+          "team": "San Marino",
+          "team_is": "San Marínó",
+          "placeholder": null,
+          "pot": 4,
+          "p_positions": [
+            0,
+            0,
+            0.0001,
+            0.0212,
+            0.9786
+          ],
+          "p_winner": 0,
+          "p_second": 0,
+          "p_qualify_direct": 0,
+          "p_host_place": 0,
+          "p_playoff": 0,
+          "p_qualify": 0,
+          "exp_points": 0.78
+        }
+      ]
+    },
+    {
+      "group": "J",
+      "size": 5,
+      "slots": [
+        {
+          "slot": "Switzerland",
+          "team": "Switzerland",
+          "team_is": "Sviss",
+          "placeholder": null,
+          "pot": 2,
+          "p_positions": [
+            0.5491,
+            0.3577,
+            0.0923,
+            0.0008,
+            0.0001
+          ],
+          "p_winner": 0.5491,
+          "p_second": 0.3577,
+          "p_qualify_direct": 0.8696,
+          "p_host_place": 0,
+          "p_playoff": 0.1304,
+          "p_qualify": 0.9486,
+          "exp_points": 18.37
+        },
+        {
+          "slot": "Scotland",
+          "team": "Scotland",
+          "team_is": "Skotland",
+          "placeholder": null,
+          "pot": 3,
+          "p_positions": [
+            0.0545,
+            0.1883,
+            0.696,
+            0.0526,
+            0.0086
+          ],
+          "p_winner": 0.0545,
+          "p_second": 0.1883,
+          "p_qualify_direct": 0.1958,
+          "p_host_place": 0.7058,
+          "p_playoff": 0.0003,
+          "p_qualify": 0.9018,
+          "exp_points": 12.75
+        },
+        {
+          "slot": "Denmark",
+          "team": "Denmark",
+          "team_is": "Danmörk",
+          "placeholder": null,
+          "pot": 1,
+          "p_positions": [
+            0.3962,
+            0.452,
+            0.1482,
+            0.0036,
+            0.0001
+          ],
+          "p_winner": 0.3962,
+          "p_second": 0.452,
+          "p_qualify_direct": 0.7889,
+          "p_host_place": 0,
+          "p_playoff": 0.1574,
+          "p_qualify": 0.8787,
+          "exp_points": 17.42
+        },
+        {
+          "slot": "Malta",
+          "team": "Malta",
+          "team_is": "Malta",
+          "placeholder": null,
+          "pot": 5,
+          "p_positions": [
+            0,
+            0.0008,
+            0.0265,
+            0.4348,
+            0.538
+          ],
+          "p_winner": 0,
+          "p_second": 0.0008,
+          "p_qualify_direct": 0.0002,
+          "p_host_place": 0,
+          "p_playoff": 0.747,
+          "p_qualify": 0.0152,
+          "exp_points": 3.89
+        },
+        {
+          "slot": "Latvia",
+          "team": "Latvia",
+          "team_is": "Lettland",
+          "placeholder": null,
+          "pot": 4,
+          "p_positions": [
+            0.0003,
+            0.0012,
+            0.037,
+            0.5082,
+            0.4532
+          ],
+          "p_winner": 0.0003,
+          "p_second": 0.0012,
+          "p_qualify_direct": 0.0005,
+          "p_host_place": 0,
+          "p_playoff": 0.0009,
+          "p_qualify": 0.0007,
+          "exp_points": 4.36
+        }
+      ]
+    },
+    {
+      "group": "K",
+      "size": 5,
+      "slots": [
+        {
+          "slot": "Italy",
+          "team": "Italy",
+          "team_is": "Ítalía",
+          "placeholder": null,
+          "pot": 1,
+          "p_positions": [
+            0.8048,
+            0.1404,
+            0.043,
+            0.0118,
+            0.0001
+          ],
+          "p_winner": 0.8048,
+          "p_second": 0.1404,
+          "p_qualify_direct": 0.8974,
+          "p_host_place": 0,
+          "p_playoff": 0.0762,
+          "p_qualify": 0.9409,
+          "exp_points": 18.65
+        },
+        {
+          "slot": "Albania",
+          "team": "Albania",
+          "team_is": "Albanía",
+          "placeholder": null,
+          "pot": 3,
+          "p_positions": [
+            0.0602,
+            0.2714,
+            0.318,
+            0.3292,
+            0.0212
+          ],
+          "p_winner": 0.0602,
+          "p_second": 0.2714,
+          "p_qualify_direct": 0.1763,
+          "p_host_place": 0,
+          "p_playoff": 0.8202,
+          "p_qualify": 0.3141,
+          "exp_points": 11.37
+        },
+        {
+          "slot": "Bosnia and Herzegovina",
+          "team": "Bosnia and Herzegovina",
+          "team_is": "Bosnía og Hersegóvína",
+          "placeholder": null,
+          "pot": 2,
+          "p_positions": [
+            0.0756,
+            0.3198,
+            0.3117,
+            0.2758,
+            0.0171
+          ],
+          "p_winner": 0.0756,
+          "p_second": 0.3198,
+          "p_qualify_direct": 0.2206,
+          "p_host_place": 0,
+          "p_playoff": 0.3026,
+          "p_qualify": 0.2904,
+          "exp_points": 11.94
+        },
+        {
+          "slot": "Finland",
+          "team": "Finland",
+          "team_is": "Finnland",
+          "placeholder": null,
+          "pot": 4,
+          "p_positions": [
+            0.0594,
+            0.2672,
+            0.3184,
+            0.3306,
+            0.0244
+          ],
+          "p_winner": 0.0594,
+          "p_second": 0.2672,
+          "p_qualify_direct": 0.1699,
+          "p_host_place": 0,
+          "p_playoff": 0.1567,
+          "p_qualify": 0.2155,
+          "exp_points": 11.3
+        },
+        {
+          "slot": "Andorra",
+          "team": "Andorra",
+          "team_is": "Andorra",
+          "placeholder": null,
+          "pot": 5,
+          "p_positions": [
+            0,
+            0.0013,
+            0.0088,
+            0.0527,
+            0.9372
+          ],
+          "p_winner": 0,
+          "p_second": 0.0013,
+          "p_qualify_direct": 0,
+          "p_host_place": 0,
+          "p_playoff": 0.0012,
+          "p_qualify": 0,
+          "exp_points": 2.49
+        }
+      ]
+    },
+    {
+      "group": "L",
+      "size": 5,
+      "slots": [
+        {
+          "slot": "Austria",
+          "team": "Austria",
+          "team_is": "Austurríki",
+          "placeholder": null,
+          "pot": 2,
+          "p_positions": [
+            0.4818,
+            0.3824,
+            0.1328,
+            0.0029,
+            0
+          ],
+          "p_winner": 0.4818,
+          "p_second": 0.3824,
+          "p_qualify_direct": 0.8259,
+          "p_host_place": 0,
+          "p_playoff": 0.1741,
+          "p_qualify": 0.8966,
+          "exp_points": 18.05
+        },
+        {
+          "slot": "Croatia",
+          "team": "Croatia",
+          "team_is": "Króatía",
+          "placeholder": null,
+          "pot": 1,
+          "p_positions": [
+            0.4403,
+            0.4072,
+            0.1505,
+            0.002,
+            0
+          ],
+          "p_winner": 0.4403,
+          "p_second": 0.4072,
+          "p_qualify_direct": 0.8016,
+          "p_host_place": 0,
+          "p_playoff": 0.1161,
+          "p_qualify": 0.8568,
+          "exp_points": 17.78
+        },
+        {
+          "slot": "Kosovo",
+          "team": "Kosovo",
+          "team_is": "Kósovó",
+          "placeholder": null,
+          "pot": 3,
+          "p_positions": [
+            0.0776,
+            0.208,
+            0.6728,
+            0.0398,
+            0.0019
+          ],
+          "p_winner": 0.0776,
+          "p_second": 0.208,
+          "p_qualify_direct": 0.2445,
+          "p_host_place": 0,
+          "p_playoff": 0.1008,
+          "p_qualify": 0.267,
+          "exp_points": 13.55
+        },
+        {
+          "slot": "Moldova",
+          "team": "Moldova",
+          "team_is": "Moldóva",
+          "placeholder": null,
+          "pot": 4,
+          "p_positions": [
+            0.0001,
+            0.0022,
+            0.0403,
+            0.7468,
+            0.2105
+          ],
+          "p_winner": 0.0001,
+          "p_second": 0.0022,
+          "p_qualify_direct": 0.001,
+          "p_host_place": 0,
+          "p_playoff": 0.0014,
+          "p_qualify": 0.001,
+          "exp_points": 5.33
+        },
+        {
+          "slot": "Gibraltar",
+          "team": "Gibraltar",
+          "team_is": "Gíbraltar",
+          "placeholder": null,
+          "pot": 5,
+          "p_positions": [
+            0,
+            0.0002,
+            0.0036,
+            0.2086,
+            0.7876
+          ],
+          "p_winner": 0,
+          "p_second": 0.0002,
+          "p_qualify_direct": 0.0002,
+          "p_host_place": 0,
+          "p_playoff": 0.0001,
+          "p_qualify": 0.0001,
+          "exp_points": 2.34
+        }
+      ]
+    }
+  ]
+}

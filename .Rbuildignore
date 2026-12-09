@@ -1,0 +1,15 @@
+^\.github$
+^\.vscode$
+^scripts$
+^Stan$
+^data$
+^config$
+^research$
+^sports\.Rproj$
+^\.Rproj\.user$
+^\.Renviron$
+^CLAUDE\.md$
+^README\.md$
+^sports\.duckdb.*$
+^\.claude$
+^sports-backup-.*$

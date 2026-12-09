@@ -1,0 +1,35 @@
+{
+  "tournament": "EM 2028",
+  "stage": "qualifying",
+  "stage_is": "undankeppni",
+  "sport": "football",
+  "country": "europe",
+  "sex": "male",
+  "generated_at": "2026-12-07T18:47:49Z",
+  "draw_date": "2026-12-06",
+  "n_teams": 54,
+  "n_groups": 12,
+  "n_places": 24,
+  "n_sims": 20000,
+  "seed": 2028,
+  "fixtures": "generated",
+  "fit": {
+    "cutoff": "2026-11-18",
+    "last_match": "2026-11-17",
+    "martj42_commit": "ca84241bb3eed854a1956a2fab442fe4daad40dd",
+    "n_draws": 2000
+  },
+  "article_15d": {
+    "reading": "repeat",
+    "ruled": false,
+    "note": "moot, not ruled",
+    "p_any_position_differs": 0,
+    "p_direct_differs": 0,
+    "p_field_differs": 0
+  },
+  "host_places": {
+    "p_none": 0.0368,
+    "p_one": 0.2624,
+    "p_two": 0.7008
+  }
+}

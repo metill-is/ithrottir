@@ -1,0 +1,400 @@
+{
+  "generated_at": "2026-12-08T23:02:59Z",
+  "overall": "OK",
+  "n_fail": 0,
+  "n_warn": 0,
+  "checks": [
+    {
+      "check": "fit_freshness",
+      "scope": "basketball_iceland male",
+      "status": "OK",
+      "value": "2d old, current with results",
+      "threshold": "<= 2d"
+    },
+    {
+      "check": "fit_freshness",
+      "scope": "basketball_iceland female",
+      "status": "OK",
+      "value": "0d old, current with results",
+      "threshold": "<= 2d"
+    },
+    {
+      "check": "fit_freshness",
+      "scope": "handball_iceland male",
+      "status": "OK",
+      "value": "0d old, current with results",
+      "threshold": "<= 2d"
+    },
+    {
+      "check": "fit_freshness",
+      "scope": "handball_iceland female",
+      "status": "OK",
+      "value": "12d old, current with results",
+      "threshold": "<= 2d"
+    },
+    {
+      "check": "fit_freshness",
+      "scope": "football_iceland male",
+      "status": "PAUSED",
+      "value": "no upcoming games",
+      "threshold": "n/a"
+    },
+    {
+      "check": "fit_freshness",
+      "scope": "football_iceland female",
+      "status": "PAUSED",
+      "value": "no upcoming games",
+      "threshold": "n/a"
+    },
+    {
+      "check": "divergence_drift",
+      "scope": "basketball/iceland/female",
+      "status": "OK",
+      "value": "0.000%",
+      "threshold": "< 0.5%"
+    },
+    {
+      "check": "rhat_drift",
+      "scope": "basketball/iceland/female",
+      "status": "OK",
+      "value": "1.009",
+      "threshold": "< 1.020"
+    },
+    {
+      "check": "divergence_drift",
+      "scope": "basketball/iceland/male",
+      "status": "OK",
+      "value": "0.000%",
+      "threshold": "< 0.5%"
+    },
+    {
+      "check": "rhat_drift",
+      "scope": "basketball/iceland/male",
+      "status": "OK",
+      "value": "1.009",
+      "threshold": "< 1.020"
+    },
+    {
+      "check": "divergence_drift",
+      "scope": "football/iceland/female",
+      "status": "PAUSED",
+      "value": "0.000%; fit paused (no upcoming games)",
+      "threshold": "< 0.5%"
+    },
+    {
+      "check": "rhat_drift",
+      "scope": "football/iceland/female",
+      "status": "PAUSED",
+      "value": "1.012; fit paused (no upcoming games)",
+      "threshold": "< 1.020"
+    },
+    {
+      "check": "divergence_drift",
+      "scope": "football/iceland/male",
+      "status": "PAUSED",
+      "value": "0.100%; fit paused (no upcoming games)",
+      "threshold": "< 0.5%"
+    },
+    {
+      "check": "rhat_drift",
+      "scope": "football/iceland/male",
+      "status": "PAUSED",
+      "value": "1.013; fit paused (no upcoming games)",
+      "threshold": "< 1.020"
+    },
+    {
+      "check": "divergence_drift",
+      "scope": "handball/iceland/female",
+      "status": "OK",
+      "value": "0.000%",
+      "threshold": "< 0.5%"
+    },
+    {
+      "check": "rhat_drift",
+      "scope": "handball/iceland/female",
+      "status": "OK",
+      "value": "1.009",
+      "threshold": "< 1.020"
+    },
+    {
+      "check": "divergence_drift",
+      "scope": "handball/iceland/male",
+      "status": "OK",
+      "value": "0.000%",
+      "threshold": "< 0.5%"
+    },
+    {
+      "check": "rhat_drift",
+      "scope": "handball/iceland/male",
+      "status": "OK",
+      "value": "1.010",
+      "threshold": "< 1.020"
+    },
+    {
+      "check": "engine_reference",
+      "scope": "football/iceland/male",
+      "status": "OK",
+      "value": "2026-12-07: mean |p_INLA - p_NUTS| = 0.0030 over 528 fixtures (off-season pairings); NUTS 5 divergences, Rhat 1.015 (hyperparameters and states); INLA mode status 0",
+      "threshold": "<= 0.01; NUTS divergences < 0.5%, Rhat <= 1.02; INLA mode found and gate passed"
+    },
+    {
+      "check": "engine_reference",
+      "scope": "football/iceland/female",
+      "status": "OK",
+      "value": "2026-12-07: mean |p_INLA - p_NUTS| = 0.0029 over 312 fixtures (off-season pairings); NUTS 0 divergences, Rhat 1.002 (hyperparameters and states); INLA mode status 0",
+      "threshold": "<= 0.01; NUTS divergences < 0.5%, Rhat <= 1.02; INLA mode found and gate passed"
+    },
+    {
+      "check": "engine_reference",
+      "scope": "handball/iceland/male",
+      "status": "OK",
+      "value": "2026-12-07: mean |p_INLA - p_NUTS| = 0.0019 (result), 0.0038 (spread line), 0.0022 (total line); largest at one fixture 0.0087, 0.0094, 0.0068 over 25 fixtures (upcoming); NUTS 0 divergences, Rhat 1.003 (forecasts); INLA mode status 0",
+      "threshold": "mean: result <= 0.01, spread and total lines <= 0.025; one fixture: result <= 0.04, lines <= 0.075; NUTS divergences < 0.5%, Rhat <= 1.02; INLA mode found and gate passed"
+    },
+    {
+      "check": "engine_reference",
+      "scope": "handball/iceland/female",
+      "status": "OK",
+      "value": "2026-12-07: mean |p_INLA - p_NUTS| = 0.0022 (result), 0.0043 (spread line), 0.0051 (total line); largest at one fixture 0.0102, 0.0123, 0.0157 over 18 fixtures (upcoming); NUTS 0 divergences, Rhat 1.002 (forecasts); INLA mode status 0",
+      "threshold": "mean: result <= 0.01, spread and total lines <= 0.025; one fixture: result <= 0.04, lines <= 0.075; NUTS divergences < 0.5%, Rhat <= 1.02; INLA mode found and gate passed"
+    },
+    {
+      "check": "engine_reference",
+      "scope": "basketball/iceland/male",
+      "status": "OK",
+      "value": "2026-12-07: mean |p_INLA - p_NUTS| = 0.0015 (result), 0.0028 (spread line), 0.0050 (total line); largest at one fixture 0.0074, 0.0079, 0.0134 over 24 fixtures (upcoming); NUTS 0 divergences, Rhat 1.005 (forecasts); INLA mode status 0",
+      "threshold": "mean: result <= 0.01, spread and total lines <= 0.025; one fixture: result <= 0.04, lines <= 0.075; NUTS divergences < 0.5%, Rhat <= 1.02; INLA mode found and gate passed"
+    },
+    {
+      "check": "engine_reference",
+      "scope": "basketball/iceland/female",
+      "status": "OK",
+      "value": "2026-12-07: mean |p_INLA - p_NUTS| = 0.0019 (result), 0.0038 (spread line), 0.0021 (total line); largest at one fixture 0.0088, 0.0106, 0.0065 over 17 fixtures (upcoming); NUTS 0 divergences, Rhat 1.004 (forecasts); INLA mode status 0",
+      "threshold": "mean: result <= 0.01, spread and total lines <= 0.025; one fixture: result <= 0.04, lines <= 0.075; NUTS divergences < 0.5%, Rhat <= 1.02; INLA mode found and gate passed"
+    },
+    {
+      "check": "publish_freshness",
+      "scope": "basketball_iceland male BD",
+      "status": "OK",
+      "value": "5h old; 10 artefact(s)",
+      "threshold": "36h"
+    },
+    {
+      "check": "publish_freshness",
+      "scope": "basketball_iceland male 1D",
+      "status": "OK",
+      "value": "5h old; 10 artefact(s)",
+      "threshold": "36h"
+    },
+    {
+      "check": "publish_freshness",
+      "scope": "basketball_iceland female BD",
+      "status": "OK",
+      "value": "5h old; 10 artefact(s)",
+      "threshold": "36h"
+    },
+    {
+      "check": "publish_freshness",
+      "scope": "basketball_iceland female 1D",
+      "status": "OK",
+      "value": "5h old; 10 artefact(s)",
+      "threshold": "36h"
+    },
+    {
+      "check": "publish_freshness",
+      "scope": "handball_iceland male OD",
+      "status": "OK",
+      "value": "5h old; 10 artefact(s)",
+      "threshold": "36h"
+    },
+    {
+      "check": "publish_freshness",
+      "scope": "handball_iceland male G66",
+      "status": "OK",
+      "value": "5h old; 10 artefact(s)",
+      "threshold": "36h"
+    },
+    {
+      "check": "publish_freshness",
+      "scope": "handball_iceland female OD",
+      "status": "OK",
+      "value": "5h old; 10 artefact(s)",
+      "threshold": "36h"
+    },
+    {
+      "check": "publish_freshness",
+      "scope": "handball_iceland female G66",
+      "status": "OK",
+      "value": "5h old; 10 artefact(s)",
+      "threshold": "36h"
+    },
+    {
+      "check": "publish_freshness",
+      "scope": "football_iceland male BD",
+      "status": "PAUSED",
+      "value": "no upcoming games (off-season)",
+      "threshold": "36h"
+    },
+    {
+      "check": "publish_freshness",
+      "scope": "football_iceland male LD1",
+      "status": "PAUSED",
+      "value": "no upcoming games (off-season)",
+      "threshold": "36h"
+    },
+    {
+      "check": "publish_freshness",
+      "scope": "football_iceland male LD2",
+      "status": "PAUSED",
+      "value": "no upcoming games (off-season)",
+      "threshold": "36h"
+    },
+    {
+      "check": "publish_freshness",
+      "scope": "football_iceland male LD3",
+      "status": "PAUSED",
+      "value": "no upcoming games (off-season)",
+      "threshold": "36h"
+    },
+    {
+      "check": "publish_freshness",
+      "scope": "football_iceland male CUP",
+      "status": "PAUSED",
+      "value": "no upcoming games (off-season)",
+      "threshold": "36h"
+    },
+    {
+      "check": "publish_freshness",
+      "scope": "football_iceland female BD",
+      "status": "PAUSED",
+      "value": "no upcoming games (off-season)",
+      "threshold": "36h"
+    },
+    {
+      "check": "publish_freshness",
+      "scope": "football_iceland female LD1",
+      "status": "PAUSED",
+      "value": "no upcoming games (off-season)",
+      "threshold": "36h"
+    },
+    {
+      "check": "publish_freshness",
+      "scope": "football_iceland female LD2",
+      "status": "PAUSED",
+      "value": "no upcoming games (off-season)",
+      "threshold": "36h"
+    },
+    {
+      "check": "publish_freshness",
+      "scope": "football_iceland female CUP",
+      "status": "PAUSED",
+      "value": "no upcoming games (off-season)",
+      "threshold": "36h"
+    },
+    {
+      "check": "season_resolution",
+      "scope": "kki",
+      "status": "OK",
+      "value": "season 2027 resolves for every division",
+      "threshold": "no gaps"
+    },
+    {
+      "check": "season_resolution",
+      "scope": "hsi male cup",
+      "status": "PAUSED",
+      "value": "no resolvable id for season 2027 (federation-deferred cup/playoffs; created later in the season)",
+      "threshold": "deferred ok"
+    },
+    {
+      "check": "season_resolution",
+      "scope": "hsi male playoffs",
+      "status": "PAUSED",
+      "value": "no resolvable id for season 2027 (federation-deferred cup/playoffs; created later in the season)",
+      "threshold": "deferred ok"
+    },
+    {
+      "check": "season_resolution",
+      "scope": "hsi female playoffs",
+      "status": "PAUSED",
+      "value": "no resolvable id for season 2027 (federation-deferred cup/playoffs; created later in the season)",
+      "threshold": "deferred ok"
+    },
+    {
+      "check": "publish_format",
+      "scope": "basketball_iceland male BD",
+      "status": "OK",
+      "value": "n_rounds=22 (config), 12 teams",
+      "threshold": "config agreement"
+    },
+    {
+      "check": "publish_format",
+      "scope": "basketball_iceland male 1D",
+      "status": "OK",
+      "value": "n_rounds=22 (config), 12 teams",
+      "threshold": "config agreement"
+    },
+    {
+      "check": "publish_format",
+      "scope": "basketball_iceland female BD",
+      "status": "OK",
+      "value": "n_rounds=18 (config), 10 teams",
+      "threshold": "config agreement"
+    },
+    {
+      "check": "publish_format",
+      "scope": "handball_iceland male OD",
+      "status": "OK",
+      "value": "n_rounds=22 (config), 12 teams",
+      "threshold": "config agreement"
+    },
+    {
+      "check": "publish_format",
+      "scope": "handball_iceland male G66",
+      "status": "OK",
+      "value": "n_rounds=22 (config), 12 teams",
+      "threshold": "config agreement"
+    },
+    {
+      "check": "publish_format",
+      "scope": "handball_iceland female OD",
+      "status": "OK",
+      "value": "n_rounds=18 (config), 10 teams",
+      "threshold": "config agreement"
+    },
+    {
+      "check": "publish_format",
+      "scope": "handball_iceland female G66",
+      "status": "OK",
+      "value": "n_rounds=21 (config), 8 teams",
+      "threshold": "config agreement"
+    },
+    {
+      "check": "publish_format",
+      "scope": "football_iceland male BD",
+      "status": "OK",
+      "value": "n_rounds=27 (schedule), 12 teams",
+      "threshold": "config agreement"
+    },
+    {
+      "check": "publish_format",
+      "scope": "football_iceland female BD",
+      "status": "OK",
+      "value": "n_rounds=23 (schedule), 10 teams",
+      "threshold": "config agreement"
+    },
+    {
+      "check": "ih_tournament_freshness",
+      "scope": "euro2026w",
+      "status": "OK",
+      "value": "1.1h old (generated 2026-12-08 21:57Z)",
+      "threshold": "14h"
+    },
+    {
+      "check": "ih_tournament_freshness",
+      "scope": "wc2027m",
+      "status": "PAUSED",
+      "value": "outside the championship (2027-01-13 to 2027-01-31)",
+      "threshold": "14h"
+    }
+  ]
+}

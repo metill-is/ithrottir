@@ -1,0 +1,4760 @@
+{
+  "generated_at": "2026-07-19T23:57:15Z",
+  "fit_date": "2026-07-19",
+  "teams": [
+    {
+      "team": "Spain",
+      "team_is": "Spánn",
+      "group": "H",
+      "rating": 2.868,
+      "offence": 1.566,
+      "defence": 1.303,
+      "rating_rank": 1
+    },
+    {
+      "team": "Argentina",
+      "team_is": "Argentína",
+      "group": "J",
+      "rating": 2.717,
+      "offence": 1.423,
+      "defence": 1.294,
+      "rating_rank": 2
+    },
+    {
+      "team": "Colombia",
+      "team_is": "Kólumbía",
+      "group": "K",
+      "rating": 2.407,
+      "offence": 1.296,
+      "defence": 1.111,
+      "rating_rank": 3
+    },
+    {
+      "team": "France",
+      "team_is": "Frakkland",
+      "group": "I",
+      "rating": 2.392,
+      "offence": 1.452,
+      "defence": 0.941,
+      "rating_rank": 4
+    },
+    {
+      "team": "England",
+      "team_is": "England",
+      "group": "L",
+      "rating": 2.386,
+      "offence": 1.415,
+      "defence": 0.971,
+      "rating_rank": 5
+    },
+    {
+      "team": "Brazil",
+      "team_is": "Brasilía",
+      "group": "C",
+      "rating": 2.32,
+      "offence": 1.469,
+      "defence": 0.852,
+      "rating_rank": 6
+    },
+    {
+      "team": "Portugal",
+      "team_is": "Portúgal",
+      "group": "K",
+      "rating": 2.304,
+      "offence": 1.293,
+      "defence": 1.011,
+      "rating_rank": 7
+    },
+    {
+      "team": "Japan",
+      "team_is": "Japan",
+      "group": "F",
+      "rating": 2.289,
+      "offence": 1.338,
+      "defence": 0.952,
+      "rating_rank": 8
+    },
+    {
+      "team": "Belgium",
+      "team_is": "Belgía",
+      "group": "G",
+      "rating": 2.131,
+      "offence": 1.368,
+      "defence": 0.763,
+      "rating_rank": 9
+    },
+    {
+      "team": "Netherlands",
+      "team_is": "Holland",
+      "group": "F",
+      "rating": 2.058,
+      "offence": 1.339,
+      "defence": 0.719,
+      "rating_rank": 10
+    },
+    {
+      "team": "Uruguay",
+      "team_is": "Úrúgvæ",
+      "group": "H",
+      "rating": 1.992,
+      "offence": 0.91,
+      "defence": 1.081,
+      "rating_rank": 11
+    },
+    {
+      "team": "Germany",
+      "team_is": "Þýskaland",
+      "group": "E",
+      "rating": 1.967,
+      "offence": 1.323,
+      "defence": 0.644,
+      "rating_rank": 12
+    },
+    {
+      "team": "Norway",
+      "team_is": "Noregur",
+      "group": "I",
+      "rating": 1.964,
+      "offence": 1.437,
+      "defence": 0.527,
+      "rating_rank": 13
+    },
+    {
+      "team": "Morocco",
+      "team_is": "Marokkó",
+      "group": "C",
+      "rating": 1.954,
+      "offence": 0.977,
+      "defence": 0.976,
+      "rating_rank": 14
+    },
+    {
+      "team": "Senegal",
+      "team_is": "Senegal",
+      "group": "I",
+      "rating": 1.942,
+      "offence": 1.212,
+      "defence": 0.73,
+      "rating_rank": 15
+    },
+    {
+      "team": "Croatia",
+      "team_is": "Króatía",
+      "group": "L",
+      "rating": 1.891,
+      "offence": 1.097,
+      "defence": 0.794,
+      "rating_rank": 16
+    },
+    {
+      "team": "Switzerland",
+      "team_is": "Sviss",
+      "group": "B",
+      "rating": 1.89,
+      "offence": 1.2,
+      "defence": 0.69,
+      "rating_rank": 17
+    },
+    {
+      "team": "Austria",
+      "team_is": "Austurríki",
+      "group": "J",
+      "rating": 1.777,
+      "offence": 1.103,
+      "defence": 0.674,
+      "rating_rank": 18
+    },
+    {
+      "team": "Algeria",
+      "team_is": "Alsír",
+      "group": "J",
+      "rating": 1.77,
+      "offence": 1.139,
+      "defence": 0.631,
+      "rating_rank": 19
+    },
+    {
+      "team": "Egypt",
+      "team_is": "Egyptaland",
+      "group": "G",
+      "rating": 1.657,
+      "offence": 0.883,
+      "defence": 0.774,
+      "rating_rank": 20
+    },
+    {
+      "team": "Turkey",
+      "team_is": "Tyrkland",
+      "group": "D",
+      "rating": 1.57,
+      "offence": 1.157,
+      "defence": 0.413,
+      "rating_rank": 21
+    },
+    {
+      "team": "Mexico",
+      "team_is": "Mexíkó",
+      "group": "A",
+      "rating": 1.555,
+      "offence": 0.854,
+      "defence": 0.701,
+      "rating_rank": 22
+    },
+    {
+      "team": "Ecuador",
+      "team_is": "Ekvador",
+      "group": "E",
+      "rating": 1.54,
+      "offence": 0.37,
+      "defence": 1.169,
+      "rating_rank": 23
+    },
+    {
+      "team": "Australia",
+      "team_is": "Ástralía",
+      "group": "D",
+      "rating": 1.465,
+      "offence": 0.725,
+      "defence": 0.74,
+      "rating_rank": 24
+    },
+    {
+      "team": "Iran",
+      "team_is": "Íran",
+      "group": "G",
+      "rating": 1.43,
+      "offence": 0.916,
+      "defence": 0.515,
+      "rating_rank": 25
+    },
+    {
+      "team": "South Korea",
+      "team_is": "Suður-Kórea",
+      "group": "A",
+      "rating": 1.405,
+      "offence": 0.909,
+      "defence": 0.496,
+      "rating_rank": 26
+    },
+    {
+      "team": "Ivory Coast",
+      "team_is": "Fílabeinsströndin",
+      "group": "E",
+      "rating": 1.389,
+      "offence": 0.637,
+      "defence": 0.753,
+      "rating_rank": 27
+    },
+    {
+      "team": "Canada",
+      "team_is": "Kanada",
+      "group": "B",
+      "rating": 1.372,
+      "offence": 0.751,
+      "defence": 0.621,
+      "rating_rank": 28
+    },
+    {
+      "team": "DR Congo",
+      "team_is": "Kongó",
+      "group": "K",
+      "rating": 1.355,
+      "offence": 0.585,
+      "defence": 0.77,
+      "rating_rank": 29
+    },
+    {
+      "team": "Sweden",
+      "team_is": "Svíþjóð",
+      "group": "F",
+      "rating": 1.29,
+      "offence": 1.119,
+      "defence": 0.171,
+      "rating_rank": 30
+    },
+    {
+      "team": "Scotland",
+      "team_is": "Skotland",
+      "group": "C",
+      "rating": 1.285,
+      "offence": 0.868,
+      "defence": 0.416,
+      "rating_rank": 31
+    },
+    {
+      "team": "Paraguay",
+      "team_is": "Paragvæ",
+      "group": "D",
+      "rating": 1.223,
+      "offence": 0.595,
+      "defence": 0.628,
+      "rating_rank": 32
+    },
+    {
+      "team": "Tunisia",
+      "team_is": "Túnis",
+      "group": "F",
+      "rating": 1.163,
+      "offence": 0.612,
+      "defence": 0.551,
+      "rating_rank": 33
+    },
+    {
+      "team": "Czech Republic",
+      "team_is": "Tékkland",
+      "group": "A",
+      "rating": 1.129,
+      "offence": 0.805,
+      "defence": 0.324,
+      "rating_rank": 34
+    },
+    {
+      "team": "Uzbekistan",
+      "team_is": "Úsbekistan",
+      "group": "K",
+      "rating": 0.973,
+      "offence": 0.613,
+      "defence": 0.36,
+      "rating_rank": 35
+    },
+    {
+      "team": "Ghana",
+      "team_is": "Gana",
+      "group": "L",
+      "rating": 0.946,
+      "offence": 0.537,
+      "defence": 0.408,
+      "rating_rank": 36
+    },
+    {
+      "team": "South Africa",
+      "team_is": "Suður-Afríka",
+      "group": "A",
+      "rating": 0.928,
+      "offence": 0.54,
+      "defence": 0.388,
+      "rating_rank": 37
+    },
+    {
+      "team": "Jordan",
+      "team_is": "Jórdanía",
+      "group": "J",
+      "rating": 0.922,
+      "offence": 0.828,
+      "defence": 0.094,
+      "rating_rank": 38
+    },
+    {
+      "team": "Cape Verde",
+      "team_is": "Grænhöfðaeyjar",
+      "group": "H",
+      "rating": 0.873,
+      "offence": 0.578,
+      "defence": 0.296,
+      "rating_rank": 39
+    },
+    {
+      "team": "Panama",
+      "team_is": "Panama",
+      "group": "L",
+      "rating": 0.858,
+      "offence": 0.676,
+      "defence": 0.183,
+      "rating_rank": 40
+    },
+    {
+      "team": "United States",
+      "team_is": "Bandaríkin",
+      "group": "D",
+      "rating": 0.798,
+      "offence": 0.511,
+      "defence": 0.287,
+      "rating_rank": 41
+    },
+    {
+      "team": "Saudi Arabia",
+      "team_is": "Sádi-Arabía",
+      "group": "H",
+      "rating": 0.718,
+      "offence": 0.298,
+      "defence": 0.42,
+      "rating_rank": 42
+    },
+    {
+      "team": "Haiti",
+      "team_is": "Haítí",
+      "group": "C",
+      "rating": 0.643,
+      "offence": 0.691,
+      "defence": -0.048,
+      "rating_rank": 43
+    },
+    {
+      "team": "New Zealand",
+      "team_is": "Nýja-Sjáland",
+      "group": "G",
+      "rating": 0.591,
+      "offence": 0.345,
+      "defence": 0.246,
+      "rating_rank": 44
+    },
+    {
+      "team": "Iraq",
+      "team_is": "Írak",
+      "group": "I",
+      "rating": 0.583,
+      "offence": 0.31,
+      "defence": 0.273,
+      "rating_rank": 45
+    },
+    {
+      "team": "Bosnia and Herzegovina",
+      "team_is": "Bosnía og Hersegóvína",
+      "group": "B",
+      "rating": 0.534,
+      "offence": 0.453,
+      "defence": 0.081,
+      "rating_rank": 46
+    },
+    {
+      "team": "Curaçao",
+      "team_is": "Curaçao",
+      "group": "E",
+      "rating": 0.105,
+      "offence": 0.336,
+      "defence": -0.231,
+      "rating_rank": 47
+    },
+    {
+      "team": "Qatar",
+      "team_is": "Katar",
+      "group": "B",
+      "rating": -0.077,
+      "offence": 0.229,
+      "defence": -0.306,
+      "rating_rank": 48
+    }
+  ],
+  "records": [
+    {
+      "team": "Algeria",
+      "team_is": "Alsír",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 1.7699,
+      "lower": 1.6181,
+      "upper": 1.9187
+    },
+    {
+      "team": "Algeria",
+      "team_is": "Alsír",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 1.7699,
+      "lower": 1.4724,
+      "upper": 2.0646
+    },
+    {
+      "team": "Algeria",
+      "team_is": "Alsír",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 1.7699,
+      "lower": 1.3209,
+      "upper": 2.2177
+    },
+    {
+      "team": "Argentina",
+      "team_is": "Argentína",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 2.7148,
+      "lower": 2.5273,
+      "upper": 2.9082
+    },
+    {
+      "team": "Argentina",
+      "team_is": "Argentína",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 2.7148,
+      "lower": 2.3418,
+      "upper": 3.0945
+    },
+    {
+      "team": "Argentina",
+      "team_is": "Argentína",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 2.7148,
+      "lower": 2.1433,
+      "upper": 3.3092
+    },
+    {
+      "team": "Australia",
+      "team_is": "Ástralía",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 1.4674,
+      "lower": 1.2694,
+      "upper": 1.6706
+    },
+    {
+      "team": "Australia",
+      "team_is": "Ástralía",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 1.4674,
+      "lower": 1.1061,
+      "upper": 1.8116
+    },
+    {
+      "team": "Australia",
+      "team_is": "Ástralía",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 1.4674,
+      "lower": 0.9214,
+      "upper": 1.9986
+    },
+    {
+      "team": "Austria",
+      "team_is": "Austurríki",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 1.78,
+      "lower": 1.6083,
+      "upper": 1.949
+    },
+    {
+      "team": "Austria",
+      "team_is": "Austurríki",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 1.78,
+      "lower": 1.4396,
+      "upper": 2.1129
+    },
+    {
+      "team": "Austria",
+      "team_is": "Austurríki",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 1.78,
+      "lower": 1.2603,
+      "upper": 2.282
+    },
+    {
+      "team": "Belgium",
+      "team_is": "Belgía",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 2.1352,
+      "lower": 1.9638,
+      "upper": 2.2937
+    },
+    {
+      "team": "Belgium",
+      "team_is": "Belgía",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 2.1352,
+      "lower": 1.8139,
+      "upper": 2.4458
+    },
+    {
+      "team": "Belgium",
+      "team_is": "Belgía",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 2.1352,
+      "lower": 1.6541,
+      "upper": 2.6177
+    },
+    {
+      "team": "Bosnia and Herzegovina",
+      "team_is": "Bosnía og Hersegóvína",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.5303,
+      "lower": 0.3641,
+      "upper": 0.7102
+    },
+    {
+      "team": "Bosnia and Herzegovina",
+      "team_is": "Bosnía og Hersegóvína",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.5303,
+      "lower": 0.2157,
+      "upper": 0.8506
+    },
+    {
+      "team": "Bosnia and Herzegovina",
+      "team_is": "Bosnía og Hersegóvína",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.5303,
+      "lower": 0.0471,
+      "upper": 1.0175
+    },
+    {
+      "team": "Brazil",
+      "team_is": "Brasilía",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 2.3219,
+      "lower": 2.1529,
+      "upper": 2.4975
+    },
+    {
+      "team": "Brazil",
+      "team_is": "Brasilía",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 2.3219,
+      "lower": 1.9947,
+      "upper": 2.6482
+    },
+    {
+      "team": "Brazil",
+      "team_is": "Brasilía",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 2.3219,
+      "lower": 1.8082,
+      "upper": 2.8201
+    },
+    {
+      "team": "Canada",
+      "team_is": "Kanada",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 1.3774,
+      "lower": 1.1984,
+      "upper": 1.5488
+    },
+    {
+      "team": "Canada",
+      "team_is": "Kanada",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 1.3774,
+      "lower": 1.0368,
+      "upper": 1.6991
+    },
+    {
+      "team": "Canada",
+      "team_is": "Kanada",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 1.3774,
+      "lower": 0.8432,
+      "upper": 1.8838
+    },
+    {
+      "team": "Cape Verde",
+      "team_is": "Grænhöfðaeyjar",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.8725,
+      "lower": 0.6984,
+      "upper": 1.0464
+    },
+    {
+      "team": "Cape Verde",
+      "team_is": "Grænhöfðaeyjar",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.8725,
+      "lower": 0.5439,
+      "upper": 1.2025
+    },
+    {
+      "team": "Cape Verde",
+      "team_is": "Grænhöfðaeyjar",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.8725,
+      "lower": 0.3691,
+      "upper": 1.3995
+    },
+    {
+      "team": "Colombia",
+      "team_is": "Kólumbía",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 2.4091,
+      "lower": 2.2342,
+      "upper": 2.5748
+    },
+    {
+      "team": "Colombia",
+      "team_is": "Kólumbía",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 2.4091,
+      "lower": 2.0885,
+      "upper": 2.7163
+    },
+    {
+      "team": "Colombia",
+      "team_is": "Kólumbía",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 2.4091,
+      "lower": 1.9321,
+      "upper": 2.8891
+    },
+    {
+      "team": "Croatia",
+      "team_is": "Króatía",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 1.889,
+      "lower": 1.7325,
+      "upper": 2.0541
+    },
+    {
+      "team": "Croatia",
+      "team_is": "Króatía",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 1.889,
+      "lower": 1.5714,
+      "upper": 2.2076
+    },
+    {
+      "team": "Croatia",
+      "team_is": "Króatía",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 1.889,
+      "lower": 1.4138,
+      "upper": 2.3632
+    },
+    {
+      "team": "Curaçao",
+      "team_is": "Curaçao",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.1036,
+      "lower": -0.0677,
+      "upper": 0.2799
+    },
+    {
+      "team": "Curaçao",
+      "team_is": "Curaçao",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.1036,
+      "lower": -0.2341,
+      "upper": 0.4319
+    },
+    {
+      "team": "Curaçao",
+      "team_is": "Curaçao",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.1036,
+      "lower": -0.4024,
+      "upper": 0.6107
+    },
+    {
+      "team": "Czech Republic",
+      "team_is": "Tékkland",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 1.129,
+      "lower": 0.9619,
+      "upper": 1.305
+    },
+    {
+      "team": "Czech Republic",
+      "team_is": "Tékkland",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 1.129,
+      "lower": 0.803,
+      "upper": 1.455
+    },
+    {
+      "team": "Czech Republic",
+      "team_is": "Tékkland",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 1.129,
+      "lower": 0.6215,
+      "upper": 1.6477
+    },
+    {
+      "team": "DR Congo",
+      "team_is": "Kongó",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 1.353,
+      "lower": 1.1746,
+      "upper": 1.5428
+    },
+    {
+      "team": "DR Congo",
+      "team_is": "Kongó",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 1.353,
+      "lower": 1.0033,
+      "upper": 1.7049
+    },
+    {
+      "team": "DR Congo",
+      "team_is": "Kongó",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 1.353,
+      "lower": 0.807,
+      "upper": 1.9045
+    },
+    {
+      "team": "Ecuador",
+      "team_is": "Ekvador",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 1.5429,
+      "lower": 1.3187,
+      "upper": 1.7673
+    },
+    {
+      "team": "Ecuador",
+      "team_is": "Ekvador",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 1.5429,
+      "lower": 1.1043,
+      "upper": 1.9781
+    },
+    {
+      "team": "Ecuador",
+      "team_is": "Ekvador",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 1.5429,
+      "lower": 0.86,
+      "upper": 2.197
+    },
+    {
+      "team": "Egypt",
+      "team_is": "Egyptaland",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 1.6558,
+      "lower": 1.4957,
+      "upper": 1.8138
+    },
+    {
+      "team": "Egypt",
+      "team_is": "Egyptaland",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 1.6558,
+      "lower": 1.362,
+      "upper": 1.9644
+    },
+    {
+      "team": "Egypt",
+      "team_is": "Egyptaland",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 1.6558,
+      "lower": 1.1778,
+      "upper": 2.113
+    },
+    {
+      "team": "England",
+      "team_is": "England",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 2.3831,
+      "lower": 2.2211,
+      "upper": 2.5416
+    },
+    {
+      "team": "England",
+      "team_is": "England",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 2.3831,
+      "lower": 2.085,
+      "upper": 2.6909
+    },
+    {
+      "team": "England",
+      "team_is": "England",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 2.3831,
+      "lower": 1.9417,
+      "upper": 2.858
+    },
+    {
+      "team": "France",
+      "team_is": "Frakkland",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 2.3933,
+      "lower": 2.2393,
+      "upper": 2.5475
+    },
+    {
+      "team": "France",
+      "team_is": "Frakkland",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 2.3933,
+      "lower": 2.0977,
+      "upper": 2.6841
+    },
+    {
+      "team": "France",
+      "team_is": "Frakkland",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 2.3933,
+      "lower": 1.948,
+      "upper": 2.8149
+    },
+    {
+      "team": "Germany",
+      "team_is": "Þýskaland",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 1.9656,
+      "lower": 1.7918,
+      "upper": 2.1389
+    },
+    {
+      "team": "Germany",
+      "team_is": "Þýskaland",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 1.9656,
+      "lower": 1.6313,
+      "upper": 2.2954
+    },
+    {
+      "team": "Germany",
+      "team_is": "Þýskaland",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 1.9656,
+      "lower": 1.4595,
+      "upper": 2.5054
+    },
+    {
+      "team": "Ghana",
+      "team_is": "Gana",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.9466,
+      "lower": 0.7889,
+      "upper": 1.0938
+    },
+    {
+      "team": "Ghana",
+      "team_is": "Gana",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.9466,
+      "lower": 0.6446,
+      "upper": 1.239
+    },
+    {
+      "team": "Ghana",
+      "team_is": "Gana",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.9466,
+      "lower": 0.4852,
+      "upper": 1.407
+    },
+    {
+      "team": "Haiti",
+      "team_is": "Haítí",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.6391,
+      "lower": 0.4746,
+      "upper": 0.8095
+    },
+    {
+      "team": "Haiti",
+      "team_is": "Haítí",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.6391,
+      "lower": 0.3229,
+      "upper": 0.9638
+    },
+    {
+      "team": "Haiti",
+      "team_is": "Haítí",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.6391,
+      "lower": 0.1713,
+      "upper": 1.1455
+    },
+    {
+      "team": "Iran",
+      "team_is": "Íran",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 1.4276,
+      "lower": 1.249,
+      "upper": 1.6114
+    },
+    {
+      "team": "Iran",
+      "team_is": "Íran",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 1.4276,
+      "lower": 1.0829,
+      "upper": 1.7727
+    },
+    {
+      "team": "Iran",
+      "team_is": "Íran",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 1.4276,
+      "lower": 0.8955,
+      "upper": 1.9635
+    },
+    {
+      "team": "Iraq",
+      "team_is": "Írak",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.5866,
+      "lower": 0.4271,
+      "upper": 0.752
+    },
+    {
+      "team": "Iraq",
+      "team_is": "Írak",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.5866,
+      "lower": 0.2632,
+      "upper": 0.8954
+    },
+    {
+      "team": "Iraq",
+      "team_is": "Írak",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.5866,
+      "lower": 0.0706,
+      "upper": 1.0642
+    },
+    {
+      "team": "Ivory Coast",
+      "team_is": "Fílabeinsströndin",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 1.3894,
+      "lower": 1.1968,
+      "upper": 1.5734
+    },
+    {
+      "team": "Ivory Coast",
+      "team_is": "Fílabeinsströndin",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 1.3894,
+      "lower": 1.0272,
+      "upper": 1.7401
+    },
+    {
+      "team": "Ivory Coast",
+      "team_is": "Fílabeinsströndin",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 1.3894,
+      "lower": 0.8353,
+      "upper": 1.9519
+    },
+    {
+      "team": "Japan",
+      "team_is": "Japan",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 2.286,
+      "lower": 2.1235,
+      "upper": 2.4571
+    },
+    {
+      "team": "Japan",
+      "team_is": "Japan",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 2.286,
+      "lower": 1.967,
+      "upper": 2.6041
+    },
+    {
+      "team": "Japan",
+      "team_is": "Japan",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 2.286,
+      "lower": 1.8093,
+      "upper": 2.7873
+    },
+    {
+      "team": "Jordan",
+      "team_is": "Jórdanía",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.9208,
+      "lower": 0.7784,
+      "upper": 1.0648
+    },
+    {
+      "team": "Jordan",
+      "team_is": "Jórdanía",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.9208,
+      "lower": 0.6404,
+      "upper": 1.2046
+    },
+    {
+      "team": "Jordan",
+      "team_is": "Jórdanía",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.9208,
+      "lower": 0.5065,
+      "upper": 1.3394
+    },
+    {
+      "team": "Mexico",
+      "team_is": "Mexíkó",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 1.5506,
+      "lower": 1.3813,
+      "upper": 1.7237
+    },
+    {
+      "team": "Mexico",
+      "team_is": "Mexíkó",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 1.5506,
+      "lower": 1.2229,
+      "upper": 1.8824
+    },
+    {
+      "team": "Mexico",
+      "team_is": "Mexíkó",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 1.5506,
+      "lower": 1.0398,
+      "upper": 2.0801
+    },
+    {
+      "team": "Morocco",
+      "team_is": "Marokkó",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 1.9501,
+      "lower": 1.752,
+      "upper": 2.147
+    },
+    {
+      "team": "Morocco",
+      "team_is": "Marokkó",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 1.9501,
+      "lower": 1.5767,
+      "upper": 2.328
+    },
+    {
+      "team": "Morocco",
+      "team_is": "Marokkó",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 1.9501,
+      "lower": 1.3945,
+      "upper": 2.5461
+    },
+    {
+      "team": "Netherlands",
+      "team_is": "Holland",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 2.0599,
+      "lower": 1.8974,
+      "upper": 2.2236
+    },
+    {
+      "team": "Netherlands",
+      "team_is": "Holland",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 2.0599,
+      "lower": 1.7384,
+      "upper": 2.3699
+    },
+    {
+      "team": "Netherlands",
+      "team_is": "Holland",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 2.0599,
+      "lower": 1.5701,
+      "upper": 2.5346
+    },
+    {
+      "team": "New Zealand",
+      "team_is": "Nýja-Sjáland",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.5977,
+      "lower": 0.3934,
+      "upper": 0.7927
+    },
+    {
+      "team": "New Zealand",
+      "team_is": "Nýja-Sjáland",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.5977,
+      "lower": 0.2079,
+      "upper": 0.97
+    },
+    {
+      "team": "New Zealand",
+      "team_is": "Nýja-Sjáland",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.5977,
+      "lower": -0.0316,
+      "upper": 1.1893
+    },
+    {
+      "team": "Norway",
+      "team_is": "Noregur",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 1.9629,
+      "lower": 1.8002,
+      "upper": 2.1323
+    },
+    {
+      "team": "Norway",
+      "team_is": "Noregur",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 1.9629,
+      "lower": 1.6471,
+      "upper": 2.2846
+    },
+    {
+      "team": "Norway",
+      "team_is": "Noregur",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 1.9629,
+      "lower": 1.4758,
+      "upper": 2.4402
+    },
+    {
+      "team": "Panama",
+      "team_is": "Panama",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.8613,
+      "lower": 0.7164,
+      "upper": 1.0106
+    },
+    {
+      "team": "Panama",
+      "team_is": "Panama",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.8613,
+      "lower": 0.563,
+      "upper": 1.1458
+    },
+    {
+      "team": "Panama",
+      "team_is": "Panama",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.8613,
+      "lower": 0.404,
+      "upper": 1.2892
+    },
+    {
+      "team": "Paraguay",
+      "team_is": "Paragvæ",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 1.226,
+      "lower": 1.0234,
+      "upper": 1.4213
+    },
+    {
+      "team": "Paraguay",
+      "team_is": "Paragvæ",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 1.226,
+      "lower": 0.8393,
+      "upper": 1.6073
+    },
+    {
+      "team": "Paraguay",
+      "team_is": "Paragvæ",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 1.226,
+      "lower": 0.6559,
+      "upper": 1.8081
+    },
+    {
+      "team": "Portugal",
+      "team_is": "Portúgal",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 2.306,
+      "lower": 2.1284,
+      "upper": 2.4845
+    },
+    {
+      "team": "Portugal",
+      "team_is": "Portúgal",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 2.306,
+      "lower": 1.9534,
+      "upper": 2.6359
+    },
+    {
+      "team": "Portugal",
+      "team_is": "Portúgal",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 2.306,
+      "lower": 1.7714,
+      "upper": 2.8372
+    },
+    {
+      "team": "Qatar",
+      "team_is": "Katar",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": -0.0644,
+      "lower": -0.2716,
+      "upper": 0.1268
+    },
+    {
+      "team": "Qatar",
+      "team_is": "Katar",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": -0.0644,
+      "lower": -0.4715,
+      "upper": 0.3007
+    },
+    {
+      "team": "Qatar",
+      "team_is": "Katar",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": -0.0644,
+      "lower": -0.7034,
+      "upper": 0.4703
+    },
+    {
+      "team": "Saudi Arabia",
+      "team_is": "Sádi-Arabía",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.7189,
+      "lower": 0.5721,
+      "upper": 0.8705
+    },
+    {
+      "team": "Saudi Arabia",
+      "team_is": "Sádi-Arabía",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.7189,
+      "lower": 0.4381,
+      "upper": 1.0045
+    },
+    {
+      "team": "Saudi Arabia",
+      "team_is": "Sádi-Arabía",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.7189,
+      "lower": 0.2693,
+      "upper": 1.1442
+    },
+    {
+      "team": "Scotland",
+      "team_is": "Skotland",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 1.2825,
+      "lower": 1.1278,
+      "upper": 1.448
+    },
+    {
+      "team": "Scotland",
+      "team_is": "Skotland",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 1.2825,
+      "lower": 0.9821,
+      "upper": 1.5802
+    },
+    {
+      "team": "Scotland",
+      "team_is": "Skotland",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 1.2825,
+      "lower": 0.8291,
+      "upper": 1.7517
+    },
+    {
+      "team": "Senegal",
+      "team_is": "Senegal",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 1.9336,
+      "lower": 1.7785,
+      "upper": 2.1002
+    },
+    {
+      "team": "Senegal",
+      "team_is": "Senegal",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 1.9336,
+      "lower": 1.641,
+      "upper": 2.2561
+    },
+    {
+      "team": "Senegal",
+      "team_is": "Senegal",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 1.9336,
+      "lower": 1.4675,
+      "upper": 2.4522
+    },
+    {
+      "team": "South Africa",
+      "team_is": "Suður-Afríka",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.932,
+      "lower": 0.755,
+      "upper": 1.0991
+    },
+    {
+      "team": "South Africa",
+      "team_is": "Suður-Afríka",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.932,
+      "lower": 0.5854,
+      "upper": 1.2611
+    },
+    {
+      "team": "South Africa",
+      "team_is": "Suður-Afríka",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.932,
+      "lower": 0.4131,
+      "upper": 1.4388
+    },
+    {
+      "team": "South Korea",
+      "team_is": "Suður-Kórea",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 1.4132,
+      "lower": 1.2416,
+      "upper": 1.5676
+    },
+    {
+      "team": "South Korea",
+      "team_is": "Suður-Kórea",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 1.4132,
+      "lower": 1.0985,
+      "upper": 1.7051
+    },
+    {
+      "team": "South Korea",
+      "team_is": "Suður-Kórea",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 1.4132,
+      "lower": 0.9182,
+      "upper": 1.8638
+    },
+    {
+      "team": "Spain",
+      "team_is": "Spánn",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 2.8621,
+      "lower": 2.6991,
+      "upper": 3.033
+    },
+    {
+      "team": "Spain",
+      "team_is": "Spánn",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 2.8621,
+      "lower": 2.5521,
+      "upper": 3.1874
+    },
+    {
+      "team": "Spain",
+      "team_is": "Spánn",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 2.8621,
+      "lower": 2.3816,
+      "upper": 3.4017
+    },
+    {
+      "team": "Sweden",
+      "team_is": "Svíþjóð",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 1.292,
+      "lower": 1.1323,
+      "upper": 1.4522
+    },
+    {
+      "team": "Sweden",
+      "team_is": "Svíþjóð",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 1.292,
+      "lower": 0.9793,
+      "upper": 1.5951
+    },
+    {
+      "team": "Sweden",
+      "team_is": "Svíþjóð",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 1.292,
+      "lower": 0.82,
+      "upper": 1.7574
+    },
+    {
+      "team": "Switzerland",
+      "team_is": "Sviss",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 1.8844,
+      "lower": 1.7292,
+      "upper": 2.0434
+    },
+    {
+      "team": "Switzerland",
+      "team_is": "Sviss",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 1.8844,
+      "lower": 1.5938,
+      "upper": 2.1895
+    },
+    {
+      "team": "Switzerland",
+      "team_is": "Sviss",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 1.8844,
+      "lower": 1.4372,
+      "upper": 2.3606
+    },
+    {
+      "team": "Tunisia",
+      "team_is": "Túnis",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 1.1903,
+      "lower": 0.9884,
+      "upper": 1.3636
+    },
+    {
+      "team": "Tunisia",
+      "team_is": "Túnis",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 1.1903,
+      "lower": 0.7752,
+      "upper": 1.5085
+    },
+    {
+      "team": "Tunisia",
+      "team_is": "Túnis",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 1.1903,
+      "lower": 0.5455,
+      "upper": 1.6664
+    },
+    {
+      "team": "Turkey",
+      "team_is": "Tyrkland",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 1.5679,
+      "lower": 1.4138,
+      "upper": 1.7227
+    },
+    {
+      "team": "Turkey",
+      "team_is": "Tyrkland",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 1.5679,
+      "lower": 1.2815,
+      "upper": 1.8596
+    },
+    {
+      "team": "Turkey",
+      "team_is": "Tyrkland",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 1.5679,
+      "lower": 1.1479,
+      "upper": 2.0138
+    },
+    {
+      "team": "United States",
+      "team_is": "Bandaríkin",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.8047,
+      "lower": 0.553,
+      "upper": 1.0561
+    },
+    {
+      "team": "United States",
+      "team_is": "Bandaríkin",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.8047,
+      "lower": 0.3257,
+      "upper": 1.2691
+    },
+    {
+      "team": "United States",
+      "team_is": "Bandaríkin",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.8047,
+      "lower": 0.0373,
+      "upper": 1.5055
+    },
+    {
+      "team": "Uruguay",
+      "team_is": "Úrúgvæ",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 2.004,
+      "lower": 1.7976,
+      "upper": 2.1985
+    },
+    {
+      "team": "Uruguay",
+      "team_is": "Úrúgvæ",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 2.004,
+      "lower": 1.5954,
+      "upper": 2.3559
+    },
+    {
+      "team": "Uruguay",
+      "team_is": "Úrúgvæ",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 2.004,
+      "lower": 1.3626,
+      "upper": 2.5693
+    },
+    {
+      "team": "Uzbekistan",
+      "team_is": "Úsbekistan",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.9757,
+      "lower": 0.7887,
+      "upper": 1.1624
+    },
+    {
+      "team": "Uzbekistan",
+      "team_is": "Úsbekistan",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.9757,
+      "lower": 0.6162,
+      "upper": 1.3189
+    },
+    {
+      "team": "Uzbekistan",
+      "team_is": "Úsbekistan",
+      "component": "total",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.9757,
+      "lower": 0.4336,
+      "upper": 1.5042
+    },
+    {
+      "team": "Algeria",
+      "team_is": "Alsír",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 1.1417,
+      "lower": 1.0361,
+      "upper": 1.2391
+    },
+    {
+      "team": "Algeria",
+      "team_is": "Alsír",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 1.1417,
+      "lower": 0.9453,
+      "upper": 1.3296
+    },
+    {
+      "team": "Algeria",
+      "team_is": "Alsír",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 1.1417,
+      "lower": 0.842,
+      "upper": 1.4486
+    },
+    {
+      "team": "Argentina",
+      "team_is": "Argentína",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 1.4312,
+      "lower": 1.3165,
+      "upper": 1.541
+    },
+    {
+      "team": "Argentina",
+      "team_is": "Argentína",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 1.4312,
+      "lower": 1.2049,
+      "upper": 1.6248
+    },
+    {
+      "team": "Argentina",
+      "team_is": "Argentína",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 1.4312,
+      "lower": 1.0772,
+      "upper": 1.7233
+    },
+    {
+      "team": "Australia",
+      "team_is": "Ástralía",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.73,
+      "lower": 0.5952,
+      "upper": 0.8579
+    },
+    {
+      "team": "Australia",
+      "team_is": "Ástralía",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.73,
+      "lower": 0.4786,
+      "upper": 0.9755
+    },
+    {
+      "team": "Australia",
+      "team_is": "Ástralía",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.73,
+      "lower": 0.3131,
+      "upper": 1.0799
+    },
+    {
+      "team": "Austria",
+      "team_is": "Austurríki",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 1.1097,
+      "lower": 0.9857,
+      "upper": 1.2218
+    },
+    {
+      "team": "Austria",
+      "team_is": "Austurríki",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 1.1097,
+      "lower": 0.8738,
+      "upper": 1.3255
+    },
+    {
+      "team": "Austria",
+      "team_is": "Austurríki",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 1.1097,
+      "lower": 0.741,
+      "upper": 1.4303
+    },
+    {
+      "team": "Belgium",
+      "team_is": "Belgía",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 1.3629,
+      "lower": 1.2625,
+      "upper": 1.4674
+    },
+    {
+      "team": "Belgium",
+      "team_is": "Belgía",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 1.3629,
+      "lower": 1.1624,
+      "upper": 1.5773
+    },
+    {
+      "team": "Belgium",
+      "team_is": "Belgía",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 1.3629,
+      "lower": 1.045,
+      "upper": 1.72
+    },
+    {
+      "team": "Bosnia and Herzegovina",
+      "team_is": "Bosnía og Hersegóvína",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.4591,
+      "lower": 0.3315,
+      "upper": 0.5809
+    },
+    {
+      "team": "Bosnia and Herzegovina",
+      "team_is": "Bosnía og Hersegóvína",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.4591,
+      "lower": 0.1991,
+      "upper": 0.6925
+    },
+    {
+      "team": "Bosnia and Herzegovina",
+      "team_is": "Bosnía og Hersegóvína",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.4591,
+      "lower": 0.0657,
+      "upper": 0.8064
+    },
+    {
+      "team": "Brazil",
+      "team_is": "Brasilía",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 1.4754,
+      "lower": 1.3613,
+      "upper": 1.5842
+    },
+    {
+      "team": "Brazil",
+      "team_is": "Brasilía",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 1.4754,
+      "lower": 1.2519,
+      "upper": 1.6734
+    },
+    {
+      "team": "Brazil",
+      "team_is": "Brasilía",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 1.4754,
+      "lower": 1.127,
+      "upper": 1.7742
+    },
+    {
+      "team": "Canada",
+      "team_is": "Kanada",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.7607,
+      "lower": 0.6277,
+      "upper": 0.8809
+    },
+    {
+      "team": "Canada",
+      "team_is": "Kanada",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.7607,
+      "lower": 0.5033,
+      "upper": 0.9935
+    },
+    {
+      "team": "Canada",
+      "team_is": "Kanada",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.7607,
+      "lower": 0.3492,
+      "upper": 1.1089
+    },
+    {
+      "team": "Cape Verde",
+      "team_is": "Grænhöfðaeyjar",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.5806,
+      "lower": 0.4557,
+      "upper": 0.7017
+    },
+    {
+      "team": "Cape Verde",
+      "team_is": "Grænhöfðaeyjar",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.5806,
+      "lower": 0.3428,
+      "upper": 0.8143
+    },
+    {
+      "team": "Cape Verde",
+      "team_is": "Grænhöfðaeyjar",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.5806,
+      "lower": 0.1834,
+      "upper": 0.9311
+    },
+    {
+      "team": "Colombia",
+      "team_is": "Kólumbía",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 1.2957,
+      "lower": 1.1955,
+      "upper": 1.4013
+    },
+    {
+      "team": "Colombia",
+      "team_is": "Kólumbía",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 1.2957,
+      "lower": 1.0994,
+      "upper": 1.4908
+    },
+    {
+      "team": "Colombia",
+      "team_is": "Kólumbía",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 1.2957,
+      "lower": 0.9847,
+      "upper": 1.5927
+    },
+    {
+      "team": "Croatia",
+      "team_is": "Króatía",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 1.0976,
+      "lower": 0.9886,
+      "upper": 1.2072
+    },
+    {
+      "team": "Croatia",
+      "team_is": "Króatía",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 1.0976,
+      "lower": 0.8882,
+      "upper": 1.3062
+    },
+    {
+      "team": "Croatia",
+      "team_is": "Króatía",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 1.0976,
+      "lower": 0.7723,
+      "upper": 1.4083
+    },
+    {
+      "team": "Curaçao",
+      "team_is": "Curaçao",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.3409,
+      "lower": 0.1976,
+      "upper": 0.4714
+    },
+    {
+      "team": "Curaçao",
+      "team_is": "Curaçao",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.3409,
+      "lower": 0.0725,
+      "upper": 0.5931
+    },
+    {
+      "team": "Curaçao",
+      "team_is": "Curaçao",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.3409,
+      "lower": -0.0659,
+      "upper": 0.737
+    },
+    {
+      "team": "Czech Republic",
+      "team_is": "Tékkland",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.8097,
+      "lower": 0.6861,
+      "upper": 0.9322
+    },
+    {
+      "team": "Czech Republic",
+      "team_is": "Tékkland",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.8097,
+      "lower": 0.5592,
+      "upper": 1.0402
+    },
+    {
+      "team": "Czech Republic",
+      "team_is": "Tékkland",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.8097,
+      "lower": 0.4101,
+      "upper": 1.1564
+    },
+    {
+      "team": "DR Congo",
+      "team_is": "Kongó",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.588,
+      "lower": 0.4662,
+      "upper": 0.7083
+    },
+    {
+      "team": "DR Congo",
+      "team_is": "Kongó",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.588,
+      "lower": 0.3491,
+      "upper": 0.8149
+    },
+    {
+      "team": "DR Congo",
+      "team_is": "Kongó",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.588,
+      "lower": 0.2099,
+      "upper": 0.935
+    },
+    {
+      "team": "Ecuador",
+      "team_is": "Ekvador",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.3812,
+      "lower": 0.2008,
+      "upper": 0.5573
+    },
+    {
+      "team": "Ecuador",
+      "team_is": "Ekvador",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.3812,
+      "lower": 0.0191,
+      "upper": 0.6999
+    },
+    {
+      "team": "Ecuador",
+      "team_is": "Ekvador",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.3812,
+      "lower": -0.1947,
+      "upper": 0.8593
+    },
+    {
+      "team": "Egypt",
+      "team_is": "Egyptaland",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.8828,
+      "lower": 0.7773,
+      "upper": 0.9947
+    },
+    {
+      "team": "Egypt",
+      "team_is": "Egyptaland",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.8828,
+      "lower": 0.6719,
+      "upper": 1.0926
+    },
+    {
+      "team": "Egypt",
+      "team_is": "Egyptaland",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.8828,
+      "lower": 0.5479,
+      "upper": 1.1977
+    },
+    {
+      "team": "England",
+      "team_is": "England",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 1.4104,
+      "lower": 1.3194,
+      "upper": 1.5032
+    },
+    {
+      "team": "England",
+      "team_is": "England",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 1.4104,
+      "lower": 1.2397,
+      "upper": 1.5962
+    },
+    {
+      "team": "England",
+      "team_is": "England",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 1.4104,
+      "lower": 1.1468,
+      "upper": 1.7146
+    },
+    {
+      "team": "France",
+      "team_is": "Frakkland",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 1.4568,
+      "lower": 1.3555,
+      "upper": 1.553
+    },
+    {
+      "team": "France",
+      "team_is": "Frakkland",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 1.4568,
+      "lower": 1.2588,
+      "upper": 1.637
+    },
+    {
+      "team": "France",
+      "team_is": "Frakkland",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 1.4568,
+      "lower": 1.1463,
+      "upper": 1.7387
+    },
+    {
+      "team": "Germany",
+      "team_is": "Þýskaland",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 1.3255,
+      "lower": 1.197,
+      "upper": 1.4506
+    },
+    {
+      "team": "Germany",
+      "team_is": "Þýskaland",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 1.3255,
+      "lower": 1.0793,
+      "upper": 1.5676
+    },
+    {
+      "team": "Germany",
+      "team_is": "Þýskaland",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 1.3255,
+      "lower": 0.9346,
+      "upper": 1.6883
+    },
+    {
+      "team": "Ghana",
+      "team_is": "Gana",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.5368,
+      "lower": 0.413,
+      "upper": 0.6623
+    },
+    {
+      "team": "Ghana",
+      "team_is": "Gana",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.5368,
+      "lower": 0.3061,
+      "upper": 0.7825
+    },
+    {
+      "team": "Ghana",
+      "team_is": "Gana",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.5368,
+      "lower": 0.1646,
+      "upper": 0.895
+    },
+    {
+      "team": "Haiti",
+      "team_is": "Haítí",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.6918,
+      "lower": 0.5756,
+      "upper": 0.8008
+    },
+    {
+      "team": "Haiti",
+      "team_is": "Haítí",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.6918,
+      "lower": 0.4784,
+      "upper": 0.9049
+    },
+    {
+      "team": "Haiti",
+      "team_is": "Haítí",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.6918,
+      "lower": 0.367,
+      "upper": 1.0226
+    },
+    {
+      "team": "Iran",
+      "team_is": "Íran",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.9191,
+      "lower": 0.8056,
+      "upper": 1.0258
+    },
+    {
+      "team": "Iran",
+      "team_is": "Íran",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.9191,
+      "lower": 0.695,
+      "upper": 1.1247
+    },
+    {
+      "team": "Iran",
+      "team_is": "Íran",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.9191,
+      "lower": 0.584,
+      "upper": 1.2561
+    },
+    {
+      "team": "Iraq",
+      "team_is": "Írak",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.3201,
+      "lower": 0.1866,
+      "upper": 0.4416
+    },
+    {
+      "team": "Iraq",
+      "team_is": "Írak",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.3201,
+      "lower": 0.0641,
+      "upper": 0.5539
+    },
+    {
+      "team": "Iraq",
+      "team_is": "Írak",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.3201,
+      "lower": -0.0924,
+      "upper": 0.6609
+    },
+    {
+      "team": "Ivory Coast",
+      "team_is": "Fílabeinsströndin",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.642,
+      "lower": 0.4933,
+      "upper": 0.7823
+    },
+    {
+      "team": "Ivory Coast",
+      "team_is": "Fílabeinsströndin",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.642,
+      "lower": 0.3649,
+      "upper": 0.8944
+    },
+    {
+      "team": "Ivory Coast",
+      "team_is": "Fílabeinsströndin",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.642,
+      "lower": 0.2343,
+      "upper": 1.0404
+    },
+    {
+      "team": "Japan",
+      "team_is": "Japan",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 1.3427,
+      "lower": 1.2407,
+      "upper": 1.4407
+    },
+    {
+      "team": "Japan",
+      "team_is": "Japan",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 1.3427,
+      "lower": 1.1385,
+      "upper": 1.5295
+    },
+    {
+      "team": "Japan",
+      "team_is": "Japan",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 1.3427,
+      "lower": 1.0085,
+      "upper": 1.6241
+    },
+    {
+      "team": "Jordan",
+      "team_is": "Jórdanía",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.8281,
+      "lower": 0.7249,
+      "upper": 0.9288
+    },
+    {
+      "team": "Jordan",
+      "team_is": "Jórdanía",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.8281,
+      "lower": 0.6256,
+      "upper": 1.0242
+    },
+    {
+      "team": "Jordan",
+      "team_is": "Jórdanía",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.8281,
+      "lower": 0.5303,
+      "upper": 1.1355
+    },
+    {
+      "team": "Mexico",
+      "team_is": "Mexíkó",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.8567,
+      "lower": 0.7361,
+      "upper": 0.9792
+    },
+    {
+      "team": "Mexico",
+      "team_is": "Mexíkó",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.8567,
+      "lower": 0.6143,
+      "upper": 1.0827
+    },
+    {
+      "team": "Mexico",
+      "team_is": "Mexíkó",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.8567,
+      "lower": 0.478,
+      "upper": 1.2217
+    },
+    {
+      "team": "Morocco",
+      "team_is": "Marokkó",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.9876,
+      "lower": 0.8694,
+      "upper": 1.093
+    },
+    {
+      "team": "Morocco",
+      "team_is": "Marokkó",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.9876,
+      "lower": 0.7553,
+      "upper": 1.1877
+    },
+    {
+      "team": "Morocco",
+      "team_is": "Marokkó",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.9876,
+      "lower": 0.6161,
+      "upper": 1.2968
+    },
+    {
+      "team": "Netherlands",
+      "team_is": "Holland",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 1.3471,
+      "lower": 1.2307,
+      "upper": 1.4515
+    },
+    {
+      "team": "Netherlands",
+      "team_is": "Holland",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 1.3471,
+      "lower": 1.1278,
+      "upper": 1.543
+    },
+    {
+      "team": "Netherlands",
+      "team_is": "Holland",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 1.3471,
+      "lower": 1.0065,
+      "upper": 1.6503
+    },
+    {
+      "team": "New Zealand",
+      "team_is": "Nýja-Sjáland",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.3447,
+      "lower": 0.1862,
+      "upper": 0.5119
+    },
+    {
+      "team": "New Zealand",
+      "team_is": "Nýja-Sjáland",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.3447,
+      "lower": 0.0363,
+      "upper": 0.6562
+    },
+    {
+      "team": "New Zealand",
+      "team_is": "Nýja-Sjáland",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.3447,
+      "lower": -0.1469,
+      "upper": 0.8077
+    },
+    {
+      "team": "Norway",
+      "team_is": "Noregur",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 1.4377,
+      "lower": 1.3336,
+      "upper": 1.5398
+    },
+    {
+      "team": "Norway",
+      "team_is": "Noregur",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 1.4377,
+      "lower": 1.2428,
+      "upper": 1.6331
+    },
+    {
+      "team": "Norway",
+      "team_is": "Noregur",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 1.4377,
+      "lower": 1.1288,
+      "upper": 1.7367
+    },
+    {
+      "team": "Panama",
+      "team_is": "Panama",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.6846,
+      "lower": 0.5646,
+      "upper": 0.7918
+    },
+    {
+      "team": "Panama",
+      "team_is": "Panama",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.6846,
+      "lower": 0.4534,
+      "upper": 0.8832
+    },
+    {
+      "team": "Panama",
+      "team_is": "Panama",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.6846,
+      "lower": 0.3153,
+      "upper": 0.9901
+    },
+    {
+      "team": "Paraguay",
+      "team_is": "Paragvæ",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.6011,
+      "lower": 0.4481,
+      "upper": 0.7477
+    },
+    {
+      "team": "Paraguay",
+      "team_is": "Paragvæ",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.6011,
+      "lower": 0.3024,
+      "upper": 0.8806
+    },
+    {
+      "team": "Paraguay",
+      "team_is": "Paragvæ",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.6011,
+      "lower": 0.1243,
+      "upper": 1.0317
+    },
+    {
+      "team": "Portugal",
+      "team_is": "Portúgal",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 1.2982,
+      "lower": 1.17,
+      "upper": 1.4234
+    },
+    {
+      "team": "Portugal",
+      "team_is": "Portúgal",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 1.2982,
+      "lower": 1.0479,
+      "upper": 1.5259
+    },
+    {
+      "team": "Portugal",
+      "team_is": "Portúgal",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 1.2982,
+      "lower": 0.9048,
+      "upper": 1.6453
+    },
+    {
+      "team": "Qatar",
+      "team_is": "Katar",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.2425,
+      "lower": 0.0786,
+      "upper": 0.3927
+    },
+    {
+      "team": "Qatar",
+      "team_is": "Katar",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.2425,
+      "lower": -0.0777,
+      "upper": 0.5266
+    },
+    {
+      "team": "Qatar",
+      "team_is": "Katar",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.2425,
+      "lower": -0.2802,
+      "upper": 0.6477
+    },
+    {
+      "team": "Saudi Arabia",
+      "team_is": "Sádi-Arabía",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.2961,
+      "lower": 0.1892,
+      "upper": 0.4113
+    },
+    {
+      "team": "Saudi Arabia",
+      "team_is": "Sádi-Arabía",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.2961,
+      "lower": 0.0872,
+      "upper": 0.5112
+    },
+    {
+      "team": "Saudi Arabia",
+      "team_is": "Sádi-Arabía",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.2961,
+      "lower": -0.0448,
+      "upper": 0.6193
+    },
+    {
+      "team": "Scotland",
+      "team_is": "Skotland",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.8769,
+      "lower": 0.7547,
+      "upper": 0.984
+    },
+    {
+      "team": "Scotland",
+      "team_is": "Skotland",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.8769,
+      "lower": 0.6487,
+      "upper": 1.0841
+    },
+    {
+      "team": "Scotland",
+      "team_is": "Skotland",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.8769,
+      "lower": 0.5155,
+      "upper": 1.1812
+    },
+    {
+      "team": "Senegal",
+      "team_is": "Senegal",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 1.2054,
+      "lower": 1.0993,
+      "upper": 1.3137
+    },
+    {
+      "team": "Senegal",
+      "team_is": "Senegal",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 1.2054,
+      "lower": 1.0083,
+      "upper": 1.415
+    },
+    {
+      "team": "Senegal",
+      "team_is": "Senegal",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 1.2054,
+      "lower": 0.9018,
+      "upper": 1.5799
+    },
+    {
+      "team": "South Africa",
+      "team_is": "Suður-Afríka",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.5466,
+      "lower": 0.4256,
+      "upper": 0.6657
+    },
+    {
+      "team": "South Africa",
+      "team_is": "Suður-Afríka",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.5466,
+      "lower": 0.3083,
+      "upper": 0.766
+    },
+    {
+      "team": "South Africa",
+      "team_is": "Suður-Afríka",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.5466,
+      "lower": 0.1745,
+      "upper": 0.8773
+    },
+    {
+      "team": "South Korea",
+      "team_is": "Suður-Kórea",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.9181,
+      "lower": 0.801,
+      "upper": 1.0277
+    },
+    {
+      "team": "South Korea",
+      "team_is": "Suður-Kórea",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.9181,
+      "lower": 0.6889,
+      "upper": 1.1217
+    },
+    {
+      "team": "South Korea",
+      "team_is": "Suður-Kórea",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.9181,
+      "lower": 0.554,
+      "upper": 1.2195
+    },
+    {
+      "team": "Spain",
+      "team_is": "Spánn",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 1.5678,
+      "lower": 1.4778,
+      "upper": 1.6591
+    },
+    {
+      "team": "Spain",
+      "team_is": "Spánn",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 1.5678,
+      "lower": 1.3803,
+      "upper": 1.7403
+    },
+    {
+      "team": "Spain",
+      "team_is": "Spánn",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 1.5678,
+      "lower": 1.272,
+      "upper": 1.8437
+    },
+    {
+      "team": "Sweden",
+      "team_is": "Svíþjóð",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 1.1201,
+      "lower": 1.0076,
+      "upper": 1.2414
+    },
+    {
+      "team": "Sweden",
+      "team_is": "Svíþjóð",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 1.1201,
+      "lower": 0.8936,
+      "upper": 1.3404
+    },
+    {
+      "team": "Sweden",
+      "team_is": "Svíþjóð",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 1.1201,
+      "lower": 0.7536,
+      "upper": 1.4464
+    },
+    {
+      "team": "Switzerland",
+      "team_is": "Sviss",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 1.2011,
+      "lower": 1.0909,
+      "upper": 1.3108
+    },
+    {
+      "team": "Switzerland",
+      "team_is": "Sviss",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 1.2011,
+      "lower": 0.9872,
+      "upper": 1.4023
+    },
+    {
+      "team": "Switzerland",
+      "team_is": "Sviss",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 1.2011,
+      "lower": 0.8639,
+      "upper": 1.5143
+    },
+    {
+      "team": "Tunisia",
+      "team_is": "Túnis",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.6193,
+      "lower": 0.5002,
+      "upper": 0.7364
+    },
+    {
+      "team": "Tunisia",
+      "team_is": "Túnis",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.6193,
+      "lower": 0.373,
+      "upper": 0.8351
+    },
+    {
+      "team": "Tunisia",
+      "team_is": "Túnis",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.6193,
+      "lower": 0.2248,
+      "upper": 0.9373
+    },
+    {
+      "team": "Turkey",
+      "team_is": "Tyrkland",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 1.1525,
+      "lower": 1.0549,
+      "upper": 1.2607
+    },
+    {
+      "team": "Turkey",
+      "team_is": "Tyrkland",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 1.1525,
+      "lower": 0.9672,
+      "upper": 1.3523
+    },
+    {
+      "team": "Turkey",
+      "team_is": "Tyrkland",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 1.1525,
+      "lower": 0.8662,
+      "upper": 1.4525
+    },
+    {
+      "team": "United States",
+      "team_is": "Bandaríkin",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.5247,
+      "lower": 0.3098,
+      "upper": 0.7271
+    },
+    {
+      "team": "United States",
+      "team_is": "Bandaríkin",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.5247,
+      "lower": 0.1135,
+      "upper": 0.8818
+    },
+    {
+      "team": "United States",
+      "team_is": "Bandaríkin",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.5247,
+      "lower": -0.1036,
+      "upper": 1.0637
+    },
+    {
+      "team": "Uruguay",
+      "team_is": "Úrúgvæ",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.9262,
+      "lower": 0.7844,
+      "upper": 1.0532
+    },
+    {
+      "team": "Uruguay",
+      "team_is": "Úrúgvæ",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.9262,
+      "lower": 0.6336,
+      "upper": 1.1683
+    },
+    {
+      "team": "Uruguay",
+      "team_is": "Úrúgvæ",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.9262,
+      "lower": 0.4434,
+      "upper": 1.3075
+    },
+    {
+      "team": "Uzbekistan",
+      "team_is": "Úsbekistan",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.6204,
+      "lower": 0.5009,
+      "upper": 0.7407
+    },
+    {
+      "team": "Uzbekistan",
+      "team_is": "Úsbekistan",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.6204,
+      "lower": 0.3769,
+      "upper": 0.8381
+    },
+    {
+      "team": "Uzbekistan",
+      "team_is": "Úsbekistan",
+      "component": "offence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.6204,
+      "lower": 0.2241,
+      "upper": 0.9427
+    },
+    {
+      "team": "Algeria",
+      "team_is": "Alsír",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.6315,
+      "lower": 0.5066,
+      "upper": 0.749
+    },
+    {
+      "team": "Algeria",
+      "team_is": "Alsír",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.6315,
+      "lower": 0.4046,
+      "upper": 0.858
+    },
+    {
+      "team": "Algeria",
+      "team_is": "Alsír",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.6315,
+      "lower": 0.2963,
+      "upper": 0.9746
+    },
+    {
+      "team": "Argentina",
+      "team_is": "Argentína",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 1.2881,
+      "lower": 1.1388,
+      "upper": 1.4446
+    },
+    {
+      "team": "Argentina",
+      "team_is": "Argentína",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 1.2881,
+      "lower": 1.0016,
+      "upper": 1.5899
+    },
+    {
+      "team": "Argentina",
+      "team_is": "Argentína",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 1.2881,
+      "lower": 0.8356,
+      "upper": 1.7702
+    },
+    {
+      "team": "Australia",
+      "team_is": "Ástralía",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.7386,
+      "lower": 0.6006,
+      "upper": 0.8749
+    },
+    {
+      "team": "Australia",
+      "team_is": "Ástralía",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.7386,
+      "lower": 0.4902,
+      "upper": 1.006
+    },
+    {
+      "team": "Australia",
+      "team_is": "Ástralía",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.7386,
+      "lower": 0.3562,
+      "upper": 1.1355
+    },
+    {
+      "team": "Austria",
+      "team_is": "Austurríki",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.6686,
+      "lower": 0.5563,
+      "upper": 0.793
+    },
+    {
+      "team": "Austria",
+      "team_is": "Austurríki",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.6686,
+      "lower": 0.4496,
+      "upper": 0.9059
+    },
+    {
+      "team": "Austria",
+      "team_is": "Austurríki",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.6686,
+      "lower": 0.3183,
+      "upper": 1.0334
+    },
+    {
+      "team": "Belgium",
+      "team_is": "Belgía",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.7669,
+      "lower": 0.6378,
+      "upper": 0.885
+    },
+    {
+      "team": "Belgium",
+      "team_is": "Belgía",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.7669,
+      "lower": 0.537,
+      "upper": 0.9924
+    },
+    {
+      "team": "Belgium",
+      "team_is": "Belgía",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.7669,
+      "lower": 0.4062,
+      "upper": 1.1118
+    },
+    {
+      "team": "Bosnia and Herzegovina",
+      "team_is": "Bosnía og Hersegóvína",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.0796,
+      "lower": -0.0343,
+      "upper": 0.1853
+    },
+    {
+      "team": "Bosnia and Herzegovina",
+      "team_is": "Bosnía og Hersegóvína",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.0796,
+      "lower": -0.1167,
+      "upper": 0.284
+    },
+    {
+      "team": "Bosnia and Herzegovina",
+      "team_is": "Bosnía og Hersegóvína",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.0796,
+      "lower": -0.2165,
+      "upper": 0.4094
+    },
+    {
+      "team": "Brazil",
+      "team_is": "Brasilía",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.8529,
+      "lower": 0.7194,
+      "upper": 0.982
+    },
+    {
+      "team": "Brazil",
+      "team_is": "Brasilía",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.8529,
+      "lower": 0.6018,
+      "upper": 1.0994
+    },
+    {
+      "team": "Brazil",
+      "team_is": "Brasilía",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.8529,
+      "lower": 0.4739,
+      "upper": 1.2385
+    },
+    {
+      "team": "Canada",
+      "team_is": "Kanada",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.6167,
+      "lower": 0.5053,
+      "upper": 0.7333
+    },
+    {
+      "team": "Canada",
+      "team_is": "Kanada",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.6167,
+      "lower": 0.4108,
+      "upper": 0.8366
+    },
+    {
+      "team": "Canada",
+      "team_is": "Kanada",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.6167,
+      "lower": 0.2974,
+      "upper": 0.9625
+    },
+    {
+      "team": "Cape Verde",
+      "team_is": "Grænhöfðaeyjar",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.2883,
+      "lower": 0.1692,
+      "upper": 0.4134
+    },
+    {
+      "team": "Cape Verde",
+      "team_is": "Grænhöfðaeyjar",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.2883,
+      "lower": 0.0669,
+      "upper": 0.5282
+    },
+    {
+      "team": "Cape Verde",
+      "team_is": "Grænhöfðaeyjar",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.2883,
+      "lower": -0.043,
+      "upper": 0.6755
+    },
+    {
+      "team": "Colombia",
+      "team_is": "Kólumbía",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 1.108,
+      "lower": 0.9796,
+      "upper": 1.2347
+    },
+    {
+      "team": "Colombia",
+      "team_is": "Kólumbía",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 1.108,
+      "lower": 0.8691,
+      "upper": 1.3523
+    },
+    {
+      "team": "Colombia",
+      "team_is": "Kólumbía",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 1.108,
+      "lower": 0.7608,
+      "upper": 1.4897
+    },
+    {
+      "team": "Croatia",
+      "team_is": "Króatía",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.7923,
+      "lower": 0.6718,
+      "upper": 0.911
+    },
+    {
+      "team": "Croatia",
+      "team_is": "Króatía",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.7923,
+      "lower": 0.5654,
+      "upper": 1.019
+    },
+    {
+      "team": "Croatia",
+      "team_is": "Króatía",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.7923,
+      "lower": 0.4513,
+      "upper": 1.1487
+    },
+    {
+      "team": "Curaçao",
+      "team_is": "Curaçao",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": -0.2318,
+      "lower": -0.3481,
+      "upper": -0.1168
+    },
+    {
+      "team": "Curaçao",
+      "team_is": "Curaçao",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": -0.2318,
+      "lower": -0.4427,
+      "upper": -0.0166
+    },
+    {
+      "team": "Curaçao",
+      "team_is": "Curaçao",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": -0.2318,
+      "lower": -0.5605,
+      "upper": 0.1085
+    },
+    {
+      "team": "Czech Republic",
+      "team_is": "Tékkland",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.3271,
+      "lower": 0.2098,
+      "upper": 0.4435
+    },
+    {
+      "team": "Czech Republic",
+      "team_is": "Tékkland",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.3271,
+      "lower": 0.0922,
+      "upper": 0.5465
+    },
+    {
+      "team": "Czech Republic",
+      "team_is": "Tékkland",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.3271,
+      "lower": -0.0318,
+      "upper": 0.6726
+    },
+    {
+      "team": "DR Congo",
+      "team_is": "Kongó",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.766,
+      "lower": 0.6334,
+      "upper": 0.8995
+    },
+    {
+      "team": "DR Congo",
+      "team_is": "Kongó",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.766,
+      "lower": 0.5166,
+      "upper": 1.0305
+    },
+    {
+      "team": "DR Congo",
+      "team_is": "Kongó",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.766,
+      "lower": 0.3892,
+      "upper": 1.19
+    },
+    {
+      "team": "Ecuador",
+      "team_is": "Ekvador",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 1.1567,
+      "lower": 1.0272,
+      "upper": 1.3104
+    },
+    {
+      "team": "Ecuador",
+      "team_is": "Ekvador",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 1.1567,
+      "lower": 0.8986,
+      "upper": 1.4474
+    },
+    {
+      "team": "Ecuador",
+      "team_is": "Ekvador",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 1.1567,
+      "lower": 0.7612,
+      "upper": 1.6023
+    },
+    {
+      "team": "Egypt",
+      "team_is": "Egyptaland",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.7735,
+      "lower": 0.6529,
+      "upper": 0.8937
+    },
+    {
+      "team": "Egypt",
+      "team_is": "Egyptaland",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.7735,
+      "lower": 0.5489,
+      "upper": 0.9977
+    },
+    {
+      "team": "Egypt",
+      "team_is": "Egyptaland",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.7735,
+      "lower": 0.4362,
+      "upper": 1.1164
+    },
+    {
+      "team": "England",
+      "team_is": "England",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.9656,
+      "lower": 0.8364,
+      "upper": 1.0984
+    },
+    {
+      "team": "England",
+      "team_is": "England",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.9656,
+      "lower": 0.7352,
+      "upper": 1.2138
+    },
+    {
+      "team": "England",
+      "team_is": "England",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.9656,
+      "lower": 0.6154,
+      "upper": 1.3559
+    },
+    {
+      "team": "France",
+      "team_is": "Frakkland",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.9397,
+      "lower": 0.8312,
+      "upper": 1.0534
+    },
+    {
+      "team": "France",
+      "team_is": "Frakkland",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.9397,
+      "lower": 0.7231,
+      "upper": 1.1585
+    },
+    {
+      "team": "France",
+      "team_is": "Frakkland",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.9397,
+      "lower": 0.5934,
+      "upper": 1.2778
+    },
+    {
+      "team": "Germany",
+      "team_is": "Þýskaland",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.6398,
+      "lower": 0.524,
+      "upper": 0.7595
+    },
+    {
+      "team": "Germany",
+      "team_is": "Þýskaland",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.6398,
+      "lower": 0.4248,
+      "upper": 0.8611
+    },
+    {
+      "team": "Germany",
+      "team_is": "Þýskaland",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.6398,
+      "lower": 0.3133,
+      "upper": 1.0023
+    },
+    {
+      "team": "Ghana",
+      "team_is": "Gana",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.4017,
+      "lower": 0.3039,
+      "upper": 0.5009
+    },
+    {
+      "team": "Ghana",
+      "team_is": "Gana",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.4017,
+      "lower": 0.221,
+      "upper": 0.6006
+    },
+    {
+      "team": "Ghana",
+      "team_is": "Gana",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.4017,
+      "lower": 0.1263,
+      "upper": 0.7334
+    },
+    {
+      "team": "Haiti",
+      "team_is": "Haítí",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": -0.0467,
+      "lower": -0.1731,
+      "upper": 0.0742
+    },
+    {
+      "team": "Haiti",
+      "team_is": "Haítí",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": -0.0467,
+      "lower": -0.2924,
+      "upper": 0.194
+    },
+    {
+      "team": "Haiti",
+      "team_is": "Haítí",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": -0.0467,
+      "lower": -0.4043,
+      "upper": 0.3234
+    },
+    {
+      "team": "Iran",
+      "team_is": "Íran",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.5167,
+      "lower": 0.3757,
+      "upper": 0.6464
+    },
+    {
+      "team": "Iran",
+      "team_is": "Íran",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.5167,
+      "lower": 0.2502,
+      "upper": 0.7785
+    },
+    {
+      "team": "Iran",
+      "team_is": "Íran",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.5167,
+      "lower": 0.1067,
+      "upper": 0.9312
+    },
+    {
+      "team": "Iraq",
+      "team_is": "Írak",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.2717,
+      "lower": 0.1661,
+      "upper": 0.3803
+    },
+    {
+      "team": "Iraq",
+      "team_is": "Írak",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.2717,
+      "lower": 0.0712,
+      "upper": 0.4771
+    },
+    {
+      "team": "Iraq",
+      "team_is": "Írak",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.2717,
+      "lower": -0.0353,
+      "upper": 0.5846
+    },
+    {
+      "team": "Ivory Coast",
+      "team_is": "Fílabeinsströndin",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.7467,
+      "lower": 0.6197,
+      "upper": 0.8834
+    },
+    {
+      "team": "Ivory Coast",
+      "team_is": "Fílabeinsströndin",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.7467,
+      "lower": 0.5019,
+      "upper": 1.0096
+    },
+    {
+      "team": "Ivory Coast",
+      "team_is": "Fílabeinsströndin",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.7467,
+      "lower": 0.36,
+      "upper": 1.1538
+    },
+    {
+      "team": "Japan",
+      "team_is": "Japan",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.9483,
+      "lower": 0.8152,
+      "upper": 1.0761
+    },
+    {
+      "team": "Japan",
+      "team_is": "Japan",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.9483,
+      "lower": 0.7043,
+      "upper": 1.2062
+    },
+    {
+      "team": "Japan",
+      "team_is": "Japan",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.9483,
+      "lower": 0.576,
+      "upper": 1.3664
+    },
+    {
+      "team": "Jordan",
+      "team_is": "Jórdanía",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.0958,
+      "lower": -0.0117,
+      "upper": 0.1963
+    },
+    {
+      "team": "Jordan",
+      "team_is": "Jórdanía",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.0958,
+      "lower": -0.1036,
+      "upper": 0.2898
+    },
+    {
+      "team": "Jordan",
+      "team_is": "Jórdanía",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.0958,
+      "lower": -0.2119,
+      "upper": 0.3874
+    },
+    {
+      "team": "Mexico",
+      "team_is": "Mexíkó",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.6966,
+      "lower": 0.576,
+      "upper": 0.8183
+    },
+    {
+      "team": "Mexico",
+      "team_is": "Mexíkó",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.6966,
+      "lower": 0.4731,
+      "upper": 0.9305
+    },
+    {
+      "team": "Mexico",
+      "team_is": "Mexíkó",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.6966,
+      "lower": 0.3515,
+      "upper": 1.0878
+    },
+    {
+      "team": "Morocco",
+      "team_is": "Marokkó",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.9655,
+      "lower": 0.8154,
+      "upper": 1.1327
+    },
+    {
+      "team": "Morocco",
+      "team_is": "Marokkó",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.9655,
+      "lower": 0.6723,
+      "upper": 1.2867
+    },
+    {
+      "team": "Morocco",
+      "team_is": "Marokkó",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.9655,
+      "lower": 0.531,
+      "upper": 1.4604
+    },
+    {
+      "team": "Netherlands",
+      "team_is": "Holland",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.7172,
+      "lower": 0.5964,
+      "upper": 0.8435
+    },
+    {
+      "team": "Netherlands",
+      "team_is": "Holland",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.7172,
+      "lower": 0.4861,
+      "upper": 0.9577
+    },
+    {
+      "team": "Netherlands",
+      "team_is": "Holland",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.7172,
+      "lower": 0.3522,
+      "upper": 1.089
+    },
+    {
+      "team": "New Zealand",
+      "team_is": "Nýja-Sjáland",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.247,
+      "lower": 0.137,
+      "upper": 0.3535
+    },
+    {
+      "team": "New Zealand",
+      "team_is": "Nýja-Sjáland",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.247,
+      "lower": 0.0228,
+      "upper": 0.4627
+    },
+    {
+      "team": "New Zealand",
+      "team_is": "Nýja-Sjáland",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.247,
+      "lower": -0.0956,
+      "upper": 0.5972
+    },
+    {
+      "team": "Norway",
+      "team_is": "Noregur",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.5227,
+      "lower": 0.3973,
+      "upper": 0.6571
+    },
+    {
+      "team": "Norway",
+      "team_is": "Noregur",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.5227,
+      "lower": 0.2892,
+      "upper": 0.7665
+    },
+    {
+      "team": "Norway",
+      "team_is": "Noregur",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.5227,
+      "lower": 0.1621,
+      "upper": 0.8947
+    },
+    {
+      "team": "Panama",
+      "team_is": "Panama",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.1785,
+      "lower": 0.0863,
+      "upper": 0.2774
+    },
+    {
+      "team": "Panama",
+      "team_is": "Panama",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.1785,
+      "lower": 0.0019,
+      "upper": 0.365
+    },
+    {
+      "team": "Panama",
+      "team_is": "Panama",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.1785,
+      "lower": -0.0928,
+      "upper": 0.4669
+    },
+    {
+      "team": "Paraguay",
+      "team_is": "Paragvæ",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.62,
+      "lower": 0.5055,
+      "upper": 0.7455
+    },
+    {
+      "team": "Paraguay",
+      "team_is": "Paragvæ",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.62,
+      "lower": 0.4087,
+      "upper": 0.8667
+    },
+    {
+      "team": "Paraguay",
+      "team_is": "Paragvæ",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.62,
+      "lower": 0.2871,
+      "upper": 1.0123
+    },
+    {
+      "team": "Portugal",
+      "team_is": "Portúgal",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 1.0089,
+      "lower": 0.8824,
+      "upper": 1.1325
+    },
+    {
+      "team": "Portugal",
+      "team_is": "Portúgal",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 1.0089,
+      "lower": 0.7647,
+      "upper": 1.2563
+    },
+    {
+      "team": "Portugal",
+      "team_is": "Portúgal",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 1.0089,
+      "lower": 0.6516,
+      "upper": 1.405
+    },
+    {
+      "team": "Qatar",
+      "team_is": "Katar",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": -0.296,
+      "lower": -0.4241,
+      "upper": -0.1796
+    },
+    {
+      "team": "Qatar",
+      "team_is": "Katar",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": -0.296,
+      "lower": -0.5424,
+      "upper": -0.0866
+    },
+    {
+      "team": "Qatar",
+      "team_is": "Katar",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": -0.296,
+      "lower": -0.6813,
+      "upper": 0.0297
+    },
+    {
+      "team": "Saudi Arabia",
+      "team_is": "Sádi-Arabía",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.4206,
+      "lower": 0.3236,
+      "upper": 0.5174
+    },
+    {
+      "team": "Saudi Arabia",
+      "team_is": "Sádi-Arabía",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.4206,
+      "lower": 0.2337,
+      "upper": 0.6071
+    },
+    {
+      "team": "Saudi Arabia",
+      "team_is": "Sádi-Arabía",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.4206,
+      "lower": 0.1333,
+      "upper": 0.7107
+    },
+    {
+      "team": "Scotland",
+      "team_is": "Skotland",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.4108,
+      "lower": 0.3063,
+      "upper": 0.5245
+    },
+    {
+      "team": "Scotland",
+      "team_is": "Skotland",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.4108,
+      "lower": 0.2119,
+      "upper": 0.6237
+    },
+    {
+      "team": "Scotland",
+      "team_is": "Skotland",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.4108,
+      "lower": 0.1067,
+      "upper": 0.7446
+    },
+    {
+      "team": "Senegal",
+      "team_is": "Senegal",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.7327,
+      "lower": 0.6055,
+      "upper": 0.8522
+    },
+    {
+      "team": "Senegal",
+      "team_is": "Senegal",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.7327,
+      "lower": 0.4925,
+      "upper": 0.9646
+    },
+    {
+      "team": "Senegal",
+      "team_is": "Senegal",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.7327,
+      "lower": 0.3731,
+      "upper": 1.0979
+    },
+    {
+      "team": "South Africa",
+      "team_is": "Suður-Afríka",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.3867,
+      "lower": 0.2639,
+      "upper": 0.5081
+    },
+    {
+      "team": "South Africa",
+      "team_is": "Suður-Afríka",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.3867,
+      "lower": 0.1474,
+      "upper": 0.6216
+    },
+    {
+      "team": "South Africa",
+      "team_is": "Suður-Afríka",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.3867,
+      "lower": 0.0269,
+      "upper": 0.7764
+    },
+    {
+      "team": "South Korea",
+      "team_is": "Suður-Kórea",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.4988,
+      "lower": 0.3881,
+      "upper": 0.6059
+    },
+    {
+      "team": "South Korea",
+      "team_is": "Suður-Kórea",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.4988,
+      "lower": 0.2797,
+      "upper": 0.7108
+    },
+    {
+      "team": "South Korea",
+      "team_is": "Suður-Kórea",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.4988,
+      "lower": 0.1618,
+      "upper": 0.8261
+    },
+    {
+      "team": "Spain",
+      "team_is": "Spánn",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 1.2928,
+      "lower": 1.1668,
+      "upper": 1.427
+    },
+    {
+      "team": "Spain",
+      "team_is": "Spánn",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 1.2928,
+      "lower": 1.0525,
+      "upper": 1.5586
+    },
+    {
+      "team": "Spain",
+      "team_is": "Spánn",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 1.2928,
+      "lower": 0.9244,
+      "upper": 1.7325
+    },
+    {
+      "team": "Sweden",
+      "team_is": "Svíþjóð",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.1712,
+      "lower": 0.0697,
+      "upper": 0.2739
+    },
+    {
+      "team": "Sweden",
+      "team_is": "Svíþjóð",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.1712,
+      "lower": -0.0197,
+      "upper": 0.3635
+    },
+    {
+      "team": "Sweden",
+      "team_is": "Svíþjóð",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.1712,
+      "lower": -0.1394,
+      "upper": 0.4641
+    },
+    {
+      "team": "Switzerland",
+      "team_is": "Sviss",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.6862,
+      "lower": 0.5779,
+      "upper": 0.7955
+    },
+    {
+      "team": "Switzerland",
+      "team_is": "Sviss",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.6862,
+      "lower": 0.4835,
+      "upper": 0.9052
+    },
+    {
+      "team": "Switzerland",
+      "team_is": "Sviss",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.6862,
+      "lower": 0.3722,
+      "upper": 1.0436
+    },
+    {
+      "team": "Tunisia",
+      "team_is": "Túnis",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.5769,
+      "lower": 0.4339,
+      "upper": 0.7024
+    },
+    {
+      "team": "Tunisia",
+      "team_is": "Túnis",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.5769,
+      "lower": 0.2682,
+      "upper": 0.8133
+    },
+    {
+      "team": "Tunisia",
+      "team_is": "Túnis",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.5769,
+      "lower": 0.0156,
+      "upper": 0.9307
+    },
+    {
+      "team": "Turkey",
+      "team_is": "Tyrkland",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.4066,
+      "lower": 0.304,
+      "upper": 0.5187
+    },
+    {
+      "team": "Turkey",
+      "team_is": "Tyrkland",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.4066,
+      "lower": 0.2086,
+      "upper": 0.6161
+    },
+    {
+      "team": "Turkey",
+      "team_is": "Tyrkland",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.4066,
+      "lower": 0.1276,
+      "upper": 0.7435
+    },
+    {
+      "team": "United States",
+      "team_is": "Bandaríkin",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.3064,
+      "lower": 0.1591,
+      "upper": 0.4412
+    },
+    {
+      "team": "United States",
+      "team_is": "Bandaríkin",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.3064,
+      "lower": -0.0039,
+      "upper": 0.54
+    },
+    {
+      "team": "United States",
+      "team_is": "Bandaríkin",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.3064,
+      "lower": -0.1878,
+      "upper": 0.6647
+    },
+    {
+      "team": "Uruguay",
+      "team_is": "Úrúgvæ",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 1.0804,
+      "lower": 0.9471,
+      "upper": 1.2189
+    },
+    {
+      "team": "Uruguay",
+      "team_is": "Úrúgvæ",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 1.0804,
+      "lower": 0.82,
+      "upper": 1.3453
+    },
+    {
+      "team": "Uruguay",
+      "team_is": "Úrúgvæ",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 1.0804,
+      "lower": 0.6732,
+      "upper": 1.4814
+    },
+    {
+      "team": "Uzbekistan",
+      "team_is": "Úsbekistan",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.5,
+      "median": 0.3641,
+      "lower": 0.2201,
+      "upper": 0.4959
+    },
+    {
+      "team": "Uzbekistan",
+      "team_is": "Úsbekistan",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.8,
+      "median": 0.3641,
+      "lower": 0.1062,
+      "upper": 0.6139
+    },
+    {
+      "team": "Uzbekistan",
+      "team_is": "Úsbekistan",
+      "component": "defence",
+      "location": "avg",
+      "coverage": 0.95,
+      "median": 0.3641,
+      "lower": -0.0254,
+      "upper": 0.7536
+    }
+  ]
+}

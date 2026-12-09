@@ -1,0 +1,77 @@
+name: CI Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    env:
+      GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
+      R_KEEP_PKG_SOURCE: yes
+      # Same pin as fit.yml / world-cup.yml, and the same cache key below, so a
+      # PR run restores the toolchain those workflows already built on main.
+      CMDSTAN_VERSION: '2.38.0'
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: '4.5.3' # pinned to the local R version, not 'release'
+          use-public-rspm: true
+
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        env:
+          PKG_SYSREQS: "false"
+        with:
+          dependencies: '"hard"'
+          extra-packages: |
+            any::devtools
+            any::testthat
+
+      - name: Reinstall V8 from source with bundled static libv8
+        env:
+          DOWNLOAD_STATIC_LIBV8: "1"
+        run: |
+          Rscript -e 'install.packages("V8", type = "source", repos = c(CRAN = "https://cloud.r-project.org"))'
+
+      # Without the cmdstan toolchain, test-stan-compile.R and the fit_model
+      # test in test-model-fit.R both skip ("cmdstan not installed"), so no
+      # Stan model was compiled by any CI run: a broken .stan file passed green.
+      # The cmdstanr R package already arrives via DESCRIPTION's
+      # `Remotes: stan-dev/cmdstanr`; only the toolchain was missing.
+      #
+      # ~/.cmdstan holds compiled objects (main.o, libtbb, the precompiled
+      # header) that every model is linked against, so a cached copy is only
+      # valid on the image and compiler that built it. The key carries both, so
+      # a moved `ubuntu-latest` is a cache miss and CmdStan is rebuilt in place
+      # (test-workflow-cmdstan-cache.R).
+      - name: Identify the runner image for the CmdStan cache key
+        id: image
+        run: |
+          . /etc/os-release
+          echo "id=${ID}-${VERSION_ID}-$(uname -m)-gcc$(g++ -dumpfullversion)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache CmdStan installation
+        id: cache-cmdstan
+        uses: actions/cache@v5
+        with:
+          path: ~/.cmdstan
+          key: cmdstan-${{ env.CMDSTAN_VERSION }}-${{ steps.image.outputs.id }}
+
+      - name: Install CmdStan if not cached
+        if: steps.cache-cmdstan.outputs.cache-hit != 'true'
+        run: Rscript -e 'cmdstanr::install_cmdstan(version = Sys.getenv("CMDSTAN_VERSION"), cores = 2)'
+
+      - name: Run tests
+        run: |
+          Rscript -e 'devtools::test(stop_on_failure = TRUE)'

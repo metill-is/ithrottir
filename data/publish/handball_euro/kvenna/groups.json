@@ -1,0 +1,741 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-09T11:14:40Z",
+  "groups": [
+    {
+      "group": "A",
+      "label_is": "Riðill A",
+      "stage": "preliminary",
+      "venue_is": "Oradea",
+      "advance_n": 2,
+      "teams": [
+        {
+          "team": "Montenegro",
+          "team_is": "Svartfjallaland",
+          "iso2": "me",
+          "played": 3,
+          "won": 3,
+          "drawn": 0,
+          "lost": 0,
+          "points": 6,
+          "gf": 92,
+          "ga": 77,
+          "gd": 15,
+          "proj_points": 6,
+          "proj_gd": 15,
+          "p_pos": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "p_advance": 1
+        },
+        {
+          "team": "Hungary",
+          "team_is": "Ungverjaland",
+          "iso2": "hu",
+          "played": 3,
+          "won": 1,
+          "drawn": 1,
+          "lost": 1,
+          "points": 3,
+          "gf": 93,
+          "ga": 87,
+          "gd": 6,
+          "proj_points": 3,
+          "proj_gd": 6,
+          "p_pos": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "p_advance": 1
+        },
+        {
+          "team": "Slovenia",
+          "team_is": "Slóvenía",
+          "iso2": "si",
+          "played": 3,
+          "won": 1,
+          "drawn": 1,
+          "lost": 1,
+          "points": 3,
+          "gf": 92,
+          "ga": 90,
+          "gd": 2,
+          "proj_points": 3,
+          "proj_gd": 2,
+          "p_pos": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "p_advance": 0
+        },
+        {
+          "team": "Iceland",
+          "team_is": "Ísland",
+          "iso2": "is",
+          "played": 3,
+          "won": 0,
+          "drawn": 0,
+          "lost": 3,
+          "points": 0,
+          "gf": 73,
+          "ga": 96,
+          "gd": -23,
+          "proj_points": 0,
+          "proj_gd": -23,
+          "p_pos": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "p_advance": 0
+        }
+      ]
+    },
+    {
+      "group": "B",
+      "label_is": "Riðill B",
+      "stage": "preliminary",
+      "venue_is": "Cluj-Napoca",
+      "advance_n": 2,
+      "teams": [
+        {
+          "team": "Norway",
+          "team_is": "Noregur",
+          "iso2": "no",
+          "played": 3,
+          "won": 3,
+          "drawn": 0,
+          "lost": 0,
+          "points": 6,
+          "gf": 100,
+          "ga": 63,
+          "gd": 37,
+          "proj_points": 6,
+          "proj_gd": 37,
+          "p_pos": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "p_advance": 1
+        },
+        {
+          "team": "Romania",
+          "team_is": "Rúmenía",
+          "iso2": "ro",
+          "played": 3,
+          "won": 2,
+          "drawn": 0,
+          "lost": 1,
+          "points": 4,
+          "gf": 89,
+          "ga": 75,
+          "gd": 14,
+          "proj_points": 4,
+          "proj_gd": 14,
+          "p_pos": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "p_advance": 1
+        },
+        {
+          "team": "Switzerland",
+          "team_is": "Sviss",
+          "iso2": "ch",
+          "played": 3,
+          "won": 1,
+          "drawn": 0,
+          "lost": 2,
+          "points": 2,
+          "gf": 72,
+          "ga": 94,
+          "gd": -22,
+          "proj_points": 2,
+          "proj_gd": -22,
+          "p_pos": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "p_advance": 0
+        },
+        {
+          "team": "North Macedonia",
+          "team_is": "Norður-Makedónía",
+          "iso2": "mk",
+          "played": 3,
+          "won": 0,
+          "drawn": 0,
+          "lost": 3,
+          "points": 0,
+          "gf": 69,
+          "ga": 98,
+          "gd": -29,
+          "proj_points": 0,
+          "proj_gd": -29,
+          "p_pos": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "p_advance": 0
+        }
+      ]
+    },
+    {
+      "group": "C",
+      "label_is": "Riðill C",
+      "stage": "preliminary",
+      "venue_is": "Antalya",
+      "advance_n": 2,
+      "teams": [
+        {
+          "team": "Denmark",
+          "team_is": "Danmörk",
+          "iso2": "dk",
+          "played": 3,
+          "won": 3,
+          "drawn": 0,
+          "lost": 0,
+          "points": 6,
+          "gf": 117,
+          "ga": 65,
+          "gd": 52,
+          "proj_points": 6,
+          "proj_gd": 52,
+          "p_pos": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "p_advance": 1
+        },
+        {
+          "team": "Spain",
+          "team_is": "Spánn",
+          "iso2": "es",
+          "played": 3,
+          "won": 2,
+          "drawn": 0,
+          "lost": 1,
+          "points": 4,
+          "gf": 96,
+          "ga": 69,
+          "gd": 27,
+          "proj_points": 4,
+          "proj_gd": 27,
+          "p_pos": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "p_advance": 1
+        },
+        {
+          "team": "Turkey",
+          "team_is": "Tyrkland",
+          "iso2": "tr",
+          "played": 3,
+          "won": 1,
+          "drawn": 0,
+          "lost": 2,
+          "points": 2,
+          "gf": 52,
+          "ga": 102,
+          "gd": -50,
+          "proj_points": 2,
+          "proj_gd": -50,
+          "p_pos": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "p_advance": 0
+        },
+        {
+          "team": "Greece",
+          "team_is": "Grikkland",
+          "iso2": "gr",
+          "played": 3,
+          "won": 0,
+          "drawn": 0,
+          "lost": 3,
+          "points": 0,
+          "gf": 69,
+          "ga": 98,
+          "gd": -29,
+          "proj_points": 0,
+          "proj_gd": -29,
+          "p_pos": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "p_advance": 0
+        }
+      ]
+    },
+    {
+      "group": "D",
+      "label_is": "Riðill D",
+      "stage": "preliminary",
+      "venue_is": "Brno",
+      "advance_n": 2,
+      "teams": [
+        {
+          "team": "Netherlands",
+          "team_is": "Holland",
+          "iso2": "nl",
+          "played": 3,
+          "won": 2,
+          "drawn": 0,
+          "lost": 1,
+          "points": 4,
+          "gf": 99,
+          "ga": 72,
+          "gd": 27,
+          "proj_points": 4,
+          "proj_gd": 27,
+          "p_pos": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "p_advance": 1
+        },
+        {
+          "team": "Croatia",
+          "team_is": "Króatía",
+          "iso2": "hr",
+          "played": 3,
+          "won": 2,
+          "drawn": 0,
+          "lost": 1,
+          "points": 4,
+          "gf": 75,
+          "ga": 81,
+          "gd": -6,
+          "proj_points": 4,
+          "proj_gd": -6,
+          "p_pos": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "p_advance": 1
+        },
+        {
+          "team": "Czech Republic",
+          "team_is": "Tékkland",
+          "iso2": "cz",
+          "played": 3,
+          "won": 1,
+          "drawn": 0,
+          "lost": 2,
+          "points": 2,
+          "gf": 70,
+          "ga": 90,
+          "gd": -20,
+          "proj_points": 2,
+          "proj_gd": -20,
+          "p_pos": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "p_advance": 0
+        },
+        {
+          "team": "Austria",
+          "team_is": "Austurríki",
+          "iso2": "at",
+          "played": 3,
+          "won": 1,
+          "drawn": 0,
+          "lost": 2,
+          "points": 2,
+          "gf": 85,
+          "ga": 86,
+          "gd": -1,
+          "proj_points": 2,
+          "proj_gd": -1,
+          "p_pos": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "p_advance": 0
+        }
+      ]
+    },
+    {
+      "group": "E",
+      "label_is": "Riðill E",
+      "stage": "preliminary",
+      "venue_is": "Katowice",
+      "advance_n": 2,
+      "teams": [
+        {
+          "team": "France",
+          "team_is": "Frakkland",
+          "iso2": "fr",
+          "played": 2,
+          "won": 2,
+          "drawn": 0,
+          "lost": 0,
+          "points": 4,
+          "gf": 68,
+          "ga": 35,
+          "gd": 33,
+          "proj_points": 6,
+          "proj_gd": 51.08,
+          "p_pos": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "p_advance": 1
+        },
+        {
+          "team": "Poland",
+          "team_is": "Pólland",
+          "iso2": "pl",
+          "played": 2,
+          "won": 1,
+          "drawn": 0,
+          "lost": 1,
+          "points": 2,
+          "gf": 49,
+          "ga": 54,
+          "gd": -5,
+          "proj_points": 3.42,
+          "proj_gd": -1.71,
+          "p_pos": [
+            0,
+            0.74,
+            0.26,
+            0
+          ],
+          "p_advance": 0.74
+        },
+        {
+          "team": "Faroe Islands",
+          "team_is": "Færeyjar",
+          "iso2": "fo",
+          "played": 2,
+          "won": 1,
+          "drawn": 0,
+          "lost": 1,
+          "points": 2,
+          "gf": 50,
+          "ga": 63,
+          "gd": -13,
+          "proj_points": 2.58,
+          "proj_gd": -16.29,
+          "p_pos": [
+            0,
+            0.26,
+            0.74,
+            0
+          ],
+          "p_advance": 0.26
+        },
+        {
+          "team": "Ukraine",
+          "team_is": "Úkraína",
+          "iso2": "ua",
+          "played": 2,
+          "won": 0,
+          "drawn": 0,
+          "lost": 2,
+          "points": 0,
+          "gf": 49,
+          "ga": 64,
+          "gd": -15,
+          "proj_points": 0,
+          "proj_gd": -33.08,
+          "p_pos": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "p_advance": 0
+        }
+      ]
+    },
+    {
+      "group": "F",
+      "label_is": "Riðill F",
+      "stage": "preliminary",
+      "venue_is": "Bratislava",
+      "advance_n": 2,
+      "teams": [
+        {
+          "team": "Germany",
+          "team_is": "Þýskaland",
+          "iso2": "de",
+          "played": 3,
+          "won": 3,
+          "drawn": 0,
+          "lost": 0,
+          "points": 6,
+          "gf": 91,
+          "ga": 54,
+          "gd": 37,
+          "proj_points": 6,
+          "proj_gd": 37,
+          "p_pos": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "p_advance": 1
+        },
+        {
+          "team": "Sweden",
+          "team_is": "Svíþjóð",
+          "iso2": "se",
+          "played": 3,
+          "won": 2,
+          "drawn": 0,
+          "lost": 1,
+          "points": 4,
+          "gf": 84,
+          "ga": 64,
+          "gd": 20,
+          "proj_points": 4,
+          "proj_gd": 20,
+          "p_pos": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "p_advance": 1
+        },
+        {
+          "team": "Slovakia",
+          "team_is": "Slóvakía",
+          "iso2": "sk",
+          "played": 3,
+          "won": 0,
+          "drawn": 1,
+          "lost": 2,
+          "points": 1,
+          "gf": 59,
+          "ga": 83,
+          "gd": -24,
+          "proj_points": 1,
+          "proj_gd": -24,
+          "p_pos": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "p_advance": 0
+        },
+        {
+          "team": "Serbia",
+          "team_is": "Serbía",
+          "iso2": "rs",
+          "played": 3,
+          "won": 0,
+          "drawn": 1,
+          "lost": 2,
+          "points": 1,
+          "gf": 51,
+          "ga": 84,
+          "gd": -33,
+          "proj_points": 1,
+          "proj_gd": -33,
+          "p_pos": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "p_advance": 0
+        }
+      ]
+    },
+    {
+      "group": "I",
+      "label_is": "Milliriðill I",
+      "stage": "main",
+      "venue_is": "Cluj-Napoca",
+      "advance_n": 2,
+      "teams": [
+        {
+          "team": "Denmark",
+          "team_is": "Danmörk",
+          "iso2": "dk",
+          "played": 1,
+          "won": 1,
+          "drawn": 0,
+          "lost": 0,
+          "points": 2,
+          "gf": 36,
+          "ga": 23,
+          "gd": 13,
+          "proj_points": 7.64,
+          "proj_gd": 27.47,
+          "p_pos": [
+            0.2955,
+            0.5316,
+            0.1285,
+            0.0326,
+            0.0104,
+            0.0015
+          ],
+          "p_advance": 0.8271
+        },
+        {
+          "team": "Montenegro",
+          "team_is": "Svartfjallaland",
+          "iso2": "me",
+          "played": 1,
+          "won": 1,
+          "drawn": 0,
+          "lost": 0,
+          "points": 2,
+          "gf": 33,
+          "ga": 28,
+          "gd": 5,
+          "proj_points": 3.63,
+          "proj_gd": -17.87,
+          "p_pos": [
+            0.0052,
+            0.0415,
+            0.2169,
+            0.2698,
+            0.2628,
+            0.2037
+          ],
+          "p_advance": 0.0468
+        },
+        {
+          "team": "Norway",
+          "team_is": "Noregur",
+          "iso2": "no",
+          "played": 1,
+          "won": 1,
+          "drawn": 0,
+          "lost": 0,
+          "points": 2,
+          "gf": 26,
+          "ga": 24,
+          "gd": 2,
+          "proj_points": 8.97,
+          "proj_gd": 31.6,
+          "p_pos": [
+            0.6822,
+            0.2789,
+            0.032,
+            0.0055,
+            0.0013,
+            0.0001
+          ],
+          "p_advance": 0.9611
+        },
+        {
+          "team": "Romania",
+          "team_is": "Rúmenía",
+          "iso2": "ro",
+          "played": 1,
+          "won": 0,
+          "drawn": 0,
+          "lost": 1,
+          "points": 0,
+          "gf": 24,
+          "ga": 26,
+          "gd": -2,
+          "proj_points": 3.77,
+          "proj_gd": -4.17,
+          "p_pos": [
+            0.0054,
+            0.0757,
+            0.2787,
+            0.25,
+            0.2087,
+            0.1814
+          ],
+          "p_advance": 0.0812
+        },
+        {
+          "team": "Hungary",
+          "team_is": "Ungverjaland",
+          "iso2": "hu",
+          "played": 1,
+          "won": 0,
+          "drawn": 0,
+          "lost": 1,
+          "points": 0,
+          "gf": 28,
+          "ga": 33,
+          "gd": -5,
+          "proj_points": 3.02,
+          "proj_gd": -13.92,
+          "p_pos": [
+            0.0094,
+            0.0566,
+            0.158,
+            0.2106,
+            0.2583,
+            0.3072
+          ],
+          "p_advance": 0.0659
+        },
+        {
+          "team": "Spain",
+          "team_is": "Spánn",
+          "iso2": "es",
+          "played": 1,
+          "won": 0,
+          "drawn": 0,
+          "lost": 1,
+          "points": 0,
+          "gf": 23,
+          "ga": 36,
+          "gd": -13,
+          "proj_points": 2.97,
+          "proj_gd": -23.1,
+          "p_pos": [
+            0.0024,
+            0.0157,
+            0.186,
+            0.2316,
+            0.2584,
+            0.306
+          ],
+          "p_advance": 0.018
+        }
+      ]
+    }
+  ]
+}
