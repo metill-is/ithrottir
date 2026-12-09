@@ -26,18 +26,22 @@
   )
 }
 
-# A fake release server: upload one dry run into `server`, laid out as
-# <server>/<tag>/<asset>, and copy its index file into `index_dir`.
+# A fake release server: build every partition under `beliefs` into
+# <server>/<tag>/<asset> (as a release download URL lays them out) and write
+# the index file into `index_dir`. Bypasses the upload's complete-cell rule,
+# which test-state-store-hardening.R covers.
 .st_dry_upload <- function(beliefs, server, index_dir, tag, created_at) {
-  rows <- state_upload(
-    beliefs_root = beliefs, index_dir = index_dir, tag = tag,
-    dry_run_dir = server, created_at = created_at, gh = NULL
-  )
-  if (nrow(rows)) {
-    dir.create(index_dir, recursive = TRUE, showWarnings = FALSE)
-    file.copy(file.path(server, "index", paste0(tag, ".csv")), index_dir)
-  }
-  rows
+  parts <- state_discover_partitions(beliefs)
+  rows <- state_build_assets(parts, beliefs, file.path(server, tag), tag, created_at)
+  state_write_index(rows[.state_index_cols], file.path(index_dir, paste0(tag, ".csv")))
+  rows[.state_index_cols]
+}
+
+# A complete football cell: football writes no archive.
+.st_football_cell <- function(root, date = "2026-12-01") {
+  .st_write_part(root, "latest", "football", "male", fit_date_col = date)
+  .st_write_part(root, "extracts", "football", "male", date, files = "predicted_matches.parquet")
+  .st_write_part(root, "diagnostics", "football", "male", date)
 }
 
 test_that("asset names round-trip and stay within GitHub's plain characters", {
@@ -231,7 +235,7 @@ test_that("restore fails closed on a bad hash, a wrong size or a failed download
   expect_identical(calls, 1L)
 })
 
-test_that("the fit assert errors when a cell's newest diagnostics are not restored", {
+test_that("the fit assert errors when a cell's diagnostics at the last fit are not restored", {
   src <- withr::local_tempdir()
   server <- withr::local_tempdir()
   index <- withr::local_tempdir()
@@ -244,7 +248,7 @@ test_that("the fit assert errors when a cell's newest diagnostics are not restor
   expect_error(state_restore(c("latest", "extracts"),
     assert = "fit", beliefs_root = dest,
     index_dir = index, base_url = base
-  ), "newest diagnostics")
+  ), "diagnostics at the last fit")
   expect_no_error(state_restore(.state_stores,
     assert = "fit", beliefs_root = dest,
     index_dir = index, base_url = base
@@ -274,7 +278,8 @@ test_that("the leak gate catches a forbidden word in a parquet string and a home
 
   # The upload refuses before building anything.
   root <- withr::local_tempdir()
-  d <- .st_write_part(root, "extracts", "football", "male", "2026-12-01")
+  .st_football_cell(root)
+  d <- file.path(root, "extracts/sport=football/country=iceland/sex=male/fit_date=2026-12-01")
   file.copy(dirty, file.path(d, "dirty.parquet"))
   out <- withr::local_tempdir()
   expect_error(state_upload(
@@ -315,6 +320,7 @@ test_that("the leak gate's hashes are the tracked-file check's hashes", {
       },
       download_asset = function(tag, asset, dir, repo) stop("not expected"),
       publish = function(tag, repo) step("publish"),
+      release_info = function(tag, repo) list(is_draft = TRUE, published_at = NA_character_),
       delete = function(tag, repo) step("delete")
     )
   )
@@ -323,24 +329,28 @@ test_that("the leak gate's hashes are the tracked-file check's hashes", {
 test_that("upload runs draft, upload, verify, publish, then index; a failure at any step writes no index", {
   for (fail in c("create_draft", "upload", "list_assets", "verify", "publish")) {
     root <- withr::local_tempdir()
-    .st_write_part(root, "extracts", "football", "male", "2026-12-01")
+    .st_football_cell(root)
     index <- file.path(withr::local_tempdir(), "index")
     fake <- .st_fake_gh(fail)
     expect_error(
       state_upload(
         beliefs_root = root, index_dir = index, tag = "state-5-1",
         target = "abc", repo = "o/r", gh = fake$gh
-      ), "failed before publish",
+      ), if (fail == "create_draft") "nothing deleted" else "draft deleted",
       info = fail
     )
     expect_false(file.exists(file.path(index, "state-5-1.csv")), info = fail)
-    expect_identical(utils::tail(fake$log$calls, 1L), "delete", info = fail)
+    # A draft this call created is deleted; a failed create deletes nothing.
+    if (fail == "create_draft") {
+      expect_false("delete" %in% fake$log$calls, info = fail)
+    } else {
+      expect_identical(utils::tail(fake$log$calls, 1L), "delete", info = fail)
+    }
     if (fail != "publish") expect_false("publish" %in% fake$log$calls, info = fail)
     expect_identical(nrow(state_read_manifest(root)), 0L, info = fail)
   }
   root <- withr::local_tempdir()
-  .st_write_part(root, "extracts", "football", "male", "2026-12-01")
-  .st_write_part(root, "latest", "football", "male", fit_date_col = "2026-12-01")
+  .st_football_cell(root)
   index <- file.path(withr::local_tempdir(), "index")
   fake <- .st_fake_gh()
   rows <- state_upload(
@@ -349,9 +359,10 @@ test_that("upload runs draft, upload, verify, publish, then index; a failure at 
   )
   expect_identical(fake$log$calls, c("create_draft", "upload", "list_assets", "publish"))
   idx <- state_read_index(index)
-  expect_identical(nrow(idx), 2L)
+  expect_identical(nrow(idx), 3L)
   expect_setequal(idx$asset, c(
     "extracts__football-iceland-male__2026-12-01.tar.gz",
+    "diagnostics__football-iceland-male__2026-12-01.tar.gz",
     "latest__football-iceland-male__2026-12-01.tar.gz"
   ))
   # A second run with nothing changed makes no release.
@@ -388,8 +399,13 @@ test_that("end to end: real predecessor state survives upload and restore byte f
   }
   server <- withr::local_tempdir()
   index <- withr::local_tempdir()
-  rows <- .st_dry_upload(src, server, index, "state-local-e2e", "2026-12-09T00:00:00Z")
+  # The real upload path (leak gate, complete-cell rule) in dry-run mode.
+  rows <- state_upload(
+    beliefs_root = src, index_dir = file.path(server, "unused"), tag = "state-local-e2e",
+    dry_run_dir = server, created_at = "2026-12-09T00:00:00Z", gh = NULL
+  )
   expect_gt(nrow(rows), 10L)
+  file.copy(file.path(server, "index", "state-local-e2e.csv"), index)
   dest <- withr::local_tempdir()
   state_restore(.state_stores,
     scope = "all", assert = "fit", beliefs_root = dest,
@@ -399,23 +415,4 @@ test_that("end to end: real predecessor state survives upload and restore byte f
   b <- sort(list.files(dest, recursive = TRUE), method = "radix")
   expect_identical(a, b)
   expect_identical(unname(tools::md5sum(file.path(src, a))), unname(tools::md5sum(file.path(dest, b))))
-})
-
-test_that("the index can be read as committed at a git ref, not as checked out", {
-  skip_if(Sys.which("git") == "", "git needed")
-  repo <- withr::local_tempdir()
-  git <- function(...) system2("git", c("-C", repo, ...), stdout = TRUE, stderr = TRUE)
-  git("init", "-q")
-  git("config", "user.email", "t@example.com")
-  git("config", "user.name", "t")
-  index <- file.path(repo, "data", "state", "index")
-  state_write_index(.st_index_row("state-1-1", "archive"), file.path(index, "state-1-1.csv"))
-  git("add", ".")
-  git("commit", "-q", "-m", "one")
-  unlink(file.path(repo, "data"), recursive = TRUE)
-  # The working tree has no index at all; the ref still does.
-  expect_identical(nrow(state_read_index(index)), 0L)
-  got <- state_read_index(index, git_ref = "HEAD")
-  expect_identical(got$tag, "state-1-1")
-  expect_identical(got$bytes, 1)
 })
