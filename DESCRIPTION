@@ -38,11 +38,9 @@ Imports:
 Suggests:
     cmdstanr,
     digest,
-    INLA,
     testthat (>= 3.0.0)
 Remotes:
     stan-dev/cmdstanr
-Additional_repositories: https://inla.r-inla-download.org/R/stable
 Config/testthat/edition: 3
 RoxygenNote: 7.3.3
 Collate:
