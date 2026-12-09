@@ -150,9 +150,9 @@ NULL
   # The 2DT extractor now writes the same six division-keyed parquets football
   # does, `round_strengths_quantiles` included: all three Stan models declare
   # the identical `array[N_rounds] vector[K] offense` / `defense` surface. It is
-  # REQUIRED rather than optional because data/beliefs/extracts/ holds no
-  # basketball or handball partition at all yet -- there is no pre-contract
-  # history for it to mark incomplete, unlike football's.
+  # REQUIRED rather than optional because every basketball and handball
+  # extracts partition was written after the contract -- there is no
+  # pre-contract history for it to mark incomplete, unlike football's.
   twodt_required <- football_required
 
   twodt <- function(units, has_ties, tie_threshold,

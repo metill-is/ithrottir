@@ -1,7 +1,9 @@
-# WS13 (Plan B follow-on): data/beliefs/extracts/ is the SOLE publish input
-# and is git-tracked and committed by fit.yml on every run. Nothing pruned it,
-# so it reached 1.3 GB across 99 partitions (~22 MB per football fit, ~24 fits
-# a month) inside a 1.7 GB .git that CI full-clones on every workflow run.
+# WS13 (Plan B follow-on): data/beliefs/extracts/ was git-tracked and
+# committed by fit.yml on every run. Nothing pruned it, so it reached 1.3 GB
+# across 99 partitions (~22 MB per football fit, ~24 fits a month) inside a
+# 1.7 GB .git that CI full-clones on every workflow run. Model state now lives
+# in GitHub releases (R/state-store.R) and nothing deletes from it, so
+# scripts/03_fit.R no longer prunes; prune_extracts() stays for local trees.
 #
 # The invariant that makes pruning safe: publish reads the NEWEST partition
 # per cell (read_extracted_iceland with fit_date = NULL), so the newest must
@@ -97,17 +99,14 @@ test_that("cells are pruned independently of one another", {
                                    "sex=male", "fit_date=2026-01-01")))
 })
 
-test_that("03_fit.R prunes only when something was actually fitted", {
-  # A skip-only fit run writes no new partition, so there is nothing to age
-  # out. Pruning anyway would delete history on a run that produced nothing --
-  # and every off-season day is a skip-only run.
+test_that("03_fit.R does not prune: release-held state is never deleted", {
+  # Owner decision (2026-12): with model state in GitHub releases, old
+  # partitions cost nothing in the checkout, and publish reads extracts and
+  # archive history, so the fit must not delete any.
   src <- readLines(testthat::test_path("..", "..", "scripts", "03_fit.R"),
                    warn = FALSE)
-  i <- grep("prune_extracts", src)
-  expect_length(i, 1L)
-  guard <- grep("if \\(fitted > 0L\\)", src)
-  expect_length(guard, 1L)
-  expect_lt(guard, i)   # the guard opens before the call
+  body <- src[!grepl("^\\s*#", src)]
+  expect_false(any(grepl("prune_extracts", body, fixed = TRUE)))
 })
 
 test_that("retention keeps the earliest partition per cell per season", {
