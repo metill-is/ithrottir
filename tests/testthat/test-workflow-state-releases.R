@@ -38,13 +38,23 @@ test_that("fit.yml restores before the fit, uploads after it, then commits only 
   expect_match(r$line, "--stores latest,extracts,archive,diagnostics", fixed = TRUE)
   expect_match(r$line, "--scope newest", fixed = TRUE)
   expect_match(r$line, "--assert fit", fixed = TRUE)
-  # The index as it is on main now, not as this run checked it out.
-  expect_match(r$line, "--index-ref FETCH_HEAD", fixed = TRUE)
-  expect_match(steps[[r$at]]$run, "git fetch --no-tags --depth=1 origin main", fixed = TRUE)
+  # One snapshot: code, facts and index all from main as it is when the job
+  # starts inside the `fit` group, and the index read from that checkout.
+  co <- steps[[.wf_step_at(steps, "^actions/checkout@")]]
+  expect_identical(co$with$ref, "main")
+  expect_false(grepl("--index-ref", r$line, fixed = TRUE))
+  expect_false(grepl("git fetch", steps[[r$at]]$run, fixed = TRUE))
   expect_identical(steps[[r$at]]$id, "restore")
+  expect_identical(steps[[up]]$id, "upload")
   expect_identical(steps[[up]]$env$GH_TOKEN, "${{ github.token }}")
+  # The index file is kept as an artifact before the push, and exactly that
+  # file is staged.
+  art <- .wf_step_at(steps, "^actions/upload-artifact@")
+  expect_true(up < art && art < commit)
+  expect_identical(steps[[art]]$with$path, "${{ steps.upload.outputs.index }}")
+  expect_identical(steps[[commit]]$env$INDEX_FILE, "${{ steps.upload.outputs.index }}")
   adds <- trimws(grep("git add", strsplit(steps[[commit]]$run, "\n")[[1]], value = TRUE))
-  expect_identical(adds, "if [ -d data/state/index ]; then git add data/state/index/; fi")
+  expect_identical(adds, 'git add -- "$INDEX_FILE"')
 })
 
 test_that("publish and republish restore a cached 400-day window before publishing", {
@@ -61,10 +71,9 @@ test_that("publish and republish restore a cached 400-day window before publishi
     expect_identical(trimws(w$`restore-keys`), "state-publish-", info = wf)
     paths <- trimws(strsplit(trimws(w$path), "\n")[[1]])
     # Never the tracked accumulator: a cached copy would overwrite main's.
-    expect_setequal(paths, c(
-      "data/beliefs/extracts", "data/beliefs/archive",
-      "data/beliefs/.state-manifest.csv"
-    ))
+    # The verified tarball cache and the manifest; the visible tree is
+    # rebuilt from them, so it is exactly what the index selects.
+    expect_setequal(paths, c("data/beliefs/.state-cache", "data/beliefs/.state-manifest.csv"))
   }
 })
 
@@ -72,7 +81,12 @@ test_that("the health check and the engine reference restore what they read", {
   skip_if_not(dir.exists(.wf_dir), "workflow dir not present")
   steps <- .wf_steps("healthcheck.yml")
   r <- .wf_restore_args(steps)
-  expect_lt(r$at, .wf_step_at(steps, "scripts/07_healthcheck.R"))
+  hc <- .wf_step_at(steps, "scripts/07_healthcheck.R")
+  expect_lt(r$at, hc)
+  # A failed restore still writes and commits a FAIL snapshot.
+  expect_identical(steps[[r$at]]$id, "restore")
+  expect_true(isTRUE(steps[[r$at]]$`continue-on-error`))
+  expect_match(steps[[hc]]$run, "steps.restore.outcome == 'failure' && '--state-restore-failed'", fixed = TRUE)
   expect_match(r$line, "--stores latest,extracts,archive,diagnostics --scope newest --assert health", fixed = TRUE)
   steps <- .wf_steps("engine-reference.yml")
   r <- .wf_restore_args(steps)

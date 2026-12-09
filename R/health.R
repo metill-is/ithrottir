@@ -46,6 +46,24 @@ health_row <- function(check, scope, status, value, threshold) {
   )
 }
 
+#' Health row for a failed model-state restore
+#'
+#' healthcheck.yml runs scripts/07_healthcheck.R with --state-restore-failed
+#' when scripts/state_restore.R failed, so the committed snapshot says FAIL
+#' instead of the site keeping an old green one.
+#' @param failed Did the restore fail?
+#' @return One FAIL row, or no rows.
+#' @noRd
+health_state_restore_row <- function(failed) {
+  if (!isTRUE(failed)) {
+    return(health_empty())
+  }
+  health_row(
+    "model_state_restore", "all", "FAIL",
+    "state restore failed (see the workflow log)", "restored and verified"
+  )
+}
+
 #' @noRd
 health_empty <- function() {
   tibble::tibble(

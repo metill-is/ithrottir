@@ -9,14 +9,18 @@
 # strictly read-only over committed Parquet.
 #
 # Usage:
-#   Rscript scripts/07_healthcheck.R
+#   Rscript scripts/07_healthcheck.R [--state-restore-failed]
 
 invisible(Sys.setlocale("LC_ALL", "en_US.UTF-8"))
 suppressPackageStartupMessages(devtools::load_all(here::here(), quiet = TRUE))
 
 options(width = 120)
 
-h <- pipeline_health()
+# --state-restore-failed: healthcheck.yml passes it when
+# scripts/state_restore.R failed. The snapshot then carries a FAIL row, and
+# the other checks (run on whatever state is present) are kept for context.
+restore_failed <- "--state-restore-failed" %in% commandArgs(trailingOnly = TRUE)
+h <- dplyr::bind_rows(health_state_restore_row(restore_failed), pipeline_health())
 status_path <- here::here("data", "health", "status.json")
 write_health_status(h, status_path)
 
