@@ -12,7 +12,8 @@ run_fit_targets(
   root = here::here("data"),
   fit_date = NULL,
   fit_fn = fit_one,
-  skip_fn = fit_skip_reason
+  skip_fn = fit_skip_reason,
+  on_complete = NULL
 )
 }
 \arguments{
@@ -31,6 +32,11 @@ each target's fit starts. Passed to `fit_fn` as `fit_date`.}
 to [fit_one()].}
 
 \item{skip_fn}{Injectable skip rule; defaults to [fit_skip_reason()].}
+
+\item{on_complete}{NULL, or `function(completed)` called after each target
+that completes, with every completed row so far. `scripts/03_fit.R`
+rewrites `.fit-completed.csv` there, so a run killed mid-loop still
+records the cells that finished.}
 }
 \value{
 `list(fitted, skipped, failed = tibble(key, sex, message),

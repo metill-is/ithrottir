@@ -24,18 +24,18 @@ league_named <- !is.null(opts$league)
 targets <- resolve_targets(opts)
 
 # data/beliefs/.fit-completed.csv lists the cells whose fit finished every
-# write in THIS run; scripts/state_upload.R uploads only those. Remove any
-# earlier copy first, so a crash before the end leaves no file and the upload
-# uploads nothing.
+# write in THIS run; scripts/state_upload.R uploads only those. It starts
+# empty (replacing any earlier copy) and is rewritten atomically after each
+# target that completes, so a run killed on one cell (a job timeout) still
+# uploads the cells that finished before it.
 beliefs_root <- here::here("data", "beliefs")
-unlink(file.path(beliefs_root, ".fit-completed.csv"))
+state_write_fit_completed(
+  tibble::tibble(sport = character(), country = character(), sex = character(), fit_date = character()),
+  beliefs_root
+)
 
 if (nrow(targets) == 0L) {
   cli::cli_alert_warning("No (league, sex) pairs match the filters; nothing to do.")
-  state_write_fit_completed(
-    tibble::tibble(sport = character(), country = character(), sex = character(), fit_date = character()),
-    beliefs_root
-  )
   quit(save = "no", status = 0L)
 }
 
@@ -46,8 +46,10 @@ cli::cli_h1("Fit Stan models ({nrow(targets)} candidate (league, sex) pairs)")
 # still skips paused (off-season) leagues -- an explicit --league overrides
 # that. See fit_skip_reason() for the full rule set, and run_fit_targets() for
 # why one target's abort must not reach the next.
-res <- run_fit_targets(targets, leagues, force = opts$force, league_named = league_named)
-state_write_fit_completed(res$completed, beliefs_root)
+res <- run_fit_targets(targets, leagues,
+  force = opts$force, league_named = league_named,
+  on_complete = function(done) state_write_fit_completed(done, beliefs_root)
+)
 fitted <- res$fitted
 cli::cli_alert_success(
   "Fit complete: {fitted} fitted, {res$skipped} skipped, {nrow(res$failed)} failed"

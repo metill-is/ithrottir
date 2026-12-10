@@ -518,6 +518,10 @@ fit_one <- function(static, sex, fit_date = Sys.Date()) {
 #' @param fit_fn Injectable fitter `function(static, sex, fit_date)`; defaults
 #'   to [fit_one()].
 #' @param skip_fn Injectable skip rule; defaults to [fit_skip_reason()].
+#' @param on_complete NULL, or `function(completed)` called after each target
+#'   that completes, with every completed row so far. `scripts/03_fit.R`
+#'   rewrites `.fit-completed.csv` there, so a run killed mid-loop still
+#'   records the cells that finished.
 #' @return `list(fitted, skipped, failed = tibble(key, sex, message),
 #'   completed = tibble(sport, country, sex, fit_date))`. `completed` lists the
 #'   targets whose fit returned without error, i.e. finished every write;
@@ -527,7 +531,8 @@ run_fit_targets <- function(targets, leagues, force, league_named,
                             root = here::here("data"),
                             fit_date = NULL,
                             fit_fn = fit_one,
-                            skip_fn = fit_skip_reason) {
+                            skip_fn = fit_skip_reason,
+                            on_complete = NULL) {
   fitted <- 0L
   skipped <- 0L
   failed <- list()
@@ -580,6 +585,7 @@ run_fit_targets <- function(targets, leagues, force, league_named,
         sport = static$sport, country = static$country, sex = row$sex,
         fit_date = format(d)
       )
+      if (!is.null(on_complete)) on_complete(dplyr::bind_rows(completed))
     }
   }
 

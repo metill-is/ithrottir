@@ -675,6 +675,27 @@ state_select_scope <- function(resolved, scope, today = Sys.Date(), stores = .st
 .state_manifest_path <- function(beliefs_root) file.path(beliefs_root, ".state-manifest.csv")
 .state_cache_dir <- function(beliefs_root) file.path(beliefs_root, ".state-cache")
 
+# The tarball cache must be a real directory of regular files under the
+# beliefs root: a symlinked cache (or entry) would make restores read, write
+# and prune files elsewhere. Checked before any cache access.
+.state_check_cache <- function(beliefs_root) {
+  cache <- .state_cache_dir(beliefs_root)
+  if (fs::is_link(cache)) stop("Refusing model state: .state-cache is a symlink", call. = FALSE)
+  if (!file.exists(cache)) {
+    return(invisible(cache))
+  }
+  if (!dir.exists(cache)) stop("Refusing model state: .state-cache is not a directory", call. = FALSE)
+  info <- fs::dir_info(cache, all = TRUE)
+  odd <- !as.character(info$type) %in% "file"
+  if (any(odd)) {
+    stop("Refusing model state: .state-cache/", basename(info$path[odd][[1]]), " is a ",
+      as.character(info$type[odd][[1]]), " (symlinks and special files are not allowed)",
+      call. = FALSE
+    )
+  }
+  invisible(cache)
+}
+
 #' Local record of the partitions restored or uploaded
 #' @noRd
 state_read_manifest <- function(beliefs_root) {
@@ -1043,6 +1064,7 @@ state_tag <- function(run_id = Sys.getenv("GITHUB_RUN_ID"),
 # index), never against the manifest alone: without a verified tarball the
 # answer is no, and the restore fetches it.
 .state_present <- function(row, beliefs_root) {
+  .state_check_cache(beliefs_root)
   cached <- file.path(.state_cache_dir(beliefs_root), paste0(row$sha256, ".tar.gz"))
   if (!.state_cached_ok(cached, row)) {
     return(FALSE)
@@ -1103,6 +1125,7 @@ state_restore <- function(stores = .state_stores, scope = "newest", assert = NUL
   sel_dirs <- state_partition_dir(sel$store, sel$sport, sel$country, sel$sex, sel$fit_date)
   manifest <- state_read_manifest(beliefs_root)
   dir.create(beliefs_root, recursive = TRUE, showWarnings = FALSE)
+  .state_check_cache(beliefs_root)
 
   stale <- setdiff(.state_partition_dirs(beliefs_root, stores), sel_dirs)
   for (d in stale) .state_remove_partition(beliefs_root, d)
@@ -1167,6 +1190,7 @@ state_restore <- function(stores = .state_stores, scope = "newest", assert = NUL
     sel$restored[i] <- TRUE
   }
   # Tarballs outside the selection (superseded, or not restored) leave the cache.
+  .state_check_cache(beliefs_root)
   old <- list.files(cache, pattern = "\\.tar\\.gz$")
   unlink(file.path(cache, old[!sub("\\.tar\\.gz$", "", old) %in% sel$sha256]))
   cli::cli_alert_success(paste0(
