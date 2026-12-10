@@ -72,7 +72,6 @@ jobs:
         with:
           path: |
             data/beliefs/.state-cache
-            data/beliefs/.state-manifest.csv
           key: state-publish-${{ hashFiles('data/state/index/**') }}
           restore-keys: |
             state-publish-

@@ -169,7 +169,7 @@ jobs:
         # throws away football's fit along with basketball's failure. Not after
         # a failed restore: a half-extracted partition must never be uploaded.
         # One new release per run that changed anything, tagged
-        # state-<run id>-<attempt>, holding only cells the run left complete;
+        # state-<run id>-<attempt>, holding only cells the fit completed (.fit-completed.csv);
         # the index file is written only once the release is published and
         # verified, and its path is the step's `index` output.
         id: upload

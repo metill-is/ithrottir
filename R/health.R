@@ -64,6 +64,23 @@ health_state_restore_row <- function(failed) {
   )
 }
 
+#' Health rows for healthcheck.yml: the restore row first, then
+#' pipeline_health(). An error from pipeline_health() becomes a FAIL row, so a
+#' failed restore's FAIL is never lost to a crash in the checks after it.
+#' @param restore_failed TRUE when scripts/state_restore.R failed.
+#' @param health_fn Injectable; defaults to pipeline_health().
+#' @noRd
+health_snapshot <- function(restore_failed = FALSE, health_fn = pipeline_health) {
+  restore <- health_state_restore_row(restore_failed)
+  rest <- tryCatch(health_fn(), error = function(e) {
+    health_row(
+      "pipeline_health", "all", "FAIL",
+      paste0("pipeline_health() failed: ", conditionMessage(e)), "runs without error"
+    )
+  })
+  dplyr::bind_rows(restore, rest)
+}
+
 #' @noRd
 health_empty <- function() {
   tibble::tibble(

@@ -18,9 +18,10 @@ options(width = 120)
 
 # --state-restore-failed: healthcheck.yml passes it when
 # scripts/state_restore.R failed. The snapshot then carries a FAIL row, and
-# the other checks (run on whatever state is present) are kept for context.
+# the other checks (run on whatever state is present) are kept for context;
+# an error inside them becomes a FAIL row of its own (health_snapshot()).
 restore_failed <- "--state-restore-failed" %in% commandArgs(trailingOnly = TRUE)
-h <- dplyr::bind_rows(health_state_restore_row(restore_failed), pipeline_health())
+h <- health_snapshot(restore_failed)
 status_path <- here::here("data", "health", "status.json")
 write_health_status(h, status_path)
 

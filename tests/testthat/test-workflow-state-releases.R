@@ -71,9 +71,10 @@ test_that("publish and republish restore a cached 400-day window before publishi
     expect_identical(trimws(w$`restore-keys`), "state-publish-", info = wf)
     paths <- trimws(strsplit(trimws(w$path), "\n")[[1]])
     # Never the tracked accumulator: a cached copy would overwrite main's.
-    # The verified tarball cache and the manifest; the visible tree is
-    # rebuilt from them, so it is exactly what the index selects.
-    expect_setequal(paths, c("data/beliefs/.state-cache", "data/beliefs/.state-manifest.csv"))
+    # Only the verified tarball cache: the visible tree is rebuilt from it,
+    # so it is exactly what the index selects. The manifest is left out: the
+    # restore checks a tree against the tarballs, never the manifest alone.
+    expect_identical(paths, "data/beliefs/.state-cache", info = wf)
   }
 })
 

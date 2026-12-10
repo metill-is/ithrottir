@@ -122,9 +122,10 @@ jobs:
 
       # Model state is not in git (R/state-store.R). fv2_previous_hyper() reads
       # a cell's earlier diagnostics rows, possibly older than the newest, so
-      # restore all of them (small: one row per fit).
+      # restore all of them (small: one row per fit). --assert diagnostics
+      # fails the run on an empty diagnostics store.
       - name: Restore fit diagnostics
-        run: Rscript scripts/state_restore.R --stores diagnostics --scope all
+        run: Rscript scripts/state_restore.R --stores diagnostics --scope all --assert diagnostics
 
       # Every sport: the script's default. A cell that fails does not stop the
       # others; the script then exits non-zero after the rest have run.
