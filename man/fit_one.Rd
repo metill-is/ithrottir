@@ -4,7 +4,7 @@
 \alias{fit_one}
 \title{Fit a single (league x sex) and return belief row count.}
 \usage{
-fit_one(static, sex)
+fit_one(static, sex, fit_date = Sys.Date())
 }
 \arguments{
 \item{static}{Per-league static slice (sport, country, stan_model, sexes,

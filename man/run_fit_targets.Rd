@@ -10,6 +10,7 @@ run_fit_targets(
   force,
   league_named,
   root = here::here("data"),
+  fit_date = NULL,
   fit_fn = fit_one,
   skip_fn = fit_skip_reason
 )
@@ -23,12 +24,19 @@ run_fit_targets(
 
 \item{root}{Storage root, forwarded to `skip_fn`.}
 
-\item{fit_fn}{Injectable fitter; defaults to [fit_one()].}
+\item{fit_date}{Date stamped on each fit; NULL (default) means the date
+each target's fit starts. Passed to `fit_fn` as `fit_date`.}
+
+\item{fit_fn}{Injectable fitter `function(static, sex, fit_date)`; defaults
+to [fit_one()].}
 
 \item{skip_fn}{Injectable skip rule; defaults to [fit_skip_reason()].}
 }
 \value{
-`list(fitted, skipped, failed = tibble(key, sex, message))`.
+`list(fitted, skipped, failed = tibble(key, sex, message),
+  completed = tibble(sport, country, sex, fit_date))`. `completed` lists the
+  targets whose fit returned without error, i.e. finished every write;
+  `scripts/03_fit.R` records it for the state upload.
 }
 \description{
 The fit loop's skip and failure policy, lifted out of `scripts/03_fit.R` so

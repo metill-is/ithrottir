@@ -122,7 +122,7 @@ test_that("a failing fit target does not stop the next one", {
   res <- suppressMessages(run_fit_targets(
     .iso_targets(), .iso_leagues(),
     force = FALSE, league_named = FALSE, root = tempdir(),
-    fit_fn = function(static, sex) {
+    fit_fn = function(static, sex, ...) {
       if (identical(static$sport, "basketball")) {
         stop("divergent transitions after warmup")
       }
@@ -141,7 +141,7 @@ test_that("an all-green fit run counts every target", {
   res <- suppressMessages(run_fit_targets(
     .iso_targets(), .iso_leagues(),
     force = FALSE, league_named = FALSE, root = tempdir(),
-    fit_fn = function(static, sex) 1L,
+    fit_fn = function(static, sex, ...) 1L,
     skip_fn = function(...) NULL
   ))
   expect_equal(res$fitted, 2L)
@@ -153,7 +153,7 @@ test_that("a skip reason increments skipped and never calls fit_fn", {
   res <- suppressMessages(run_fit_targets(
     .iso_targets(), .iso_leagues(),
     force = FALSE, league_named = FALSE, root = tempdir(),
-    fit_fn = function(static, sex) {
+    fit_fn = function(static, sex, ...) {
       calls <<- calls + 1L
       1L
     },
@@ -171,7 +171,7 @@ test_that("a partial failure leaves a non-empty failed frame (INT-2)", {
   res <- suppressMessages(run_fit_targets(
     .iso_targets(), .iso_leagues(),
     force = FALSE, league_named = FALSE, root = tempdir(),
-    fit_fn = function(static, sex) {
+    fit_fn = function(static, sex, ...) {
       if (identical(static$sport, "basketball")) stop("boom") else 1L
     },
     skip_fn = function(...) NULL
@@ -193,7 +193,7 @@ test_that("run_fit_targets hands fit_fn the league's training_filter", {
   suppressMessages(run_fit_targets(
     .iso_targets(), leagues,
     force = FALSE, league_named = FALSE, root = tempdir(),
-    fit_fn = function(static, sex) {
+    fit_fn = function(static, sex, ...) {
       seen[[static$sport]] <<- static
       1L
     },
@@ -214,7 +214,7 @@ test_that("run_fit_targets hands fit_fn the league's engine", {
   suppressMessages(run_fit_targets(
     .iso_targets(), leagues,
     force = FALSE, league_named = FALSE, root = tempdir(),
-    fit_fn = function(static, sex) {
+    fit_fn = function(static, sex, ...) {
       seen[[static$sport]] <<- static
       1L
     },
@@ -230,7 +230,7 @@ test_that("run_fit_targets keeps the production config's training_filter", {
   suppressMessages(run_fit_targets(
     tibble::tibble(key = "football_iceland", sex = "male"), cfg,
     force = FALSE, league_named = FALSE, root = tempdir(),
-    fit_fn = function(static, sex) {
+    fit_fn = function(static, sex, ...) {
       seen <<- static
       1L
     },

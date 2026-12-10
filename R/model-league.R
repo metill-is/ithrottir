@@ -484,8 +484,8 @@ fit_league <- function(league_key = NULL,
 #' @param sex `"male"` or `"female"`.
 #' @return Integer count of belief rows written.
 #' @export
-fit_one <- function(static, sex) {
-  beliefs <- fit_league(league = static, sex = sex)
+fit_one <- function(static, sex, fit_date = Sys.Date()) {
+  beliefs <- fit_league(league = static, sex = sex, fit_date = fit_date)
   nrow(beliefs)
 }
 
@@ -513,17 +513,25 @@ fit_one <- function(static, sex) {
 #' @param leagues Leagues list.
 #' @param force,league_named The `--force` flag and whether `--league` named one.
 #' @param root Storage root, forwarded to `skip_fn`.
-#' @param fit_fn Injectable fitter; defaults to [fit_one()].
+#' @param fit_date Date stamped on each fit; NULL (default) means the date
+#'   each target's fit starts. Passed to `fit_fn` as `fit_date`.
+#' @param fit_fn Injectable fitter `function(static, sex, fit_date)`; defaults
+#'   to [fit_one()].
 #' @param skip_fn Injectable skip rule; defaults to [fit_skip_reason()].
-#' @return `list(fitted, skipped, failed = tibble(key, sex, message))`.
+#' @return `list(fitted, skipped, failed = tibble(key, sex, message),
+#'   completed = tibble(sport, country, sex, fit_date))`. `completed` lists the
+#'   targets whose fit returned without error, i.e. finished every write;
+#'   `scripts/03_fit.R` records it for the state upload.
 #' @export
 run_fit_targets <- function(targets, leagues, force, league_named,
                             root = here::here("data"),
+                            fit_date = NULL,
                             fit_fn = fit_one,
                             skip_fn = fit_skip_reason) {
   fitted <- 0L
   skipped <- 0L
   failed <- list()
+  completed <- list()
 
   for (i in seq_len(nrow(targets))) {
     row <- targets[i, ]
@@ -550,9 +558,10 @@ run_fit_targets <- function(targets, leagues, force, league_named,
     }
 
     cli::cli_h2("{row$key} ({row$sex})")
+    d <- as.Date(fit_date %||% Sys.Date())
     ok <- tryCatch(
       {
-        fit_fn(static, row$sex)
+        fit_fn(static, row$sex, fit_date = d)
         TRUE
       },
       error = function(e) {
@@ -565,7 +574,13 @@ run_fit_targets <- function(targets, leagues, force, league_named,
         FALSE
       }
     )
-    if (isTRUE(ok)) fitted <- fitted + 1L
+    if (isTRUE(ok)) {
+      fitted <- fitted + 1L
+      completed[[length(completed) + 1L]] <- tibble::tibble(
+        sport = static$sport, country = static$country, sex = row$sex,
+        fit_date = format(d)
+      )
+    }
   }
 
   list(
@@ -575,6 +590,11 @@ run_fit_targets <- function(targets, leagues, force, league_named,
       tibble::tibble(key = character(), sex = character(), message = character())
     } else {
       dplyr::bind_rows(failed)
+    },
+    completed = if (length(completed) == 0L) {
+      tibble::tibble(sport = character(), country = character(), sex = character(), fit_date = character())
+    } else {
+      dplyr::bind_rows(completed)
     }
   )
 }

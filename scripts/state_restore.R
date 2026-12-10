@@ -13,7 +13,7 @@
 #   Options (--key value or --key=value; anything else is an error):
 #     --stores a,b      stores to restore (default: all four)
 #     --scope S         newest | window:N | all (default: newest)
-#     --assert M        fit | publish | health (default: no assert)
+#     --assert M        fit | publish | health | diagnostics (default: none)
 #     --allow-empty     a deliberate cold bootstrap: an empty index is not an
 #                       error and the assert is skipped (no workflow uses it)
 #     --base-url URL    download base instead of the public release URL

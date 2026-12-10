@@ -273,7 +273,7 @@ test_that("the leak gate catches a forbidden word in a parquet string and a home
   expect_identical(state_leak_scan(clean, forbidden = forbidden), character())
   expect_match(state_leak_scan(dirty, forbidden = forbidden), "forbidden word")
   expect_match(state_leak_scan(colname, forbidden = forbidden), "forbidden word")
-  expect_match(state_leak_scan(pathy, forbidden = forbidden), "/Users/", fixed = TRUE)
+  expect_match(state_leak_scan(pathy, forbidden = forbidden), "path pattern '/users/'", fixed = TRUE)
   expect_match(state_leak_scan(txt, forbidden = forbidden), "/home/", fixed = TRUE)
 
   # The upload refuses before building anything.
@@ -283,6 +283,7 @@ test_that("the leak gate catches a forbidden word in a parquet string and a home
   file.copy(dirty, file.path(d, "dirty.parquet"))
   out <- withr::local_tempdir()
   expect_error(state_upload(
+    cells = "all",
     beliefs_root = root, index_dir = file.path(out, "idx"), tag = "t",
     dry_run_dir = out, forbidden = forbidden, gh = NULL
   ), "Leak gate")
@@ -321,7 +322,9 @@ test_that("the leak gate's hashes are the tracked-file check's hashes", {
       download_asset = function(tag, asset, dir, repo) stop("not expected"),
       publish = function(tag, repo) step("publish"),
       release_info = function(tag, repo) list(is_draft = TRUE, published_at = NA_character_),
-      delete = function(tag, repo) step("delete")
+      release_id = function(tag, repo) "101",
+      release_state = function(id, repo) list(is_draft = TRUE, published_at = NA_character_),
+      delete_draft = function(id, repo) step("delete")
     )
   )
 }
@@ -334,6 +337,7 @@ test_that("upload runs draft, upload, verify, publish, then index; a failure at 
     fake <- .st_fake_gh(fail)
     expect_error(
       state_upload(
+    cells = "all",
         beliefs_root = root, index_dir = index, tag = "state-5-1",
         target = "abc", repo = "o/r", gh = fake$gh
       ), if (fail == "create_draft") "nothing deleted" else "draft deleted",
@@ -354,6 +358,7 @@ test_that("upload runs draft, upload, verify, publish, then index; a failure at 
   index <- file.path(withr::local_tempdir(), "index")
   fake <- .st_fake_gh()
   rows <- state_upload(
+    cells = "all",
     beliefs_root = root, index_dir = index, tag = "state-5-1",
     target = "abc", repo = "o/r", gh = fake$gh, created_at = "2026-12-01T10:00:00Z"
   )
@@ -368,6 +373,7 @@ test_that("upload runs draft, upload, verify, publish, then index; a failure at 
   # A second run with nothing changed makes no release.
   fake2 <- .st_fake_gh()
   rows2 <- state_upload(
+    cells = "all",
     beliefs_root = root, index_dir = index, tag = "state-6-1",
     target = "abc", repo = "o/r", gh = fake2$gh
   )
@@ -401,6 +407,7 @@ test_that("end to end: real predecessor state survives upload and restore byte f
   index <- withr::local_tempdir()
   # The real upload path (leak gate, complete-cell rule) in dry-run mode.
   rows <- state_upload(
+    cells = "all",
     beliefs_root = src, index_dir = file.path(server, "unused"), tag = "state-local-e2e",
     dry_run_dir = server, created_at = "2026-12-09T00:00:00Z", gh = NULL
   )

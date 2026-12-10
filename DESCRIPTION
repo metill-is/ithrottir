@@ -29,10 +29,13 @@ Imports:
     readxl,
     rlang,
     rvest,
+    stats,
     stringi,
     stringr,
     tibble,
     tidyr,
+    tools,
+    utils,
     withr,
     xml2,
     yaml

@@ -4,7 +4,7 @@ NULL
 # Model state (data/beliefs/) lives in GitHub releases, not in git.
 #
 # Unit of storage: one partition, one asset. A fit run uploads every partition
-# it created or changed, for cells left complete, to one new release (tag
+# it created or changed, for the cells its fit completed, to one new release (tag
 # state-<run id>-<attempt>), and commits one index file,
 # data/state/index/<tag>.csv, listing the assets. Index files are never
 # edited; the resolved view takes, per partition key, the row with the
@@ -231,16 +231,52 @@ state_content_hash <- function(beliefs_root, rel_files) {
 }
 
 # Partition directories on disk (relative to the beliefs root), files or not.
+# The walk never follows a symlink: a symlink (or special file) anywhere under
+# a store, or a store dir that is itself a symlink, is an error, so a restore
+# can neither delete nor write through one.
 .state_partition_dirs <- function(beliefs_root, stores) {
   out <- character()
   for (store in stores) {
     sdir <- file.path(beliefs_root, store)
+    if (fs::is_link(sdir)) stop("Refusing model state: ", store, "/ is a symlink", call. = FALSE)
     if (!dir.exists(sdir)) next
-    d <- list.dirs(sdir, recursive = TRUE, full.names = FALSE)
+    info <- fs::dir_info(sdir, recurse = TRUE, all = TRUE)
+    type <- as.character(info$type)
+    rel <- as.character(fs::path_rel(info$path, sdir))
+    odd <- !type %in% c("file", "directory")
+    if (any(odd)) {
+      stop("Refusing model state: ", store, "/", rel[odd][[1]], " is a ", type[odd][[1]],
+        " (symlinks and special files are not allowed)",
+        call. = FALSE
+      )
+    }
+    d <- rel[type == "directory"]
     d <- d[grepl(.state_partition_re(store), d)]
-    out <- c(out, paste0(store, "/", d))
+    if (length(d)) out <- c(out, paste0(store, "/", d))
   }
   sort(out, method = "radix")
+}
+
+# Remove one partition directory, after checking that it is a partition of
+# its store and that its real path lies strictly inside that store.
+.state_remove_partition <- function(beliefs_root, rel_dir) {
+  store <- .state_rel_store(rel_dir)
+  sub_dir <- substring(rel_dir, nchar(store) + 2L)
+  if (!store %in% .state_stores || !grepl(.state_partition_re(store), sub_dir)) {
+    stop("Refusing to delete ", rel_dir, ": not a partition directory", call. = FALSE)
+  }
+  target <- file.path(beliefs_root, rel_dir)
+  if (!dir.exists(target)) {
+    return(invisible(FALSE))
+  }
+  top <- paste0(normalizePath(file.path(beliefs_root, store), mustWork = TRUE), "/")
+  real <- normalizePath(target, mustWork = TRUE)
+  if (!startsWith(real, top) || identical(paste0(real, "/"), top)) {
+    stop("Refusing to delete ", rel_dir, ": it resolves outside ", store, "/", call. = FALSE)
+  }
+  unlink(target, recursive = TRUE, force = TRUE)
+  if (file.exists(target)) stop("Could not delete ", rel_dir, call. = FALSE)
+  invisible(TRUE)
 }
 
 #' Every partition of the given stores present under the beliefs root
@@ -690,39 +726,49 @@ state_changed_partitions <- function(beliefs_root, stores = .state_stores, today
   unique(c(unlist(strsplit(low, "[^a-z0-9_-]+")), unlist(strsplit(low, "[^a-z0-9]+"))))
 }
 
+.state_unsupported <- function(msg) {
+  structure(class = c("state_leak_unsupported", "error", "condition"), list(message = msg, call = NULL))
+}
+
+.state_names_of <- function(x) {
+  nm <- names(x)
+  nm[!is.na(nm) & nzchar(nm)]
+}
+
 # Every string in an R value converted from Arrow: data frame (struct) names
-# and columns, list (list/map) elements, factor levels, character values.
-# Numbers, logicals, dates and times carry no text; anything else (binary,
-# unknown classes) is refused.
-.state_strings_of <- function(x, where) {
+# and columns, list (list/map) elements and their names, names of named
+# vectors, factor levels, character values. Numbers, logicals, dates and
+# times carry no text; anything else (binary, unknown classes) is refused.
+# Messages never quote the data: the column path is left out too.
+.state_strings_of <- function(x, where = "") {
   if (is.null(x)) {
     return(character())
   }
   if (is.data.frame(x)) {
-    return(c(names(x), unlist(lapply(names(x), function(nm) .state_strings_of(x[[nm]], paste0(where, "$", nm))),
-      use.names = FALSE
-    )))
+    return(c(names(x), unlist(lapply(x, .state_strings_of), use.names = FALSE)))
   }
+  nm <- .state_names_of(x)
   if (is.factor(x)) {
-    return(levels(x))
+    return(c(nm, levels(x)))
   }
   if (is.character(x)) {
-    return(unique(x[!is.na(x)]))
+    return(unique(c(nm, x[!is.na(x)])))
   }
   if (inherits(x, c("Date", "POSIXt", "difftime", "hms", "integer64")) || is.numeric(x) || is.logical(x)) {
-    return(character())
+    return(nm)
   }
   if (inherits(x, c("arrow_binary", "arrow_large_binary", "arrow_fixed_size_binary", "blob")) || is.raw(x)) {
-    stop("unsupported (binary) column ", where, call. = FALSE)
+    stop(.state_unsupported("unsupported (binary) column"))
   }
   if (is.list(x)) {
     el <- unclass(x)
     if (length(el) && all(vapply(el, function(e) is.atomic(e) && !is.raw(e) && !is.factor(e), logical(1)))) {
-      return(.state_strings_of(unlist(el, use.names = FALSE), where))
+      inner <- unlist(lapply(el, .state_names_of), use.names = FALSE)
+      return(unique(c(nm, inner, .state_strings_of(unlist(el, use.names = FALSE)))))
     }
-    return(unique(unlist(lapply(el, .state_strings_of, where = where), use.names = FALSE)))
+    return(unique(c(nm, unlist(lapply(el, .state_strings_of), use.names = FALSE))))
   }
-  stop("unsupported column type ", paste(class(x), collapse = "/"), " at ", where, call. = FALSE)
+  stop(.state_unsupported(paste0("unsupported column type ", paste(class(x), collapse = "/"))))
 }
 
 .state_meta_strings <- function(md) {
@@ -734,54 +780,73 @@ state_changed_partitions <- function(beliefs_root, stores = .state_stores, today
   }), use.names = FALSE))
 }
 
+# Plain-text files a partition may hold; anything else that is not parquet
+# (.rds, .gz, .zip, unknown binary) is refused, as is a text file holding NUL
+# bytes or invalid UTF-8.
+.state_text_ext <- c("json", "csv", "txt", "yml", "yaml", "md")
+
 .state_file_strings <- function(path) {
-  if (grepl("\\.parquet$", path)) {
+  ext <- tolower(tools::file_ext(path))
+  if (identical(ext, "parquet")) {
     tbl <- arrow::read_parquet(path, as_data_frame = FALSE)
     md <- .state_meta_strings(tbl$metadata)
-    c(md, .state_strings_of(as.data.frame(tbl), basename(path)))
-  } else {
-    b <- readBin(path, "raw", n = file.size(path))
-    b[b == as.raw(0)] <- as.raw(32)
-    rawToChar(b)
+    return(c(md, .state_strings_of(as.data.frame(tbl))))
   }
+  if (!ext %in% .state_text_ext) {
+    stop(.state_unsupported(paste0("unsupported file type '.", ext, "' (only parquet and plain text)")))
+  }
+  b <- readBin(path, "raw", n = file.size(path))
+  txt <- if (any(b == as.raw(0))) NA_character_ else rawToChar(b)
+  if (is.na(txt) || !validUTF8(txt)) stop(.state_unsupported("unsupported file (binary content in a text file)"))
+  txt
 }
 
 #' Scan files for forbidden words (by hash) and home-directory paths
 #'
 #' Parquet: column names and every string value at any nesting depth (struct
-#' field names, list and map elements), and the key-value metadata; a column
-#' type with no known text form (binary, or anything unrecognised) is a hit,
-#' so the gate fails closed. Other files: their raw text. Path patterns match
+#' field names, list and map elements and names), and the key-value metadata;
+#' a column type with no known text form (binary, or anything unrecognised) is
+#' a hit, so the gate fails closed. Plain-text files (.json, .csv, .txt, .yml,
+#' .yaml, .md): their text. Any other file is a hit. Path patterns match
 #' case-insensitively.
+#'
+#' A hit names the file (by its label) and the rule only: never the matched
+#' text, a snippet of it, or an error message that might quote it.
 #' @param paths Files to scan.
+#' @param labels How each file is named in a hit: the partition-relative path,
+#'   never a local absolute one.
 #' @param forbidden Named character vector of SHA-256 hashes keyed by word
 #'   length.
-#' @return Character vector of "path: reason" hits (empty when clean).
+#' @return Character vector of "label: rule" hits (empty when clean).
 #' @noRd
-state_leak_scan <- function(paths, forbidden = .state_forbidden_hashes,
+state_leak_scan <- function(paths, labels = paths, forbidden = .state_forbidden_hashes,
                             patterns = .state_leak_patterns) {
   hits <- character()
   lens <- as.integer(names(forbidden))
-  for (p in paths) {
-    s <- tryCatch(.state_file_strings(p), error = function(e) {
-      hits <<- c(hits, paste0(p, ": ", conditionMessage(e)))
-      NULL
-    })
+  for (i in seq_along(paths)) {
+    label <- labels[[i]]
+    s <- tryCatch(.state_file_strings(paths[[i]]),
+      state_leak_unsupported = function(e) {
+        hits <<- c(hits, paste0(label, ": ", conditionMessage(e)))
+        NULL
+      },
+      error = function(e) {
+        hits <<- c(hits, paste0(label, ": unreadable (the leak gate fails closed)"))
+        NULL
+      }
+    )
     if (is.null(s)) next
+    s <- iconv(enc2utf8(s), "UTF-8", "UTF-8", sub = " ")
+    s <- s[!is.na(s)]
     low <- tolower(s)
     for (pat in tolower(patterns)) {
-      m <- which(grepl(pat, low, fixed = TRUE))
-      if (length(m)) {
-        at <- regexpr(pat, low[m[[1]]], fixed = TRUE)
-        snippet <- substr(s[m[[1]]], max(1L, at - 20L), at + nchar(pat) + 20L)
-        hits <- c(hits, paste0(p, ": contains '", pat, "' in \"", snippet, "\""))
-      }
+      if (any(grepl(pat, low, fixed = TRUE))) hits <- c(hits, paste0(label, ": matches path pattern '", pat, "'"))
     }
     w <- .state_words(s)
     w <- w[nchar(w) %in% lens]
     if (length(w)) {
       h <- vapply(w, digest::digest, character(1), algo = "sha256", serialize = FALSE)
-      if (any(h %in% forbidden)) hits <- c(hits, paste0(p, ": names a forbidden word"))
+      if (any(h %in% forbidden)) hits <- c(hits, paste0(label, ": names a forbidden word"))
     }
   }
   hits
@@ -912,12 +977,34 @@ state_gh <- function(sleep = Sys.sleep) {
       }, sleep = sleep)
     },
     release_info = function(tag, repo) {
-      js <- .state_run(c("release", "view", tag, "--repo", repo, "--json", "isDraft,publishedAt"), "release view")
+      js <- .state_run(c("release", "view", tag, "--repo", repo, "--json", "isDraft,publishedAt,body"), "release view")
       x <- jsonlite::fromJSON(paste(js, collapse = "\n"))
-      list(is_draft = isTRUE(x$isDraft), published_at = x$publishedAt %||% NA_character_)
+      list(
+        is_draft = isTRUE(x$isDraft), published_at = x$publishedAt %||% NA_character_,
+        body = x$body %||% ""
+      )
     },
-    delete = function(tag, repo) {
-      .state_run(c("release", "delete", tag, "--repo", repo, "--yes", "--cleanup-tag"), "release delete")
+    # The id of the release this call just created (drafts included).
+    release_id = function(tag, repo) {
+      .state_retry(function(i) {
+        id <- .state_run(c(
+          "release", "view", tag, "--repo", repo, "--json", "databaseId",
+          "--jq", ".databaseId"
+        ), "release view")
+        id <- trimws(id[[1]])
+        if (!grepl("^[0-9]+$", id)) stop("unexpected release id '", id, "'", call. = FALSE)
+        id
+      }, sleep = sleep)
+    },
+    release_state = function(id, repo) {
+      js <- .state_run(c("api", paste0("repos/", repo, "/releases/", id)), "api release")
+      x <- jsonlite::fromJSON(paste(js, collapse = "\n"))
+      list(is_draft = isTRUE(x$draft), published_at = x$published_at %||% NA_character_)
+    },
+    # Deletes the release with this id only: never its tag, which may have
+    # existed before this run.
+    delete_draft = function(id, repo) {
+      .state_run(c("api", "-X", "DELETE", paste0("repos/", repo, "/releases/", id)), "api delete release")
     }
   )
 }
@@ -938,29 +1025,51 @@ state_tag <- function(run_id = Sys.getenv("GITHUB_RUN_ID"),
 
 # ---- Restore -----------------------------------------------------------------
 
-.state_present <- function(row, manifest, beliefs_root) {
-  rel_dir <- state_partition_dir(row$store, row$sport, row$country, row$sex, row$fit_date)
-  i <- match(rel_dir, manifest$rel_dir)
-  if (is.na(i) || !identical(manifest$sha256[[i]], row$sha256)) {
+# Content hash of a tarball's own entries, as state_content_hash() computes
+# it for the extracted files.
+.state_tarball_content_hash <- function(path) {
+  entries <- state_read_tarball(path)
+  if (!length(entries)) {
+    return(NA_character_)
+  }
+  nm <- vapply(entries, `[[`, character(1), "name")
+  sha <- vapply(entries, function(e) digest::digest(e$data, algo = "sha256", serialize = FALSE), character(1))
+  o <- order(nm, method = "radix")
+  digest::digest(paste(paste0(nm[o], "\t", sha[o]), collapse = "\n"), algo = "sha256", serialize = FALSE)
+}
+
+# Is the partition on disk exactly the content of the row's asset? Checked
+# against the verified tarball in .state-cache/ (size and sha256 match the
+# index), never against the manifest alone: without a verified tarball the
+# answer is no, and the restore fetches it.
+.state_present <- function(row, beliefs_root) {
+  cached <- file.path(.state_cache_dir(beliefs_root), paste0(row$sha256, ".tar.gz"))
+  if (!.state_cached_ok(cached, row)) {
     return(FALSE)
   }
+  rel_dir <- state_partition_dir(row$store, row$sport, row$country, row$sex, row$fit_date)
   files <- state_partition_files(beliefs_root, rel_dir)
-  length(files) > 0L && identical(state_content_hash(beliefs_root, files), manifest$content_hash[[i]])
+  length(files) > 0L &&
+    identical(state_content_hash(beliefs_root, files), .state_tarball_content_hash(cached))
 }
 
 #' Restore model state from releases into data/beliefs
 #'
 #' Rebuilds exactly the selected partitions of `stores`: partitions of those
-#' stores outside the selection are removed (with their manifest rows). A
-#' partition whose files match the manifest is left alone; otherwise it is
-#' extracted from a tarball in `.state-cache/` whose size and sha256 match the
-#' index, downloading it first when the cache has no such tarball. Fails
+#' stores outside the selection are removed (with their manifest rows); the
+#' walk that finds them never follows a symlink, and a symlink under a
+#' restored store is an error. A partition whose files equal the content of
+#' its verified tarball in `.state-cache/` (size and sha256 match the index)
+#' is left alone; otherwise it is extracted from that tarball, downloading it
+#' first when the cache has no such tarball. Tarballs outside the selection
+#' leave the cache. Fails
 #' closed: a download, size or hash failure, an empty index when `assert` is
 #' set (unless `allow_empty`), or a failed assert, is an error.
 #'
 #' @param stores Stores to restore.
 #' @param scope See state_select_scope().
-#' @param assert NULL, or one of "fit", "publish", "health" (state_assert()).
+#' @param assert NULL, or one of "fit", "publish", "health", "diagnostics"
+#'   (state_assert()).
 #' @param allow_empty TRUE for a deliberate cold bootstrap: an empty index is
 #'   then a warning and the assert is skipped. No workflow sets it.
 #' @param beliefs_root,index_dir Paths.
@@ -996,7 +1105,7 @@ state_restore <- function(stores = .state_stores, scope = "newest", assert = NUL
   dir.create(beliefs_root, recursive = TRUE, showWarnings = FALSE)
 
   stale <- setdiff(.state_partition_dirs(beliefs_root, stores), sel_dirs)
-  for (d in stale) unlink(file.path(beliefs_root, d), recursive = TRUE, force = TRUE)
+  for (d in stale) .state_remove_partition(beliefs_root, d)
   manifest <- manifest[!(.state_rel_store(manifest$rel_dir) %in% stores & !manifest$rel_dir %in% sel_dirs), ]
   state_write_manifest(manifest, beliefs_root)
 
@@ -1006,7 +1115,21 @@ state_restore <- function(stores = .state_stores, scope = "newest", assert = NUL
   downloaded <- 0L
   for (i in seq_len(nrow(sel))) {
     row <- sel[i, ]
-    if (.state_present(row, manifest, beliefs_root)) next
+    if (.state_present(row, beliefs_root)) {
+      # Keep the manifest (the upload's change detection) in step with the
+      # verified tree.
+      m <- match(sel_dirs[[i]], manifest$rel_dir)
+      ch <- state_content_hash(beliefs_root, state_partition_files(beliefs_root, sel_dirs[[i]]))
+      if (is.na(m) || !identical(manifest$sha256[[m]], row$sha256) ||
+        !identical(manifest$tag[[m]], row$tag) || !identical(manifest$content_hash[[m]], ch)) {
+        manifest <- .state_manifest_upsert(manifest, tibble::tibble(
+          rel_dir = sel_dirs[[i]], asset = row$asset, tag = row$tag, sha256 = row$sha256,
+          content_hash = ch
+        ))
+        state_write_manifest(manifest, beliefs_root)
+      }
+      next
+    }
     cached <- file.path(cache, paste0(row$sha256, ".tar.gz"))
     if (!.state_cached_ok(cached, row)) {
       url <- state_asset_url(row$tag, row$asset, repo = repo, base_url = base_url)
@@ -1043,9 +1166,9 @@ state_restore <- function(stores = .state_stores, scope = "newest", assert = NUL
     state_write_manifest(manifest, beliefs_root)
     sel$restored[i] <- TRUE
   }
-  # Tarballs no resolved row names any more (superseded) leave the cache.
+  # Tarballs outside the selection (superseded, or not restored) leave the cache.
   old <- list.files(cache, pattern = "\\.tar\\.gz$")
-  unlink(file.path(cache, old[!sub("\\.tar\\.gz$", "", old) %in% resolved$sha256]))
+  unlink(file.path(cache, old[!sub("\\.tar\\.gz$", "", old) %in% sel$sha256]))
   cli::cli_alert_success(paste0(
     "State restore: {nrow(sel)} partition{?s} selected, {sum(sel$restored)} extracted ",
     "({downloaded} downloaded), {length(stale)} unselected removed."
@@ -1056,22 +1179,24 @@ state_restore <- function(stores = .state_stores, scope = "newest", assert = NUL
 
 #' Assert the minimum restored state a consumer needs
 #'
-#' fit / health: for every cell with a `latest` row, its latest partition, its
-#' newest extracts partition (with predicted_matches.parquet), the archive's
-#' newest partition when that is the cell's last fit, and the diagnostics
-#' partition at the last fit. publish: for every cell with extracts, its
+#' fit / health: at least one `latest` row, a `latest` row for every cell
+#' with extracts or archive, and for every cell with a `latest` row, its
+#' latest partition, its newest extracts partition (with
+#' predicted_matches.parquet), the archive's newest partition when that is
+#' the cell's last fit, and the diagnostics partition at the last fit.
+#' publish: at least one extracts row; for every cell with extracts, its
 #' newest extracts partition with predicted_matches.parquet, and for every
-#' cell with archive, its newest archive partition. An empty index, or
-#' anything missing, is an error.
+#' cell with archive, its newest archive partition. diagnostics: at least one
+#' diagnostics row, and each cell's newest diagnostics partition. An empty
+#' index, or anything missing, is an error.
 #' @noRd
-state_assert <- function(resolved, beliefs_root, mode = c("fit", "publish", "health")) {
+state_assert <- function(resolved, beliefs_root, mode = c("fit", "publish", "health", "diagnostics")) {
   mode <- match.arg(mode)
   if (!nrow(resolved)) stop("State assert (", mode, ") failed: the state index is empty", call. = FALSE)
-  manifest <- state_read_manifest(beliefs_root)
   problems <- character()
   need <- function(rows, why) {
     for (i in seq_len(nrow(rows))) {
-      if (!.state_present(rows[i, ], manifest, beliefs_root)) {
+      if (!.state_present(rows[i, ], beliefs_root)) {
         problems <<- c(problems, paste0(rows$asset[[i]], " (", why, ")"))
       }
     }
@@ -1093,6 +1218,10 @@ state_assert <- function(resolved, beliefs_root, mode = c("fit", "publish", "hea
   }
   if (mode %in% c("fit", "health")) {
     lat <- resolved[resolved$store == "latest", ]
+    if (!nrow(lat)) problems <- c(problems, "no latest partition in the index")
+    fa <- resolved[resolved$store %in% c("extracts", "archive"), ]
+    orphan <- setdiff(unique(.state_cell_key(fa)), .state_cell_key(lat))
+    problems <- c(problems, paste0(gsub("\r", " ", orphan), ": no latest partition in the index")[seq_along(orphan)])
     for (j in seq_len(nrow(lat))) {
       cell <- .state_cell_key(lat[j, ])
       label <- gsub("\r", " ", cell)
@@ -1115,8 +1244,15 @@ state_assert <- function(resolved, beliefs_root, mode = c("fit", "publish", "hea
         need(dg, "diagnostics at the last fit")
       }
     }
+  } else if (mode == "diagnostics") {
+    dg <- resolved[resolved$store == "diagnostics", ]
+    if (!nrow(dg)) {
+      stop("State assert (diagnostics) failed: the diagnostics store is empty in the index", call. = FALSE)
+    }
+    for (cell in unique(.state_cell_key(dg))) need(newest_of("diagnostics", cell), "newest diagnostics")
   } else {
     ex <- resolved[resolved$store == "extracts", ]
+    if (!nrow(ex)) problems <- c(problems, "no extracts partition in the index")
     for (cell in unique(.state_cell_key(ex))) {
       e <- newest_of("extracts", cell)
       need(e, "newest extracts")
@@ -1137,15 +1273,76 @@ state_assert <- function(resolved, beliefs_root, mode = c("fit", "publish", "hea
 
 # ---- Upload ------------------------------------------------------------------
 
+# GitHub caps a release body at 125,000 characters.
+.state_max_notes_chars <- 120000L
+
+# Release notes: one line, then a fenced `state-index` CSV block (asset,
+# sha256, bytes, created_at) that state_reindex() rebuilds the index from.
 .state_release_notes <- function(rows) {
-  cells <- unique(rows[c("store", "sport", "country", "sex", "fit_date")])
-  c(
-    "Model state partitions (data/beliefs/) written by this run.", "",
-    sprintf(
-      "- %s: %s %s %s, fit_date %s", cells$store, cells$sport, cells$country,
-      cells$sex, cells$fit_date
-    )
+  block <- data.frame(
+    asset = rows$asset, sha256 = rows$sha256,
+    bytes = format(as.numeric(rows$bytes), scientific = FALSE, trim = TRUE),
+    created_at = rows$created_at
   )
+  csv <- utils::capture.output(utils::write.csv(block, row.names = FALSE, quote = FALSE))
+  c(
+    "Model state partitions (data/beliefs/) written by this run. The block below",
+    "is each asset's index row; scripts/state_upload.R --reindex reads it.", "",
+    "```state-index", csv, "```"
+  )
+}
+
+# The `state-index` block of a release body, or NULL when it has none.
+.state_notes_index <- function(body) {
+  lines <- unlist(strsplit(body %||% "", "\r?\n"))
+  a <- match("```state-index", trimws(lines))
+  if (is.na(a)) {
+    return(NULL)
+  }
+  rest <- seq.int(a + 1L, length.out = max(0L, length(lines) - a))
+  b <- rest[trimws(lines[rest]) == "```"][1L]
+  if (is.na(b) || b == a + 1L) stop("Malformed state-index block in the release notes", call. = FALSE)
+  df <- utils::read.csv(text = paste(lines[(a + 1L):(b - 1L)], collapse = "\n"), colClasses = "character")
+  need <- c("asset", "sha256", "bytes", "created_at")
+  if (!all(need %in% names(df))) stop("The state-index block lacks a column", call. = FALSE)
+  df <- tibble::as_tibble(df[need])
+  df$bytes <- as.numeric(df$bytes)
+  df
+}
+
+# ---- Cells completed by this run's fit (scripts/03_fit.R) ------------------------
+
+.state_fit_completed_path <- function(beliefs_root) file.path(beliefs_root, ".fit-completed.csv")
+
+#' Record the cells whose fit finished every write in this run
+#'
+#' scripts/03_fit.R removes the file when it starts and writes it (possibly
+#' with no rows) when the fit loop ends; state_upload() reads it.
+#' @param completed Tibble sport, country, sex, fit_date (run_fit_targets()).
+#' @noRd
+state_write_fit_completed <- function(completed, beliefs_root) {
+  dir.create(beliefs_root, recursive = TRUE, showWarnings = FALSE)
+  df <- data.frame(
+    sport = as.character(completed$sport), country = as.character(completed$country),
+    sex = as.character(completed$sex), fit_date = as.character(completed$fit_date)
+  )
+  p <- .state_fit_completed_path(beliefs_root)
+  utils::write.csv(df, paste0(p, ".tmp"), row.names = FALSE)
+  if (!isTRUE(file.rename(paste0(p, ".tmp"), p))) stop("Could not write ", p, call. = FALSE)
+  invisible(p)
+}
+
+#' @return Tibble sport, country, sex, fit_date; NULL when there is no file.
+#' @noRd
+state_read_fit_completed <- function(beliefs_root) {
+  p <- .state_fit_completed_path(beliefs_root)
+  if (!file.exists(p)) {
+    return(NULL)
+  }
+  df <- utils::read.csv(p, colClasses = "character")
+  need <- c("sport", "country", "sex", "fit_date")
+  if (!all(need %in% names(df))) stop(p, " lacks a column", call. = FALSE)
+  tibble::as_tibble(df[need])
 }
 
 # Mirrors fit_league() (R/model-league.R): every Iceland league but football
@@ -1189,7 +1386,7 @@ state_cell_missing <- function(beliefs_root, sport, country, sex, today = Sys.Da
 state_build_assets <- function(parts, beliefs_root, out_dir, tag, created_at,
                                forbidden = .state_forbidden_hashes) {
   files <- unlist(parts$files, use.names = FALSE)
-  hits <- state_leak_scan(file.path(beliefs_root, files), forbidden = forbidden)
+  hits <- state_leak_scan(file.path(beliefs_root, files), labels = files, forbidden = forbidden)
   if (length(hits)) {
     stop("Leak gate: refusing to upload model state:\n  ", paste(hits, collapse = "\n  "), call. = FALSE)
   }
@@ -1248,17 +1445,25 @@ state_build_assets <- function(parts, beliefs_root, out_dir, tag, created_at,
 
 #' Upload changed model state to one new release, then write its index file
 #'
-#' Only cells left complete (state_cell_missing()) are uploaded; an
-#' incomplete cell's partitions are skipped with a warning, and the call
-#' errors after uploading the rest. Order: build tarballs (after the leak
-#' gate), create a draft release, upload, verify every asset's size and
-#' sha256, publish, write `<index_dir>/<tag>.csv`, update the local manifest.
+#' Only partitions of cells this run's fit completed are uploaded: for each
+#' row of `.fit-completed.csv` (state_write_fit_completed()), the cell's
+#' changed partitions whose fit_date equals the completed fit_date (its
+#' `latest` included). Changed partitions of any other cell, or at another
+#' date, are left out with a warning, and the call errors after uploading the
+#' rest. Without `.fit-completed.csv` nothing is uploaded and the call errors,
+#' unless `cells = "all"` (seed and smoke tooling, with a dry run). Cells
+#' that are not complete (state_cell_missing()) are skipped the same way.
+#' Order: build tarballs (after the leak gate), create a draft release,
+#' upload, verify every asset's size and sha256, publish, write
+#' `<index_dir>/<tag>.csv`, update the local manifest.
 #'
 #' On a failure, a release this call did not create is never touched. A
-#' draft it created is deleted only after confirming it is still a draft. If
+#' draft it created is deleted by its release id (never its tag, which may
+#' predate the run), and only after confirming it is still a draft. If
 #' publish reports an error but the release turns out published with every
 #' asset verified, the index is written as normal.
 #'
+#' @param cells NULL (read `.fit-completed.csv`) or "all".
 #' @param dry_run_dir When set, nothing touches GitHub: tarballs go to
 #'   `<dir>/<tag>/` (the layout of a release download URL) and the index to
 #'   `<dir>/index/<tag>.csv`; the manifest is left alone.
@@ -1270,55 +1475,97 @@ state_upload <- function(beliefs_root = here::here("data", "beliefs"),
                          tag = state_tag(), target = NULL, repo = state_repo(),
                          gh = state_gh(), dry_run_dir = NULL,
                          created_at = .state_now(), today = Sys.Date(),
-                         forbidden = .state_forbidden_hashes) {
+                         forbidden = .state_forbidden_hashes, cells = NULL) {
+  if (!is.null(cells) && !identical(cells, "all")) stop("cells must be NULL or \"all\"", call. = FALSE)
+  completed <- NULL
+  if (is.null(cells)) {
+    completed <- state_read_fit_completed(beliefs_root)
+    if (is.null(completed)) {
+      stop("State upload: no ", .state_fit_completed_path(beliefs_root),
+        " (scripts/03_fit.R writes it); uploading nothing.",
+        call. = FALSE
+      )
+    }
+  }
   parts <- state_changed_partitions(beliefs_root, today = today)
   if (!nrow(parts)) {
     cli::cli_alert_info("No model state changed; no release.")
     return(invisible(.state_empty_index()))
   }
-  cells <- unique(parts[c("sport", "country", "sex")])
-  cells$missing <- vapply(seq_len(nrow(cells)), function(i) {
-    state_cell_missing(beliefs_root, cells$sport[[i]], cells$country[[i]], cells$sex[[i]], today)
-  }, character(1))
-  bad <- cells[nzchar(cells$missing), ]
-  incomplete <- character()
-  if (nrow(bad)) {
-    incomplete <- paste0(bad$sport, " ", bad$country, " ", bad$sex, " (missing ", bad$missing, ")")
-    cli::cli_warn("Not uploading incomplete cell{?s}: {incomplete}")
-    parts <- parts[!.state_cell_key(parts) %in% .state_cell_key(bad), ]
-  }
-  fail_incomplete <- function() {
-    if (length(incomplete)) {
-      stop("State upload skipped incomplete cell(s): ", paste(incomplete, collapse = "; "), call. = FALSE)
+  left_out <- character()
+  if (!is.null(completed)) {
+    m <- match(.state_cell_key(parts), .state_cell_key(completed))
+    ok <- !is.na(m) & parts$fit_date == completed$fit_date[m]
+    ok[is.na(ok)] <- FALSE
+    if (any(!ok)) {
+      left_out <- parts$rel_dir[!ok]
+      cli::cli_warn("Not uploading {length(left_out)} changed partition{?s} this run's fit did not complete: {left_out}")
+      parts <- parts[ok, ]
     }
   }
+  incomplete <- character()
+  if (nrow(parts)) {
+    cl <- unique(parts[c("sport", "country", "sex")])
+    cl$missing <- vapply(seq_len(nrow(cl)), function(i) {
+      state_cell_missing(beliefs_root, cl$sport[[i]], cl$country[[i]], cl$sex[[i]], today)
+    }, character(1))
+    bad <- cl[nzchar(cl$missing), ]
+    if (nrow(bad)) {
+      incomplete <- paste0(bad$sport, " ", bad$country, " ", bad$sex, " (missing ", bad$missing, ")")
+      cli::cli_warn("Not uploading incomplete cell{?s}: {incomplete}")
+      parts <- parts[!.state_cell_key(parts) %in% .state_cell_key(bad), ]
+    }
+  }
+  fail_skipped <- function() {
+    msg <- c(
+      if (length(left_out)) {
+        paste0(
+          length(left_out), " changed partition(s) not uploaded (not completed by this run's fit): ",
+          paste(left_out, collapse = ", ")
+        )
+      },
+      if (length(incomplete)) paste0("skipped incomplete cell(s): ", paste(incomplete, collapse = "; "))
+    )
+    if (length(msg)) stop("State upload ", paste(msg, collapse = "; "), call. = FALSE)
+  }
   if (!nrow(parts)) {
-    fail_incomplete()
+    fail_skipped()
+    cli::cli_alert_info("No changed model state to upload.")
+    return(invisible(.state_empty_index()))
   }
 
   out_dir <- if (is.null(dry_run_dir)) tempfile("state-up-") else file.path(dry_run_dir, tag)
   dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
   rows <- state_build_assets(parts, beliefs_root, out_dir, tag, created_at, forbidden = forbidden)
   index_rows <- rows[.state_index_cols]
+  notes_lines <- .state_release_notes(rows)
+  if (sum(nchar(notes_lines) + 1L) > .state_max_notes_chars) {
+    stop("State upload: the release notes' index block would exceed ", .state_max_notes_chars,
+      " characters (", nrow(rows), " assets)",
+      call. = FALSE
+    )
+  }
 
   if (!is.null(dry_run_dir)) {
     state_write_index(index_rows, file.path(dry_run_dir, "index", paste0(tag, ".csv")))
     cli::cli_alert_success("Dry run: {nrow(rows)} asset{?s} written to {out_dir}.")
-    fail_incomplete()
+    fail_skipped()
     return(invisible(index_rows))
   }
   on.exit(unlink(out_dir, recursive = TRUE), add = TRUE)
 
   target <- target %||% trimws(system2("git", c("rev-parse", "HEAD"), stdout = TRUE))
   notes <- tempfile(fileext = ".md")
-  writeLines(.state_release_notes(rows), notes)
+  writeLines(notes_lines, notes)
   title <- paste0("Model state: run ", sub("^state-", "", tag))
 
   created <- FALSE
+  id <- NULL
   outcome <- tryCatch(
     {
       gh$create_draft(tag, target, title, notes, repo)
       created <- TRUE
+      id <- gh$release_id(tag, repo)
       gh$upload(tag, rows$path, repo)
       .state_verify_assets(rows, gh$list_assets(tag, repo), gh, tag, repo)
       gh$publish(tag, repo)
@@ -1331,7 +1578,7 @@ state_upload <- function(beliefs_root = here::here("data", "beliefs"),
     if (!created) {
       stop("State upload to ", tag, " failed; no release created by this call, nothing deleted: ", msg, call. = FALSE)
     }
-    info <- tryCatch(gh$release_info(tag, repo), error = function(e) NULL)
+    info <- if (is.null(id)) NULL else tryCatch(gh$release_state(id, repo), error = function(e) NULL)
     if (!is.null(info) && isFALSE(info$is_draft)) {
       ok <- tryCatch(
         {
@@ -1348,7 +1595,7 @@ state_upload <- function(beliefs_root = here::here("data", "beliefs"),
       }
       cli::cli_warn("gh reported an error ({msg}), but {tag} is published and verified; writing its index.")
     } else if (!is.null(info) && isTRUE(info$is_draft)) {
-      try(gh$delete(tag, repo), silent = TRUE)
+      try(gh$delete_draft(id, repo), silent = TRUE)
       stop("State upload to ", tag, " failed before publish (draft deleted): ", msg, call. = FALSE)
     } else {
       stop("State upload to ", tag, " failed and its state could not be read; nothing deleted: ", msg, call. = FALSE)
@@ -1359,43 +1606,66 @@ state_upload <- function(beliefs_root = here::here("data", "beliefs"),
   manifest <- .state_manifest_upsert(state_read_manifest(beliefs_root), rows)
   state_write_manifest(manifest, beliefs_root)
   cli::cli_alert_success("Published {tag} with {nrow(rows)} asset{?s}.")
-  fail_incomplete()
+  fail_skipped()
   invisible(index_rows)
 }
 
-#' Rebuild the index file of a published release from its verified assets
+#' Rebuild the index file of a published release from its notes and assets
 #'
 #' For a release that published but whose index file was lost (the push
-#' failed after publish). Every asset must be a state asset; sha256 comes from
-#' the API digest, or a download when there is none. created_at is the
-#' release's publish time.
+#' failed after publish). The release notes' `state-index` block, written at
+#' upload, gives every asset's sha256, size and created_at; each asset on the
+#' release must match it (sha256 from the API digest, or a download). A
+#' missing block, an NA or malformed created_at, or an existing index file
+#' with different content is an error; an identical one is left as it is.
 #' @noRd
 state_reindex <- function(tag, index_dir = here::here("data", "state", "index"),
                           repo = state_repo(), gh = state_gh()) {
   info <- gh$release_info(tag, repo)
   if (!isFALSE(info$is_draft)) stop("Release ", tag, " is a draft (or unknown); not indexing it", call. = FALSE)
+  block <- .state_notes_index(info$body)
+  if (is.null(block)) stop("Release ", tag, " has no state-index block in its notes", call. = FALSE)
+  bad_ts <- is.na(block$created_at) | !grepl("^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$", block$created_at)
+  if (any(bad_ts)) stop("Release ", tag, ": NA or malformed created_at in its state-index block", call. = FALSE)
+  if (anyNA(block$bytes) || anyDuplicated(block$asset)) stop("Release ", tag, ": malformed state-index block", call. = FALSE)
   assets <- gh$list_assets(tag, repo)
   if (!nrow(assets)) stop("Release ", tag, " has no assets", call. = FALSE)
-  keys <- state_parse_asset(assets$name)
+  if (!setequal(assets$name, block$asset)) {
+    stop("Release ", tag, ": its assets and its state-index block list different files", call. = FALSE)
+  }
+  block <- block[match(assets$name, block$asset), ]
+  keys <- state_parse_asset(block$asset)
   dl <- tempfile("state-reindex-")
   dir.create(dl)
   on.exit(unlink(dl, recursive = TRUE), add = TRUE)
-  sha <- vapply(seq_len(nrow(assets)), function(i) {
+  for (i in seq_len(nrow(assets))) {
+    if (assets$size[[i]] != block$bytes[[i]]) stop("Size mismatch for ", assets$name[[i]], call. = FALSE)
     s <- .state_asset_sha(assets[i, ], gh, tag, repo, dl)
     f <- file.path(dl, assets$name[[i]])
     if (file.exists(f) && file.size(f) != assets$size[[i]]) stop("Size mismatch for ", assets$name[[i]], call. = FALSE)
-    s
-  }, character(1))
-  created_at <- format(as.POSIXct(info$published_at, format = "%Y-%m-%dT%H:%M:%SZ", tz = "UTC"),
-    "%Y-%m-%dT%H:%M:%SZ",
-    tz = "UTC"
-  )
+    if (!identical(s, block$sha256[[i]])) stop("sha256 mismatch for ", assets$name[[i]], call. = FALSE)
+  }
   rows <- tibble::tibble(
     tag = tag, asset = keys$asset, store = keys$store, sport = keys$sport,
     country = keys$country, sex = keys$sex, fit_date = keys$fit_date,
-    sha256 = sha, bytes = assets$size, created_at = created_at
+    sha256 = block$sha256, bytes = block$bytes, created_at = block$created_at
   )
+  rows <- rows[order(rows$asset, method = "radix"), ]
   path <- file.path(index_dir, paste0(tag, ".csv"))
+  if (file.exists(path)) {
+    fresh <- tempfile(fileext = ".csv")
+    on.exit(unlink(fresh), add = TRUE)
+    state_write_index(rows, fresh)
+    old <- .state_parse_index_text(paste(readLines(path, warn = FALSE), collapse = "\n"), path)
+    new <- .state_parse_index_text(paste(readLines(fresh, warn = FALSE), collapse = "\n"), fresh)
+    o1 <- order(old$asset, method = "radix")
+    o2 <- order(new$asset, method = "radix")
+    if (!identical(as.data.frame(old[o1, ]), as.data.frame(new[o2, ]))) {
+      stop("State index ", path, " already exists and differs from ", tag, "'s release; not overwriting it", call. = FALSE)
+    }
+    cli::cli_alert_info("{path} already matches {tag}; left as it is.")
+    return(invisible(rows))
+  }
   state_write_index(rows, path)
   cli::cli_alert_success("Rebuilt {path} from {nrow(rows)} asset{?s} of {tag}.")
   invisible(rows)

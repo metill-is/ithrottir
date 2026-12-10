@@ -130,7 +130,12 @@ test_that("the publish assert needs predicted_matches and each cell's newest arc
       log$calls <- c(log$calls, "release_info")
       list(is_draft = draft_after_fail, published_at = "2026-12-01T11:00:00Z")
     },
-    delete = function(tag, repo) log$calls <- c(log$calls, "delete")
+    release_id = function(tag, repo) "101",
+    release_state = function(id, repo) {
+      log$calls <- c(log$calls, "release_state")
+      list(is_draft = draft_after_fail, published_at = "2026-12-01T11:00:00Z")
+    },
+    delete_draft = function(id, repo) log$calls <- c(log$calls, "delete")
   ))
 }
 
@@ -140,6 +145,7 @@ test_that("a failed draft creation (existing tag) deletes nothing", {
   idx <- file.path(withr::local_tempdir(), "index")
   fake <- .sh_gh("create_draft")
   expect_error(state_upload(
+    cells = "all",
     beliefs_root = root, index_dir = idx, tag = "state-1-1", target = "abc",
     repo = "o/r", gh = fake$gh
   ), "nothing deleted")
@@ -153,6 +159,7 @@ test_that("a publish error on a release that did publish writes the index and de
   idx <- file.path(withr::local_tempdir(), "index")
   fake <- .sh_gh("publish", draft_after_fail = FALSE)
   expect_warning(state_upload(
+    cells = "all",
     beliefs_root = root, index_dir = idx, tag = "state-1-1", target = "abc",
     repo = "o/r", gh = fake$gh
   ), "published and verified")
@@ -166,10 +173,11 @@ test_that("a failure while still a draft deletes that draft and writes no index"
   idx <- file.path(withr::local_tempdir(), "index")
   fake <- .sh_gh("upload", draft_after_fail = TRUE)
   expect_error(state_upload(
+    cells = "all",
     beliefs_root = root, index_dir = idx, tag = "state-1-1", target = "abc",
     repo = "o/r", gh = fake$gh
   ), "draft deleted")
-  expect_identical(utils::tail(fake$log$calls, 2L), c("release_info", "delete"))
+  expect_identical(utils::tail(fake$log$calls, 2L), c("release_state", "delete"))
   expect_false(file.exists(file.path(idx, "state-1-1.csv")))
 })
 
@@ -345,6 +353,7 @@ test_that("upload skips an incomplete cell, uploads the complete one, then fails
   .sh_cell(root, "basketball", "female", "2026-12-01", diagnostics = FALSE)
   out <- withr::local_tempdir()
   expect_error(suppressWarnings(state_upload(
+    cells = "all",
     beliefs_root = root, index_dir = file.path(out, "i"), tag = "t1",
     dry_run_dir = out, gh = NULL
   )), "incomplete")
@@ -374,12 +383,16 @@ test_that("--reindex rebuilds a published release's index from its verified asse
   .sh_cell(root)
   out <- withr::local_tempdir()
   rows <- state_upload(
+    cells = "all",
     beliefs_root = root, index_dir = file.path(out, "i"), tag = "state-7-1",
     dry_run_dir = out, gh = NULL, created_at = "2026-12-01T10:00:00Z"
   )
   files <- file.path(out, "state-7-1", rows$asset)
+  body <- paste(.state_release_notes(rows), collapse = "\n")
   gh <- list(
-    release_info = function(tag, repo) list(is_draft = FALSE, published_at = "2026-12-01T11:00:00Z"),
+    release_info = function(tag, repo) {
+      list(is_draft = FALSE, published_at = "2026-12-01T11:00:00Z", body = body)
+    },
     list_assets = function(tag, repo) {
       tibble::tibble(
         name = basename(files), size = as.numeric(file.size(files)),

@@ -23,8 +23,19 @@ opts <- parse_pipeline_args()
 league_named <- !is.null(opts$league)
 targets <- resolve_targets(opts)
 
+# data/beliefs/.fit-completed.csv lists the cells whose fit finished every
+# write in THIS run; scripts/state_upload.R uploads only those. Remove any
+# earlier copy first, so a crash before the end leaves no file and the upload
+# uploads nothing.
+beliefs_root <- here::here("data", "beliefs")
+unlink(file.path(beliefs_root, ".fit-completed.csv"))
+
 if (nrow(targets) == 0L) {
   cli::cli_alert_warning("No (league, sex) pairs match the filters; nothing to do.")
+  state_write_fit_completed(
+    tibble::tibble(sport = character(), country = character(), sex = character(), fit_date = character()),
+    beliefs_root
+  )
   quit(save = "no", status = 0L)
 }
 
@@ -36,6 +47,7 @@ cli::cli_h1("Fit Stan models ({nrow(targets)} candidate (league, sex) pairs)")
 # that. See fit_skip_reason() for the full rule set, and run_fit_targets() for
 # why one target's abort must not reach the next.
 res <- run_fit_targets(targets, leagues, force = opts$force, league_named = league_named)
+state_write_fit_completed(res$completed, beliefs_root)
 fitted <- res$fitted
 cli::cli_alert_success(
   "Fit complete: {fitted} fitted, {res$skipped} skipped, {nrow(res$failed)} failed"
@@ -49,7 +61,8 @@ cli::cli_alert_success(
 # Exit non-zero when ANY target failed, not only when all did. A partially
 # failed fit that exits 0 is the warn-and-exit-0 shape basketball and handball
 # hid in for months. fit.yml's upload step carries `if: always()` so the
-# posteriors that DID fit are uploaded rather than thrown away with the run.
+# posteriors that DID fit (listed in .fit-completed.csv) are uploaded rather
+# than thrown away with the run.
 if (nrow(res$failed) > 0L) {
   cli::cli_alert_danger("{nrow(res$failed)} fit target{?s} failed:")
   print(as.data.frame(res$failed))
