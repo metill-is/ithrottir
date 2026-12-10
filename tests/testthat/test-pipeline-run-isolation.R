@@ -122,7 +122,7 @@ test_that("a failing fit target does not stop the next one", {
   res <- suppressMessages(run_fit_targets(
     .iso_targets(), .iso_leagues(),
     force = FALSE, league_named = FALSE, root = tempdir(),
-    fit_fn = function(static, sex) {
+    fit_fn = function(static, sex, ...) {
       if (identical(static$sport, "basketball")) {
         stop("divergent transitions after warmup")
       }
@@ -141,7 +141,7 @@ test_that("an all-green fit run counts every target", {
   res <- suppressMessages(run_fit_targets(
     .iso_targets(), .iso_leagues(),
     force = FALSE, league_named = FALSE, root = tempdir(),
-    fit_fn = function(static, sex) 1L,
+    fit_fn = function(static, sex, ...) 1L,
     skip_fn = function(...) NULL
   ))
   expect_equal(res$fitted, 2L)
@@ -153,7 +153,7 @@ test_that("a skip reason increments skipped and never calls fit_fn", {
   res <- suppressMessages(run_fit_targets(
     .iso_targets(), .iso_leagues(),
     force = FALSE, league_named = FALSE, root = tempdir(),
-    fit_fn = function(static, sex) {
+    fit_fn = function(static, sex, ...) {
       calls <<- calls + 1L
       1L
     },
@@ -171,7 +171,7 @@ test_that("a partial failure leaves a non-empty failed frame (INT-2)", {
   res <- suppressMessages(run_fit_targets(
     .iso_targets(), .iso_leagues(),
     force = FALSE, league_named = FALSE, root = tempdir(),
-    fit_fn = function(static, sex) {
+    fit_fn = function(static, sex, ...) {
       if (identical(static$sport, "basketball")) stop("boom") else 1L
     },
     skip_fn = function(...) NULL
@@ -193,7 +193,7 @@ test_that("run_fit_targets hands fit_fn the league's training_filter", {
   suppressMessages(run_fit_targets(
     .iso_targets(), leagues,
     force = FALSE, league_named = FALSE, root = tempdir(),
-    fit_fn = function(static, sex) {
+    fit_fn = function(static, sex, ...) {
       seen[[static$sport]] <<- static
       1L
     },
@@ -214,7 +214,7 @@ test_that("run_fit_targets hands fit_fn the league's engine", {
   suppressMessages(run_fit_targets(
     .iso_targets(), leagues,
     force = FALSE, league_named = FALSE, root = tempdir(),
-    fit_fn = function(static, sex) {
+    fit_fn = function(static, sex, ...) {
       seen[[static$sport]] <<- static
       1L
     },
@@ -230,7 +230,7 @@ test_that("run_fit_targets keeps the production config's training_filter", {
   suppressMessages(run_fit_targets(
     tibble::tibble(key = "football_iceland", sex = "male"), cfg,
     force = FALSE, league_named = FALSE, root = tempdir(),
-    fit_fn = function(static, sex) {
+    fit_fn = function(static, sex, ...) {
       seen <<- static
       1L
     },
@@ -260,7 +260,7 @@ test_that("every committing workflow commits even when its step failed", {
   # other step (healthcheck.yml has one), which is the exact bug this exists
   # to catch.
   targets <- list(
-    c("fit.yml", "Commit if beliefs changed"),
+    c("fit.yml", "Commit the state index"),
     c("publish.yml", "Commit if outputs changed"),
     c("republish.yml", "Commit if outputs changed")
   )
@@ -282,23 +282,27 @@ test_that("every committing workflow commits even when its step failed", {
   }
 })
 
-test_that("fit.yml commits beliefs even when the fit step failed", {
+test_that("fit.yml uploads model state even when the fit step failed, never after a failed restore", {
   # Located by step index and scanned forward, NOT by a whole-file grep for
   # always(): a whole-file grep passes on an `if: always()` attached to any
   # other step, which is the exact bug this assertion exists to catch. Without
   # it, a run where football fitted and basketball aborted would throw away
-  # football's posterior along with the red run.
+  # football's posterior along with the red run. The restore guard keeps a
+  # half-extracted partition from a failed restore out of the release.
   yml <- readLines(
     testthat::test_path("..", "..", ".github", "workflows", "fit.yml"),
     warn = FALSE
   )
-  idx <- grep("^\\s*- name: Commit if beliefs changed\\s*$", yml)
+  idx <- grep("^\\s*- name: Upload changed model state to a release\\s*$", yml)
   expect_length(idx, 1L)
   run_idx <- grep("^\\s*run:", yml)
   run_idx <- run_idx[run_idx > idx][1]
   expect_true(!is.na(run_idx))
   step <- yml[(idx + 1L):(run_idx - 1L)]
-  expect_true(any(grepl("^\\s*if:\\s*always\\(\\)\\s*$", step)))
+  cond <- grep("^\\s*if:", step, value = TRUE)
+  expect_length(cond, 1L)
+  expect_match(cond, "always()", fixed = TRUE)
+  expect_match(cond, "steps.restore.outcome == 'success'", fixed = TRUE)
 })
 
 # ---- The fit.yml budget ----------------------------------------------------

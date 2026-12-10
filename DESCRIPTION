@@ -12,6 +12,7 @@ Imports:
     arrow,
     chromote,
     cli,
+    digest,
     DBI,
     dplyr,
     duckdb,
@@ -28,16 +29,18 @@ Imports:
     readxl,
     rlang,
     rvest,
+    stats,
     stringi,
     stringr,
     tibble,
     tidyr,
+    tools,
+    utils,
     withr,
     xml2,
     yaml
 Suggests:
     cmdstanr,
-    digest,
     testthat (>= 3.0.0)
 Remotes:
     stan-dev/cmdstanr
@@ -118,6 +121,7 @@ Collate:
     'season-structure-2dt.R'
     'simulate-2dt.R'
     'simulate-cup-bracket.R'
+    'state-store.R'
     'storage-validate.R'
     'v2-margin-total-adapter.R'
     'v2-margin-total-predict.R'

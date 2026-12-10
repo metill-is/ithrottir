@@ -20,6 +20,13 @@ writes the forecast files the website reads.
    simulations and team strengths go to `data/publish/` as JSON, validated
    against the schemas in `config/publish-schemas/`.
 
+Model state (the posteriors and extracts under `data/beliefs/`) is not in git.
+Each fit run uploads the partitions it wrote to a new GitHub release, one
+`.tar.gz` per partition, and commits a small index file under
+`data/state/index/` listing them with their sha256. Workflows restore what they
+need with `scripts/state_restore.R`, which verifies every download and fails if
+anything is missing (`R/state-store.R`).
+
 `config/leagues.yml` lists every league and its settings. The GitHub Actions
 workflows in `.github/workflows/` run the steps on a schedule.
 
@@ -33,6 +40,7 @@ workflows in `.github/workflows/` run the steps on a schedule.
 | `config/` | league settings, publish schemas, tournament structures |
 | `data/facts/` | results and schedules |
 | `data/publish/` | the published forecasts |
+| `data/state/index/` | index of the model-state releases |
 | `data/archive/` | every forecast as it was published, for later scoring |
 | `tests/` | testthat suite |
 

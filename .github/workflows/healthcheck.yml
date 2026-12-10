@@ -44,8 +44,19 @@ jobs:
         run: |
           Rscript -e 'install.packages("V8", type = "source", repos = c(CRAN = "https://cloud.r-project.org"))'
 
+      # Model state is not in git (R/state-store.R). The freshness checks read
+      # each cell's latest, its newest extracts, archive and diagnostics
+      # partitions; without them every cell reads 'no fit', so fail closed.
+      # The restore's failure must not stop the snapshot: the next step then
+      # writes a FAIL row for it, the status is committed, and the alert
+      # step fails the run, so the site never keeps an old green snapshot.
+      - name: Restore model state
+        id: restore
+        continue-on-error: true
+        run: Rscript scripts/state_restore.R --stores latest,extracts,archive,diagnostics --scope newest --assert health
+
       - name: Compute health snapshot
-        run: Rscript scripts/07_healthcheck.R
+        run: Rscript scripts/07_healthcheck.R ${{ steps.restore.outcome == 'failure' && '--state-restore-failed' || '' }}
 
       # Best-effort: record the diffable status file. A push race with another
       # workflow must not turn the health run red, so this never fails the job;

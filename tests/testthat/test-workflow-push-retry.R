@@ -92,15 +92,12 @@ test_that("--prefer-ours is confined to workflows that fully regenerate output",
   # the fit regenerates each fit_date partition it writes; the scrapers write
   # disjoint paths and must fail loudly on a conflict instead, because a
   # conflict there means something unexpected.
-  # fit.yml joined the list on 2026-09-05: two fit runs in the same
-  # concurrency group can both fit the same cell on the same day (the queued
-  # run's checkout predates the running run's push by seconds), and each
-  # writes the same fit_date=<today> partition under data/beliefs/. Run
-  # 33960811873 fitted handball's first two cells of the season, then lost the
-  # whole commit to a binary add/add conflict on football's parquets. Every
-  # path fit.yml stages is regenerated from the freshest data by the run that
-  # writes it, so the later fit is authoritative.
-  allowed <- c("publish.yml", "republish.yml", "world-cup.yml", "fit.yml")
+  # fit.yml left the list in 2026-12: model state moved to GitHub releases
+  # and fit.yml now commits only its own new data/state/index/<tag>.csv, a
+  # path no other run writes, so a conflict there would mean something
+  # unexpected (same-day refits of one partition resolve in the index, last
+  # writer wins).
+  allowed <- c("publish.yml", "republish.yml", "world-cup.yml")
   skip_if_not(dir.exists(workflow_dir), "workflow dir not present")
   files <- list.files(workflow_dir, pattern = "\\.ya?ml$", full.names = TRUE)
 
@@ -119,16 +116,17 @@ test_that("--prefer-ours is confined to workflows that fully regenerate output",
   }
 })
 
-test_that("fit.yml prefers its own side on a same-partition conflict", {
-  # The positive half of the allowlist above: a queued fit that collides with
-  # the previous run's push must keep its fit, not discard three hours of
-  # sampling. Located by step and scanned forward, like the always() test.
+test_that("fit.yml commits its state index with a plain rebase", {
+  # Each run writes a new data/state/index/<tag>.csv and nothing else, so two
+  # runs never touch the same path; a conflict would be unexpected and must
+  # fail loudly rather than be resolved in this run's favour.
   yml <- readLines(
     testthat::test_path("..", "..", ".github", "workflows", "fit.yml"),
     warn = FALSE
   )
-  idx <- grep("^\\s*- name: Commit if beliefs changed\\s*$", yml)
+  idx <- grep("^\\s*- name: Commit the state index\\s*$", yml)
   expect_length(idx, 1L)
   step <- yml[idx:length(yml)]
-  expect_true(any(grepl("push-with-retry.sh --prefer-ours", step, fixed = TRUE)))
+  expect_true(any(grepl("^\\s*\\.github/scripts/push-with-retry\\.sh\\s*$", step)))
+  expect_false(any(grepl("--prefer-ours", yml, fixed = TRUE)))
 })

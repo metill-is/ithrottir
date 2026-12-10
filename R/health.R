@@ -46,6 +46,44 @@ health_row <- function(check, scope, status, value, threshold) {
   )
 }
 
+#' Health row for a failed model-state restore
+#'
+#' healthcheck.yml runs scripts/07_healthcheck.R with --state-restore-failed
+#' when scripts/state_restore.R failed, so the committed snapshot says FAIL
+#' instead of the site keeping an old green one.
+#' @param failed Did the restore fail?
+#' @return One FAIL row, or no rows.
+#' @noRd
+health_state_restore_row <- function(failed) {
+  if (!isTRUE(failed)) {
+    return(health_empty())
+  }
+  health_row(
+    "model_state_restore", "all", "FAIL",
+    "state restore failed (see the workflow log)", "restored and verified"
+  )
+}
+
+#' Health rows for healthcheck.yml: the restore row first, then
+#' pipeline_health(). An error from pipeline_health() becomes a FAIL row, so a
+#' failed restore's FAIL is never lost to a crash in the checks after it. The
+#' row carries a fixed message: status.json is public, and an error message
+#' can hold local paths. The error itself goes to stderr (the workflow log).
+#' @param restore_failed TRUE when scripts/state_restore.R failed.
+#' @param health_fn Injectable; defaults to pipeline_health().
+#' @noRd
+health_snapshot <- function(restore_failed = FALSE, health_fn = pipeline_health) {
+  restore <- health_state_restore_row(restore_failed)
+  rest <- tryCatch(health_fn(), error = function(e) {
+    message("pipeline_health() failed: ", conditionMessage(e))
+    health_row(
+      "pipeline_health", "all", "FAIL",
+      "pipeline health check failed; see the workflow log", "runs without error"
+    )
+  })
+  dplyr::bind_rows(restore, rest)
+}
+
 #' @noRd
 health_empty <- function() {
   tibble::tibble(

@@ -2,9 +2,10 @@ name: Republish JSONs
 
 # workflow_dispatch only. Runs publish without re-running fit,
 # letting schema-only iterations on the publish layer ship in seconds
-# rather than the ~2 hours fit.yml takes. Reads the latest extraction
-# archive partition (the 6 Parquets emitted by extract_football_iceland)
-# committed by previous fit runs.
+# rather than the ~2 hours fit.yml takes. Runs the same scripts/05_publish.R
+# as publish.yml, on the model state previous fit runs uploaded to GitHub
+# releases: each cell's newest extracts partition and the extracts and
+# archive history its standings read.
 
 on:
   workflow_dispatch: {}
@@ -44,6 +45,26 @@ jobs:
           DOWNLOAD_STATIC_LIBV8: "1"
         run: |
           Rscript -e 'install.packages("V8", type = "source", repos = c(CRAN = "https://cloud.r-project.org"))'
+
+      # Model state is not in git (R/state-store.R). Publish reads the newest
+      # extracts partition per cell and the extracts and archive history of
+      # the current season, so restore 400 days of both (plus each cell's
+      # newest and the first partition of every year) and fail closed. The
+      # cache holds the verified tarballs earlier runs downloaded; the tree
+      # is rebuilt from them, so only new partitions download and the tree is
+      # exactly what the index selects. round_predictions_history/ stays in
+      # git and is not cached.
+      - name: Cache restored model state
+        uses: actions/cache@v5
+        with:
+          path: |
+            data/beliefs/.state-cache
+          key: state-publish-${{ hashFiles('data/state/index/**') }}
+          restore-keys: |
+            state-publish-
+
+      - name: Restore model state
+        run: Rscript scripts/state_restore.R --stores extracts,archive --scope window:400 --assert publish
 
       - name: Publish JSONs
         run: Rscript scripts/05_publish.R
