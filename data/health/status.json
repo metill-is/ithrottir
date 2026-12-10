@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T23:02:59Z",
+  "generated_at": "2026-12-10T10:05:46Z",
   "overall": "OK",
   "n_fail": 0,
   "n_warn": 0,
@@ -8,28 +8,28 @@
       "check": "fit_freshness",
       "scope": "basketball_iceland male",
       "status": "OK",
-      "value": "2d old, current with results",
+      "value": "4d old, current with results",
       "threshold": "<= 2d"
     },
     {
       "check": "fit_freshness",
       "scope": "basketball_iceland female",
       "status": "OK",
-      "value": "0d old, current with results",
+      "value": "1d old, current with results",
       "threshold": "<= 2d"
     },
     {
       "check": "fit_freshness",
       "scope": "handball_iceland male",
       "status": "OK",
-      "value": "0d old, current with results",
+      "value": "1d old, current with results",
       "threshold": "<= 2d"
     },
     {
       "check": "fit_freshness",
       "scope": "handball_iceland female",
       "status": "OK",
-      "value": "12d old, current with results",
+      "value": "0d old, current with results",
       "threshold": "<= 2d"
     },
     {
@@ -113,7 +113,7 @@
       "check": "rhat_drift",
       "scope": "handball/iceland/female",
       "status": "OK",
-      "value": "1.009",
+      "value": "1.008",
       "threshold": "< 1.020"
     },
     {
@@ -176,56 +176,56 @@
       "check": "publish_freshness",
       "scope": "basketball_iceland male BD",
       "status": "OK",
-      "value": "5h old; 10 artefact(s)",
+      "value": "0h old; 10 artefact(s)",
       "threshold": "36h"
     },
     {
       "check": "publish_freshness",
       "scope": "basketball_iceland male 1D",
       "status": "OK",
-      "value": "5h old; 10 artefact(s)",
+      "value": "0h old; 10 artefact(s)",
       "threshold": "36h"
     },
     {
       "check": "publish_freshness",
       "scope": "basketball_iceland female BD",
       "status": "OK",
-      "value": "5h old; 10 artefact(s)",
+      "value": "0h old; 10 artefact(s)",
       "threshold": "36h"
     },
     {
       "check": "publish_freshness",
       "scope": "basketball_iceland female 1D",
       "status": "OK",
-      "value": "5h old; 10 artefact(s)",
+      "value": "0h old; 10 artefact(s)",
       "threshold": "36h"
     },
     {
       "check": "publish_freshness",
       "scope": "handball_iceland male OD",
       "status": "OK",
-      "value": "5h old; 10 artefact(s)",
+      "value": "0h old; 10 artefact(s)",
       "threshold": "36h"
     },
     {
       "check": "publish_freshness",
       "scope": "handball_iceland male G66",
       "status": "OK",
-      "value": "5h old; 10 artefact(s)",
+      "value": "0h old; 10 artefact(s)",
       "threshold": "36h"
     },
     {
       "check": "publish_freshness",
       "scope": "handball_iceland female OD",
       "status": "OK",
-      "value": "5h old; 10 artefact(s)",
+      "value": "0h old; 10 artefact(s)",
       "threshold": "36h"
     },
     {
       "check": "publish_freshness",
       "scope": "handball_iceland female G66",
       "status": "OK",
-      "value": "5h old; 10 artefact(s)",
+      "value": "0h old; 10 artefact(s)",
       "threshold": "36h"
     },
     {
@@ -386,7 +386,7 @@
       "check": "ih_tournament_freshness",
       "scope": "euro2026w",
       "status": "OK",
-      "value": "1.1h old (generated 2026-12-08 21:57Z)",
+      "value": "1.4h old (generated 2026-12-10 08:40Z)",
       "threshold": "14h"
     },
     {
