@@ -1,35 +1,35 @@
 {
-  "generated_at": "2026-12-11T09:36:48Z",
-  "overall": "FAIL",
-  "n_fail": 1,
-  "n_warn": 1,
+  "generated_at": "2026-12-12T05:08:47Z",
+  "overall": "WARN",
+  "n_fail": 0,
+  "n_warn": 2,
   "checks": [
     {
       "check": "fit_freshness",
       "scope": "basketball_iceland male",
-      "status": "FAIL",
-      "value": "5d old, results pending fit",
+      "status": "OK",
+      "value": "1d old, current with results",
       "threshold": "<= 2d"
     },
     {
       "check": "fit_freshness",
       "scope": "basketball_iceland female",
       "status": "OK",
-      "value": "2d old, results pending fit",
+      "value": "1d old, current with results",
       "threshold": "<= 2d"
     },
     {
       "check": "fit_freshness",
       "scope": "handball_iceland male",
       "status": "OK",
-      "value": "2d old, results pending fit",
+      "value": "0d old, current with results",
       "threshold": "<= 2d"
     },
     {
       "check": "fit_freshness",
       "scope": "handball_iceland female",
       "status": "OK",
-      "value": "1d old, results pending fit",
+      "value": "0d old, current with results",
       "threshold": "<= 2d"
     },
     {
@@ -71,7 +71,7 @@
       "check": "rhat_drift",
       "scope": "basketball/iceland/male",
       "status": "OK",
-      "value": "1.009",
+      "value": "1.011",
       "threshold": "< 1.020"
     },
     {
@@ -106,28 +106,28 @@
       "check": "divergence_drift",
       "scope": "handball/iceland/female",
       "status": "OK",
-      "value": "0.000%",
+      "value": "0.050%",
       "threshold": "< 0.5%"
     },
     {
       "check": "rhat_drift",
       "scope": "handball/iceland/female",
       "status": "OK",
-      "value": "1.008",
+      "value": "1.009",
       "threshold": "< 1.020"
     },
     {
       "check": "divergence_drift",
       "scope": "handball/iceland/male",
       "status": "OK",
-      "value": "0.000%",
+      "value": "0.050%",
       "threshold": "< 0.5%"
     },
     {
       "check": "rhat_drift",
       "scope": "handball/iceland/male",
-      "status": "OK",
-      "value": "1.010",
+      "status": "WARN",
+      "value": "1.024",
       "threshold": "< 1.020"
     },
     {
@@ -176,56 +176,56 @@
       "check": "publish_freshness",
       "scope": "basketball_iceland male BD",
       "status": "OK",
-      "value": "22h old; 10 artefact(s)",
+      "value": "4h old; 10 artefact(s)",
       "threshold": "36h"
     },
     {
       "check": "publish_freshness",
       "scope": "basketball_iceland male 1D",
       "status": "OK",
-      "value": "22h old; 10 artefact(s)",
+      "value": "4h old; 10 artefact(s)",
       "threshold": "36h"
     },
     {
       "check": "publish_freshness",
       "scope": "basketball_iceland female BD",
       "status": "OK",
-      "value": "22h old; 10 artefact(s)",
+      "value": "4h old; 10 artefact(s)",
       "threshold": "36h"
     },
     {
       "check": "publish_freshness",
       "scope": "basketball_iceland female 1D",
       "status": "OK",
-      "value": "22h old; 10 artefact(s)",
+      "value": "4h old; 10 artefact(s)",
       "threshold": "36h"
     },
     {
       "check": "publish_freshness",
       "scope": "handball_iceland male OD",
       "status": "OK",
-      "value": "22h old; 10 artefact(s)",
+      "value": "4h old; 10 artefact(s)",
       "threshold": "36h"
     },
     {
       "check": "publish_freshness",
       "scope": "handball_iceland male G66",
       "status": "OK",
-      "value": "22h old; 10 artefact(s)",
+      "value": "4h old; 10 artefact(s)",
       "threshold": "36h"
     },
     {
       "check": "publish_freshness",
       "scope": "handball_iceland female OD",
       "status": "OK",
-      "value": "22h old; 10 artefact(s)",
+      "value": "4h old; 10 artefact(s)",
       "threshold": "36h"
     },
     {
       "check": "publish_freshness",
       "scope": "handball_iceland female G66",
       "status": "OK",
-      "value": "22h old; 10 artefact(s)",
+      "value": "4h old; 10 artefact(s)",
       "threshold": "36h"
     },
     {
@@ -386,7 +386,7 @@
       "check": "ih_tournament_freshness",
       "scope": "euro2026w",
       "status": "WARN",
-      "value": "24.9h old (generated 2026-12-10 08:40Z)",
+      "value": "44.5h old (generated 2026-12-10 08:40Z)",
       "threshold": "14h"
     },
     {
