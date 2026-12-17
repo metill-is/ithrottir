@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T20:48:12Z",
+  "generated_at": "2026-12-17T17:40:42Z",
   "overall": "WARN",
   "n_fail": 0,
   "n_warn": 2,
@@ -8,28 +8,28 @@
       "check": "fit_freshness",
       "scope": "basketball_iceland male",
       "status": "OK",
-      "value": "5d old, current with results",
+      "value": "6d old, current with results",
       "threshold": "<= 2d"
     },
     {
       "check": "fit_freshness",
       "scope": "basketball_iceland female",
       "status": "OK",
-      "value": "0d old, current with results",
+      "value": "1d old, current with results",
       "threshold": "<= 2d"
     },
     {
       "check": "fit_freshness",
       "scope": "handball_iceland male",
-      "status": "OK",
-      "value": "0d old, current with results",
-      "threshold": "<= 2d"
+      "status": "PAUSED",
+      "value": "no upcoming games",
+      "threshold": "n/a"
     },
     {
       "check": "fit_freshness",
       "scope": "handball_iceland female",
       "status": "OK",
-      "value": "3d old, current with results",
+      "value": "4d old, current with results",
       "threshold": "<= 2d"
     },
     {
@@ -57,7 +57,7 @@
       "check": "rhat_drift",
       "scope": "basketball/iceland/female",
       "status": "OK",
-      "value": "1.009",
+      "value": "1.012",
       "threshold": "< 1.020"
     },
     {
@@ -119,15 +119,15 @@
     {
       "check": "divergence_drift",
       "scope": "handball/iceland/male",
-      "status": "OK",
-      "value": "0.000%",
+      "status": "PAUSED",
+      "value": "0.000%; fit paused (no upcoming games)",
       "threshold": "< 0.5%"
     },
     {
       "check": "rhat_drift",
       "scope": "handball/iceland/male",
-      "status": "OK",
-      "value": "1.012",
+      "status": "PAUSED",
+      "value": "1.012; fit paused (no upcoming games)",
       "threshold": "< 1.020"
     },
     {
@@ -176,56 +176,56 @@
       "check": "publish_freshness",
       "scope": "basketball_iceland male BD",
       "status": "OK",
-      "value": "4h old; 10 artefact(s)",
+      "value": "5h old; 10 artefact(s)",
       "threshold": "36h"
     },
     {
       "check": "publish_freshness",
       "scope": "basketball_iceland male 1D",
       "status": "OK",
-      "value": "4h old; 10 artefact(s)",
+      "value": "5h old; 10 artefact(s)",
       "threshold": "36h"
     },
     {
       "check": "publish_freshness",
       "scope": "basketball_iceland female BD",
       "status": "OK",
-      "value": "4h old; 10 artefact(s)",
+      "value": "5h old; 10 artefact(s)",
       "threshold": "36h"
     },
     {
       "check": "publish_freshness",
       "scope": "basketball_iceland female 1D",
       "status": "OK",
-      "value": "4h old; 10 artefact(s)",
+      "value": "5h old; 10 artefact(s)",
       "threshold": "36h"
     },
     {
       "check": "publish_freshness",
       "scope": "handball_iceland male OD",
-      "status": "OK",
-      "value": "4h old; 10 artefact(s)",
+      "status": "PAUSED",
+      "value": "no upcoming games (off-season)",
       "threshold": "36h"
     },
     {
       "check": "publish_freshness",
       "scope": "handball_iceland male G66",
-      "status": "OK",
-      "value": "4h old; 10 artefact(s)",
+      "status": "PAUSED",
+      "value": "no upcoming games (off-season)",
       "threshold": "36h"
     },
     {
       "check": "publish_freshness",
       "scope": "handball_iceland female OD",
       "status": "OK",
-      "value": "4h old; 10 artefact(s)",
+      "value": "5h old; 10 artefact(s)",
       "threshold": "36h"
     },
     {
       "check": "publish_freshness",
       "scope": "handball_iceland female G66",
       "status": "OK",
-      "value": "4h old; 10 artefact(s)",
+      "value": "5h old; 10 artefact(s)",
       "threshold": "36h"
     },
     {
@@ -386,7 +386,7 @@
       "check": "ih_tournament_freshness",
       "scope": "euro2026w",
       "status": "WARN",
-      "value": "156.1h old (generated 2026-12-10 08:40Z)",
+      "value": "177.0h old (generated 2026-12-10 08:40Z)",
       "threshold": "14h"
     },
     {
