@@ -1,0 +1,1689 @@
+{
+  "generated_at": "2026-12-21T22:02:25Z",
+  "season": 2027,
+  "n_teams": 32,
+  "records": [
+    {
+      "team": "Spain",
+      "team_is": "Spánn",
+      "round_name": "R16",
+      "probability": 0.9961
+    },
+    {
+      "team": "Spain",
+      "team_is": "Spánn",
+      "round_name": "QF",
+      "probability": 0.8785
+    },
+    {
+      "team": "Spain",
+      "team_is": "Spánn",
+      "round_name": "SF",
+      "probability": 0.6806
+    },
+    {
+      "team": "Spain",
+      "team_is": "Spánn",
+      "round_name": "Final",
+      "probability": 0.5014
+    },
+    {
+      "team": "Spain",
+      "team_is": "Spánn",
+      "round_name": "Champion",
+      "probability": 0.3618
+    },
+    {
+      "team": "Spain",
+      "team_is": "Spánn",
+      "round_name": "Third",
+      "probability": 0.1346
+    },
+    {
+      "team": "Spain",
+      "team_is": "Spánn",
+      "round_name": "Fourth",
+      "probability": 0.0447
+    },
+    {
+      "team": "England",
+      "team_is": "England",
+      "round_name": "R16",
+      "probability": 0.9274
+    },
+    {
+      "team": "England",
+      "team_is": "England",
+      "round_name": "QF",
+      "probability": 0.7196
+    },
+    {
+      "team": "England",
+      "team_is": "England",
+      "round_name": "SF",
+      "probability": 0.4395
+    },
+    {
+      "team": "England",
+      "team_is": "England",
+      "round_name": "Final",
+      "probability": 0.245
+    },
+    {
+      "team": "England",
+      "team_is": "England",
+      "round_name": "Champion",
+      "probability": 0.116
+    },
+    {
+      "team": "England",
+      "team_is": "England",
+      "round_name": "Third",
+      "probability": 0.1081
+    },
+    {
+      "team": "England",
+      "team_is": "England",
+      "round_name": "Fourth",
+      "probability": 0.0864
+    },
+    {
+      "team": "United States",
+      "team_is": "Bandaríkin",
+      "round_name": "R16",
+      "probability": 0.9114
+    },
+    {
+      "team": "United States",
+      "team_is": "Bandaríkin",
+      "round_name": "QF",
+      "probability": 0.6464
+    },
+    {
+      "team": "United States",
+      "team_is": "Bandaríkin",
+      "round_name": "SF",
+      "probability": 0.3938
+    },
+    {
+      "team": "United States",
+      "team_is": "Bandaríkin",
+      "round_name": "Final",
+      "probability": 0.2261
+    },
+    {
+      "team": "United States",
+      "team_is": "Bandaríkin",
+      "round_name": "Champion",
+      "probability": 0.1129
+    },
+    {
+      "team": "United States",
+      "team_is": "Bandaríkin",
+      "round_name": "Third",
+      "probability": 0.0995
+    },
+    {
+      "team": "United States",
+      "team_is": "Bandaríkin",
+      "round_name": "Fourth",
+      "probability": 0.0682
+    },
+    {
+      "team": "Germany",
+      "team_is": "Þýskaland",
+      "round_name": "R16",
+      "probability": 0.9806
+    },
+    {
+      "team": "Germany",
+      "team_is": "Þýskaland",
+      "round_name": "QF",
+      "probability": 0.7406
+    },
+    {
+      "team": "Germany",
+      "team_is": "Þýskaland",
+      "round_name": "SF",
+      "probability": 0.4632
+    },
+    {
+      "team": "Germany",
+      "team_is": "Þýskaland",
+      "round_name": "Final",
+      "probability": 0.212
+    },
+    {
+      "team": "Germany",
+      "team_is": "Þýskaland",
+      "round_name": "Champion",
+      "probability": 0.1119
+    },
+    {
+      "team": "Germany",
+      "team_is": "Þýskaland",
+      "round_name": "Third",
+      "probability": 0.1542
+    },
+    {
+      "team": "Germany",
+      "team_is": "Þýskaland",
+      "round_name": "Fourth",
+      "probability": 0.0968
+    },
+    {
+      "team": "France",
+      "team_is": "Frakkland",
+      "round_name": "R16",
+      "probability": 0.9842
+    },
+    {
+      "team": "France",
+      "team_is": "Frakkland",
+      "round_name": "QF",
+      "probability": 0.597
+    },
+    {
+      "team": "France",
+      "team_is": "Frakkland",
+      "round_name": "SF",
+      "probability": 0.3212
+    },
+    {
+      "team": "France",
+      "team_is": "Frakkland",
+      "round_name": "Final",
+      "probability": 0.1733
+    },
+    {
+      "team": "France",
+      "team_is": "Frakkland",
+      "round_name": "Champion",
+      "probability": 0.0736
+    },
+    {
+      "team": "France",
+      "team_is": "Frakkland",
+      "round_name": "Third",
+      "probability": 0.0769
+    },
+    {
+      "team": "France",
+      "team_is": "Frakkland",
+      "round_name": "Fourth",
+      "probability": 0.0709
+    },
+    {
+      "team": "Denmark",
+      "team_is": "Danmörk",
+      "round_name": "R16",
+      "probability": 0.8613
+    },
+    {
+      "team": "Denmark",
+      "team_is": "Danmörk",
+      "round_name": "QF",
+      "probability": 0.5791
+    },
+    {
+      "team": "Denmark",
+      "team_is": "Danmörk",
+      "round_name": "SF",
+      "probability": 0.2738
+    },
+    {
+      "team": "Denmark",
+      "team_is": "Danmörk",
+      "round_name": "Final",
+      "probability": 0.1309
+    },
+    {
+      "team": "Denmark",
+      "team_is": "Danmörk",
+      "round_name": "Champion",
+      "probability": 0.0514
+    },
+    {
+      "team": "Denmark",
+      "team_is": "Danmörk",
+      "round_name": "Third",
+      "probability": 0.0663
+    },
+    {
+      "team": "Denmark",
+      "team_is": "Danmörk",
+      "round_name": "Fourth",
+      "probability": 0.0766
+    },
+    {
+      "team": "Brazil",
+      "team_is": "Brasilía",
+      "round_name": "R16",
+      "probability": 0.9574
+    },
+    {
+      "team": "Brazil",
+      "team_is": "Brasilía",
+      "round_name": "QF",
+      "probability": 0.48
+    },
+    {
+      "team": "Brazil",
+      "team_is": "Brasilía",
+      "round_name": "SF",
+      "probability": 0.157
+    },
+    {
+      "team": "Brazil",
+      "team_is": "Brasilía",
+      "round_name": "Final",
+      "probability": 0.0722
+    },
+    {
+      "team": "Brazil",
+      "team_is": "Brasilía",
+      "round_name": "Champion",
+      "probability": 0.0296
+    },
+    {
+      "team": "Brazil",
+      "team_is": "Brasilía",
+      "round_name": "Third",
+      "probability": 0.0404
+    },
+    {
+      "team": "Brazil",
+      "team_is": "Brasilía",
+      "round_name": "Fourth",
+      "probability": 0.0444
+    },
+    {
+      "team": "Sweden",
+      "team_is": "Svíþjóð",
+      "round_name": "R16",
+      "probability": 0.761
+    },
+    {
+      "team": "Sweden",
+      "team_is": "Svíþjóð",
+      "round_name": "QF",
+      "probability": 0.4162
+    },
+    {
+      "team": "Sweden",
+      "team_is": "Svíþjóð",
+      "round_name": "SF",
+      "probability": 0.1882
+    },
+    {
+      "team": "Sweden",
+      "team_is": "Svíþjóð",
+      "round_name": "Final",
+      "probability": 0.0751
+    },
+    {
+      "team": "Sweden",
+      "team_is": "Svíþjóð",
+      "round_name": "Champion",
+      "probability": 0.0291
+    },
+    {
+      "team": "Sweden",
+      "team_is": "Svíþjóð",
+      "round_name": "Third",
+      "probability": 0.0522
+    },
+    {
+      "team": "Sweden",
+      "team_is": "Svíþjóð",
+      "round_name": "Fourth",
+      "probability": 0.0609
+    },
+    {
+      "team": "Norway",
+      "team_is": "Noregur",
+      "round_name": "R16",
+      "probability": 0.9018
+    },
+    {
+      "team": "Norway",
+      "team_is": "Noregur",
+      "round_name": "QF",
+      "probability": 0.4402
+    },
+    {
+      "team": "Norway",
+      "team_is": "Noregur",
+      "round_name": "SF",
+      "probability": 0.1927
+    },
+    {
+      "team": "Norway",
+      "team_is": "Noregur",
+      "round_name": "Final",
+      "probability": 0.0696
+    },
+    {
+      "team": "Norway",
+      "team_is": "Noregur",
+      "round_name": "Champion",
+      "probability": 0.0254
+    },
+    {
+      "team": "Norway",
+      "team_is": "Noregur",
+      "round_name": "Third",
+      "probability": 0.0505
+    },
+    {
+      "team": "Norway",
+      "team_is": "Noregur",
+      "round_name": "Fourth",
+      "probability": 0.0726
+    },
+    {
+      "team": "Canada",
+      "team_is": "Kanada",
+      "round_name": "R16",
+      "probability": 0.8499
+    },
+    {
+      "team": "Canada",
+      "team_is": "Kanada",
+      "round_name": "QF",
+      "probability": 0.4132
+    },
+    {
+      "team": "Canada",
+      "team_is": "Kanada",
+      "round_name": "SF",
+      "probability": 0.1808
+    },
+    {
+      "team": "Canada",
+      "team_is": "Kanada",
+      "round_name": "Final",
+      "probability": 0.0734
+    },
+    {
+      "team": "Canada",
+      "team_is": "Kanada",
+      "round_name": "Champion",
+      "probability": 0.0236
+    },
+    {
+      "team": "Canada",
+      "team_is": "Kanada",
+      "round_name": "Third",
+      "probability": 0.0445
+    },
+    {
+      "team": "Canada",
+      "team_is": "Kanada",
+      "round_name": "Fourth",
+      "probability": 0.0629
+    },
+    {
+      "team": "Japan",
+      "team_is": "Japan",
+      "round_name": "R16",
+      "probability": 0.8894
+    },
+    {
+      "team": "Japan",
+      "team_is": "Japan",
+      "round_name": "QF",
+      "probability": 0.3957
+    },
+    {
+      "team": "Japan",
+      "team_is": "Japan",
+      "round_name": "SF",
+      "probability": 0.1702
+    },
+    {
+      "team": "Japan",
+      "team_is": "Japan",
+      "round_name": "Final",
+      "probability": 0.0603
+    },
+    {
+      "team": "Japan",
+      "team_is": "Japan",
+      "round_name": "Champion",
+      "probability": 0.0221
+    },
+    {
+      "team": "Japan",
+      "team_is": "Japan",
+      "round_name": "Third",
+      "probability": 0.0502
+    },
+    {
+      "team": "Japan",
+      "team_is": "Japan",
+      "round_name": "Fourth",
+      "probability": 0.0596
+    },
+    {
+      "team": "Netherlands",
+      "team_is": "Holland",
+      "round_name": "R16",
+      "probability": 0.8854
+    },
+    {
+      "team": "Netherlands",
+      "team_is": "Holland",
+      "round_name": "QF",
+      "probability": 0.3899
+    },
+    {
+      "team": "Netherlands",
+      "team_is": "Holland",
+      "round_name": "SF",
+      "probability": 0.1689
+    },
+    {
+      "team": "Netherlands",
+      "team_is": "Holland",
+      "round_name": "Final",
+      "probability": 0.0584
+    },
+    {
+      "team": "Netherlands",
+      "team_is": "Holland",
+      "round_name": "Champion",
+      "probability": 0.02
+    },
+    {
+      "team": "Netherlands",
+      "team_is": "Holland",
+      "round_name": "Third",
+      "probability": 0.0499
+    },
+    {
+      "team": "Netherlands",
+      "team_is": "Holland",
+      "round_name": "Fourth",
+      "probability": 0.0606
+    },
+    {
+      "team": "Italy",
+      "team_is": "Ítalía",
+      "round_name": "R16",
+      "probability": 0.8212
+    },
+    {
+      "team": "Italy",
+      "team_is": "Ítalía",
+      "round_name": "QF",
+      "probability": 0.3532
+    },
+    {
+      "team": "Italy",
+      "team_is": "Ítalía",
+      "round_name": "SF",
+      "probability": 0.1339
+    },
+    {
+      "team": "Italy",
+      "team_is": "Ítalía",
+      "round_name": "Final",
+      "probability": 0.0502
+    },
+    {
+      "team": "Italy",
+      "team_is": "Ítalía",
+      "round_name": "Champion",
+      "probability": 0.0132
+    },
+    {
+      "team": "Italy",
+      "team_is": "Ítalía",
+      "round_name": "Third",
+      "probability": 0.0283
+    },
+    {
+      "team": "Italy",
+      "team_is": "Ítalía",
+      "round_name": "Fourth",
+      "probability": 0.0554
+    },
+    {
+      "team": "Iceland",
+      "team_is": "Ísland",
+      "round_name": "R16",
+      "probability": 0.8176
+    },
+    {
+      "team": "Iceland",
+      "team_is": "Ísland",
+      "round_name": "QF",
+      "probability": 0.1944
+    },
+    {
+      "team": "Iceland",
+      "team_is": "Ísland",
+      "round_name": "SF",
+      "probability": 0.0584
+    },
+    {
+      "team": "Iceland",
+      "team_is": "Ísland",
+      "round_name": "Final",
+      "probability": 0.0135
+    },
+    {
+      "team": "Iceland",
+      "team_is": "Ísland",
+      "round_name": "Champion",
+      "probability": 0.0024
+    },
+    {
+      "team": "Iceland",
+      "team_is": "Ísland",
+      "round_name": "Third",
+      "probability": 0.0134
+    },
+    {
+      "team": "Iceland",
+      "team_is": "Ísland",
+      "round_name": "Fourth",
+      "probability": 0.0316
+    },
+    {
+      "team": "Australia",
+      "team_is": "Ástralía",
+      "round_name": "R16",
+      "probability": 0.6381
+    },
+    {
+      "team": "Australia",
+      "team_is": "Ástralía",
+      "round_name": "QF",
+      "probability": 0.2224
+    },
+    {
+      "team": "Australia",
+      "team_is": "Ástralía",
+      "round_name": "SF",
+      "probability": 0.0563
+    },
+    {
+      "team": "Australia",
+      "team_is": "Ástralía",
+      "round_name": "Final",
+      "probability": 0.0136
+    },
+    {
+      "team": "Australia",
+      "team_is": "Ástralía",
+      "round_name": "Champion",
+      "probability": 0.0022
+    },
+    {
+      "team": "Australia",
+      "team_is": "Ástralía",
+      "round_name": "Third",
+      "probability": 0.0098
+    },
+    {
+      "team": "Australia",
+      "team_is": "Ástralía",
+      "round_name": "Fourth",
+      "probability": 0.033
+    },
+    {
+      "team": "Republic of Ireland",
+      "team_is": "Írland",
+      "round_name": "R16",
+      "probability": 0.3266
+    },
+    {
+      "team": "Republic of Ireland",
+      "team_is": "Írland",
+      "round_name": "QF",
+      "probability": 0.1147
+    },
+    {
+      "team": "Republic of Ireland",
+      "team_is": "Írland",
+      "round_name": "SF",
+      "probability": 0.0334
+    },
+    {
+      "team": "Republic of Ireland",
+      "team_is": "Írland",
+      "round_name": "Final",
+      "probability": 0.0081
+    },
+    {
+      "team": "Republic of Ireland",
+      "team_is": "Írland",
+      "round_name": "Champion",
+      "probability": 0.0022
+    },
+    {
+      "team": "Republic of Ireland",
+      "team_is": "Írland",
+      "round_name": "Third",
+      "probability": 0.0076
+    },
+    {
+      "team": "Republic of Ireland",
+      "team_is": "Írland",
+      "round_name": "Fourth",
+      "probability": 0.0177
+    },
+    {
+      "team": "North Korea",
+      "team_is": "Norður-Kórea",
+      "round_name": "R16",
+      "probability": 0.5794
+    },
+    {
+      "team": "North Korea",
+      "team_is": "Norður-Kórea",
+      "round_name": "QF",
+      "probability": 0.1041
+    },
+    {
+      "team": "North Korea",
+      "team_is": "Norður-Kórea",
+      "round_name": "SF",
+      "probability": 0.03
+    },
+    {
+      "team": "North Korea",
+      "team_is": "Norður-Kórea",
+      "round_name": "Final",
+      "probability": 0.006
+    },
+    {
+      "team": "North Korea",
+      "team_is": "Norður-Kórea",
+      "round_name": "Champion",
+      "probability": 0.0008
+    },
+    {
+      "team": "North Korea",
+      "team_is": "Norður-Kórea",
+      "round_name": "Third",
+      "probability": 0.005
+    },
+    {
+      "team": "North Korea",
+      "team_is": "Norður-Kórea",
+      "round_name": "Fourth",
+      "probability": 0.019
+    },
+    {
+      "team": "Colombia",
+      "team_is": "Kólumbía",
+      "round_name": "R16",
+      "probability": 0.1867
+    },
+    {
+      "team": "Colombia",
+      "team_is": "Kólumbía",
+      "round_name": "QF",
+      "probability": 0.0638
+    },
+    {
+      "team": "Colombia",
+      "team_is": "Kólumbía",
+      "round_name": "SF",
+      "probability": 0.0124
+    },
+    {
+      "team": "Colombia",
+      "team_is": "Kólumbía",
+      "round_name": "Final",
+      "probability": 0.0026
+    },
+    {
+      "team": "Colombia",
+      "team_is": "Kólumbía",
+      "round_name": "Champion",
+      "probability": 0.0005
+    },
+    {
+      "team": "Colombia",
+      "team_is": "Kólumbía",
+      "round_name": "Third",
+      "probability": 0.003
+    },
+    {
+      "team": "Colombia",
+      "team_is": "Kólumbía",
+      "round_name": "Fourth",
+      "probability": 0.0068
+    },
+    {
+      "team": "Argentina",
+      "team_is": "Argentína",
+      "round_name": "R16",
+      "probability": 0.3559
+    },
+    {
+      "team": "Argentina",
+      "team_is": "Argentína",
+      "round_name": "QF",
+      "probability": 0.0962
+    },
+    {
+      "team": "Argentina",
+      "team_is": "Argentína",
+      "round_name": "SF",
+      "probability": 0.0198
+    },
+    {
+      "team": "Argentina",
+      "team_is": "Argentína",
+      "round_name": "Final",
+      "probability": 0.0033
+    },
+    {
+      "team": "Argentina",
+      "team_is": "Argentína",
+      "round_name": "Champion",
+      "probability": 0.0004
+    },
+    {
+      "team": "Argentina",
+      "team_is": "Argentína",
+      "round_name": "Third",
+      "probability": 0.0024
+    },
+    {
+      "team": "Argentina",
+      "team_is": "Argentína",
+      "round_name": "Fourth",
+      "probability": 0.0141
+    },
+    {
+      "team": "Mexico",
+      "team_is": "Mexíkó",
+      "round_name": "R16",
+      "probability": 0.2083
+    },
+    {
+      "team": "Mexico",
+      "team_is": "Mexíkó",
+      "round_name": "QF",
+      "probability": 0.0364
+    },
+    {
+      "team": "Mexico",
+      "team_is": "Mexíkó",
+      "round_name": "SF",
+      "probability": 0.0069
+    },
+    {
+      "team": "Mexico",
+      "team_is": "Mexíkó",
+      "round_name": "Final",
+      "probability": 0.0014
+    },
+    {
+      "team": "Mexico",
+      "team_is": "Mexíkó",
+      "round_name": "Champion",
+      "probability": 0.0003
+    },
+    {
+      "team": "Mexico",
+      "team_is": "Mexíkó",
+      "round_name": "Third",
+      "probability": 0.0013
+    },
+    {
+      "team": "Mexico",
+      "team_is": "Mexíkó",
+      "round_name": "Fourth",
+      "probability": 0.0042
+    },
+    {
+      "team": "Austria",
+      "team_is": "Austurríki",
+      "round_name": "R16",
+      "probability": 0.3183
+    },
+    {
+      "team": "Austria",
+      "team_is": "Austurríki",
+      "round_name": "QF",
+      "probability": 0.042
+    },
+    {
+      "team": "Austria",
+      "team_is": "Austurríki",
+      "round_name": "SF",
+      "probability": 0.0094
+    },
+    {
+      "team": "Austria",
+      "team_is": "Austurríki",
+      "round_name": "Final",
+      "probability": 0.0021
+    },
+    {
+      "team": "Austria",
+      "team_is": "Austurríki",
+      "round_name": "Champion",
+      "probability": 0.0003
+    },
+    {
+      "team": "Austria",
+      "team_is": "Austurríki",
+      "round_name": "Third",
+      "probability": 0.0011
+    },
+    {
+      "team": "Austria",
+      "team_is": "Austurríki",
+      "round_name": "Fourth",
+      "probability": 0.0062
+    },
+    {
+      "team": "China",
+      "team_is": "Kína",
+      "round_name": "R16",
+      "probability": 0.1872
+    },
+    {
+      "team": "China",
+      "team_is": "Kína",
+      "round_name": "QF",
+      "probability": 0.0215
+    },
+    {
+      "team": "China",
+      "team_is": "Kína",
+      "round_name": "SF",
+      "probability": 0.003
+    },
+    {
+      "team": "China",
+      "team_is": "Kína",
+      "round_name": "Final",
+      "probability": 0.0005
+    },
+    {
+      "team": "China",
+      "team_is": "Kína",
+      "round_name": "Champion",
+      "probability": 0.0001
+    },
+    {
+      "team": "China",
+      "team_is": "Kína",
+      "round_name": "Third",
+      "probability": 0.0004
+    },
+    {
+      "team": "China",
+      "team_is": "Kína",
+      "round_name": "Fourth",
+      "probability": 0.0021
+    },
+    {
+      "team": "Algeria",
+      "team_is": "Alsír",
+      "round_name": "R16",
+      "probability": 0.0169
+    },
+    {
+      "team": "Algeria",
+      "team_is": "Alsír",
+      "round_name": "QF",
+      "probability": 0.0007
+    },
+    {
+      "team": "Algeria",
+      "team_is": "Alsír",
+      "round_name": "SF",
+      "probability": 0
+    },
+    {
+      "team": "Algeria",
+      "team_is": "Alsír",
+      "round_name": "Final",
+      "probability": 0
+    },
+    {
+      "team": "Algeria",
+      "team_is": "Alsír",
+      "round_name": "Champion",
+      "probability": 0
+    },
+    {
+      "team": "Algeria",
+      "team_is": "Alsír",
+      "round_name": "Third",
+      "probability": 0
+    },
+    {
+      "team": "Algeria",
+      "team_is": "Alsír",
+      "round_name": "Fourth",
+      "probability": 0
+    },
+    {
+      "team": "Cameroon",
+      "team_is": "Kamerún",
+      "round_name": "R16",
+      "probability": 0.1523
+    },
+    {
+      "team": "Cameroon",
+      "team_is": "Kamerún",
+      "round_name": "QF",
+      "probability": 0.0112
+    },
+    {
+      "team": "Cameroon",
+      "team_is": "Kamerún",
+      "round_name": "SF",
+      "probability": 0.0013
+    },
+    {
+      "team": "Cameroon",
+      "team_is": "Kamerún",
+      "round_name": "Final",
+      "probability": 0.0002
+    },
+    {
+      "team": "Cameroon",
+      "team_is": "Kamerún",
+      "round_name": "Champion",
+      "probability": 0
+    },
+    {
+      "team": "Cameroon",
+      "team_is": "Kamerún",
+      "round_name": "Third",
+      "probability": 0.0001
+    },
+    {
+      "team": "Cameroon",
+      "team_is": "Kamerún",
+      "round_name": "Fourth",
+      "probability": 0.0009
+    },
+    {
+      "team": "El Salvador",
+      "team_is": "El Salvador",
+      "round_name": "R16",
+      "probability": 0.036
+    },
+    {
+      "team": "El Salvador",
+      "team_is": "El Salvador",
+      "round_name": "QF",
+      "probability": 0.0012
+    },
+    {
+      "team": "El Salvador",
+      "team_is": "El Salvador",
+      "round_name": "SF",
+      "probability": 0
+    },
+    {
+      "team": "El Salvador",
+      "team_is": "El Salvador",
+      "round_name": "Final",
+      "probability": 0
+    },
+    {
+      "team": "El Salvador",
+      "team_is": "El Salvador",
+      "round_name": "Champion",
+      "probability": 0
+    },
+    {
+      "team": "El Salvador",
+      "team_is": "El Salvador",
+      "round_name": "Third",
+      "probability": 0
+    },
+    {
+      "team": "El Salvador",
+      "team_is": "El Salvador",
+      "round_name": "Fourth",
+      "probability": 0
+    },
+    {
+      "team": "Ghana",
+      "team_is": "Gana",
+      "round_name": "R16",
+      "probability": 0.0364
+    },
+    {
+      "team": "Ghana",
+      "team_is": "Gana",
+      "round_name": "QF",
+      "probability": 0.0038
+    },
+    {
+      "team": "Ghana",
+      "team_is": "Gana",
+      "round_name": "SF",
+      "probability": 0.0005
+    },
+    {
+      "team": "Ghana",
+      "team_is": "Gana",
+      "round_name": "Final",
+      "probability": 0
+    },
+    {
+      "team": "Ghana",
+      "team_is": "Gana",
+      "round_name": "Champion",
+      "probability": 0
+    },
+    {
+      "team": "Ghana",
+      "team_is": "Gana",
+      "round_name": "Third",
+      "probability": 0
+    },
+    {
+      "team": "Ghana",
+      "team_is": "Gana",
+      "round_name": "Fourth",
+      "probability": 0.0004
+    },
+    {
+      "team": "Haiti",
+      "team_is": "Haítí",
+      "round_name": "R16",
+      "probability": 0.0019
+    },
+    {
+      "team": "Haiti",
+      "team_is": "Haítí",
+      "round_name": "QF",
+      "probability": 0.0001
+    },
+    {
+      "team": "Haiti",
+      "team_is": "Haítí",
+      "round_name": "SF",
+      "probability": 0
+    },
+    {
+      "team": "Haiti",
+      "team_is": "Haítí",
+      "round_name": "Final",
+      "probability": 0
+    },
+    {
+      "team": "Haiti",
+      "team_is": "Haítí",
+      "round_name": "Champion",
+      "probability": 0
+    },
+    {
+      "team": "Haiti",
+      "team_is": "Haítí",
+      "round_name": "Third",
+      "probability": 0
+    },
+    {
+      "team": "Haiti",
+      "team_is": "Haítí",
+      "round_name": "Fourth",
+      "probability": 0
+    },
+    {
+      "team": "Jamaica",
+      "team_is": "Jamaíka",
+      "round_name": "R16",
+      "probability": 0.0459
+    },
+    {
+      "team": "Jamaica",
+      "team_is": "Jamaíka",
+      "round_name": "QF",
+      "probability": 0.0008
+    },
+    {
+      "team": "Jamaica",
+      "team_is": "Jamaíka",
+      "round_name": "SF",
+      "probability": 0
+    },
+    {
+      "team": "Jamaica",
+      "team_is": "Jamaíka",
+      "round_name": "Final",
+      "probability": 0
+    },
+    {
+      "team": "Jamaica",
+      "team_is": "Jamaíka",
+      "round_name": "Champion",
+      "probability": 0
+    },
+    {
+      "team": "Jamaica",
+      "team_is": "Jamaíka",
+      "round_name": "Third",
+      "probability": 0
+    },
+    {
+      "team": "Jamaica",
+      "team_is": "Jamaíka",
+      "round_name": "Fourth",
+      "probability": 0
+    },
+    {
+      "team": "Malawi",
+      "team_is": "Malaví",
+      "round_name": "R16",
+      "probability": 0.0099
+    },
+    {
+      "team": "Malawi",
+      "team_is": "Malaví",
+      "round_name": "QF",
+      "probability": 0.0004
+    },
+    {
+      "team": "Malawi",
+      "team_is": "Malaví",
+      "round_name": "SF",
+      "probability": 0
+    },
+    {
+      "team": "Malawi",
+      "team_is": "Malaví",
+      "round_name": "Final",
+      "probability": 0
+    },
+    {
+      "team": "Malawi",
+      "team_is": "Malaví",
+      "round_name": "Champion",
+      "probability": 0
+    },
+    {
+      "team": "Malawi",
+      "team_is": "Malaví",
+      "round_name": "Third",
+      "probability": 0
+    },
+    {
+      "team": "Malawi",
+      "team_is": "Malaví",
+      "round_name": "Fourth",
+      "probability": 0
+    },
+    {
+      "team": "Morocco",
+      "team_is": "Marokkó",
+      "round_name": "R16",
+      "probability": 0.0246
+    },
+    {
+      "team": "Morocco",
+      "team_is": "Marokkó",
+      "round_name": "QF",
+      "probability": 0.004
+    },
+    {
+      "team": "Morocco",
+      "team_is": "Marokkó",
+      "round_name": "SF",
+      "probability": 0.0005
+    },
+    {
+      "team": "Morocco",
+      "team_is": "Marokkó",
+      "round_name": "Final",
+      "probability": 0.0001
+    },
+    {
+      "team": "Morocco",
+      "team_is": "Marokkó",
+      "round_name": "Champion",
+      "probability": 0
+    },
+    {
+      "team": "Morocco",
+      "team_is": "Marokkó",
+      "round_name": "Third",
+      "probability": 0
+    },
+    {
+      "team": "Morocco",
+      "team_is": "Marokkó",
+      "round_name": "Fourth",
+      "probability": 0.0004
+    },
+    {
+      "team": "New Zealand",
+      "team_is": "Nýja-Sjáland",
+      "round_name": "R16",
+      "probability": 0.109
+    },
+    {
+      "team": "New Zealand",
+      "team_is": "Nýja-Sjáland",
+      "round_name": "QF",
+      "probability": 0.0063
+    },
+    {
+      "team": "New Zealand",
+      "team_is": "Nýja-Sjáland",
+      "round_name": "SF",
+      "probability": 0.001
+    },
+    {
+      "team": "New Zealand",
+      "team_is": "Nýja-Sjáland",
+      "round_name": "Final",
+      "probability": 0.0001
+    },
+    {
+      "team": "New Zealand",
+      "team_is": "Nýja-Sjáland",
+      "round_name": "Champion",
+      "probability": 0
+    },
+    {
+      "team": "New Zealand",
+      "team_is": "Nýja-Sjáland",
+      "round_name": "Third",
+      "probability": 0
+    },
+    {
+      "team": "New Zealand",
+      "team_is": "Nýja-Sjáland",
+      "round_name": "Fourth",
+      "probability": 0.0009
+    },
+    {
+      "team": "Philippines",
+      "team_is": "Filippseyjar",
+      "round_name": "R16",
+      "probability": 0.001
+    },
+    {
+      "team": "Philippines",
+      "team_is": "Filippseyjar",
+      "round_name": "QF",
+      "probability": 0
+    },
+    {
+      "team": "Philippines",
+      "team_is": "Filippseyjar",
+      "round_name": "SF",
+      "probability": 0
+    },
+    {
+      "team": "Philippines",
+      "team_is": "Filippseyjar",
+      "round_name": "Final",
+      "probability": 0
+    },
+    {
+      "team": "Philippines",
+      "team_is": "Filippseyjar",
+      "round_name": "Champion",
+      "probability": 0
+    },
+    {
+      "team": "Philippines",
+      "team_is": "Filippseyjar",
+      "round_name": "Third",
+      "probability": 0
+    },
+    {
+      "team": "Philippines",
+      "team_is": "Filippseyjar",
+      "round_name": "Fourth",
+      "probability": 0
+    },
+    {
+      "team": "South Africa",
+      "team_is": "Suður-Afríka",
+      "round_name": "R16",
+      "probability": 0.0394
+    },
+    {
+      "team": "South Africa",
+      "team_is": "Suður-Afríka",
+      "round_name": "QF",
+      "probability": 0.0032
+    },
+    {
+      "team": "South Africa",
+      "team_is": "Suður-Afríka",
+      "round_name": "SF",
+      "probability": 0.0004
+    },
+    {
+      "team": "South Africa",
+      "team_is": "Suður-Afríka",
+      "round_name": "Final",
+      "probability": 0
+    },
+    {
+      "team": "South Africa",
+      "team_is": "Suður-Afríka",
+      "round_name": "Champion",
+      "probability": 0
+    },
+    {
+      "team": "South Africa",
+      "team_is": "Suður-Afríka",
+      "round_name": "Third",
+      "probability": 0
+    },
+    {
+      "team": "South Africa",
+      "team_is": "Suður-Afríka",
+      "round_name": "Fourth",
+      "probability": 0.0003
+    },
+    {
+      "team": "South Korea",
+      "team_is": "Suður-Kórea",
+      "round_name": "R16",
+      "probability": 0.0794
+    },
+    {
+      "team": "South Korea",
+      "team_is": "Suður-Kórea",
+      "round_name": "QF",
+      "probability": 0.012
+    },
+    {
+      "team": "South Korea",
+      "team_is": "Suður-Kórea",
+      "round_name": "SF",
+      "probability": 0.0014
+    },
+    {
+      "team": "South Korea",
+      "team_is": "Suður-Kórea",
+      "round_name": "Final",
+      "probability": 0.0002
+    },
+    {
+      "team": "South Korea",
+      "team_is": "Suður-Kórea",
+      "round_name": "Champion",
+      "probability": 0
+    },
+    {
+      "team": "South Korea",
+      "team_is": "Suður-Kórea",
+      "round_name": "Third",
+      "probability": 0.0003
+    },
+    {
+      "team": "South Korea",
+      "team_is": "Suður-Kórea",
+      "round_name": "Fourth",
+      "probability": 0.0009
+    },
+    {
+      "team": "Venezuela",
+      "team_is": "Venesúela",
+      "round_name": "R16",
+      "probability": 0.1023
+    },
+    {
+      "team": "Venezuela",
+      "team_is": "Venesúela",
+      "round_name": "QF",
+      "probability": 0.0114
+    },
+    {
+      "team": "Venezuela",
+      "team_is": "Venesúela",
+      "round_name": "SF",
+      "probability": 0.0015
+    },
+    {
+      "team": "Venezuela",
+      "team_is": "Venesúela",
+      "round_name": "Final",
+      "probability": 0.0003
+    },
+    {
+      "team": "Venezuela",
+      "team_is": "Venesúela",
+      "round_name": "Champion",
+      "probability": 0
+    },
+    {
+      "team": "Venezuela",
+      "team_is": "Venesúela",
+      "round_name": "Third",
+      "probability": 0.0001
+    },
+    {
+      "team": "Venezuela",
+      "team_is": "Venesúela",
+      "round_name": "Fourth",
+      "probability": 0.0011
+    }
+  ],
+  "summary": [
+    {
+      "team": "Spain",
+      "team_is": "Spánn",
+      "p_champion": 0.3618,
+      "p_bronze": 0.1346
+    },
+    {
+      "team": "England",
+      "team_is": "England",
+      "p_champion": 0.116,
+      "p_bronze": 0.1081
+    },
+    {
+      "team": "United States",
+      "team_is": "Bandaríkin",
+      "p_champion": 0.1129,
+      "p_bronze": 0.0995
+    },
+    {
+      "team": "Germany",
+      "team_is": "Þýskaland",
+      "p_champion": 0.1119,
+      "p_bronze": 0.1542
+    },
+    {
+      "team": "France",
+      "team_is": "Frakkland",
+      "p_champion": 0.0736,
+      "p_bronze": 0.0769
+    },
+    {
+      "team": "Denmark",
+      "team_is": "Danmörk",
+      "p_champion": 0.0514,
+      "p_bronze": 0.0663
+    },
+    {
+      "team": "Brazil",
+      "team_is": "Brasilía",
+      "p_champion": 0.0296,
+      "p_bronze": 0.0404
+    },
+    {
+      "team": "Sweden",
+      "team_is": "Svíþjóð",
+      "p_champion": 0.0291,
+      "p_bronze": 0.0522
+    },
+    {
+      "team": "Norway",
+      "team_is": "Noregur",
+      "p_champion": 0.0254,
+      "p_bronze": 0.0505
+    },
+    {
+      "team": "Canada",
+      "team_is": "Kanada",
+      "p_champion": 0.0236,
+      "p_bronze": 0.0445
+    },
+    {
+      "team": "Japan",
+      "team_is": "Japan",
+      "p_champion": 0.0221,
+      "p_bronze": 0.0502
+    },
+    {
+      "team": "Netherlands",
+      "team_is": "Holland",
+      "p_champion": 0.02,
+      "p_bronze": 0.0499
+    },
+    {
+      "team": "Italy",
+      "team_is": "Ítalía",
+      "p_champion": 0.0132,
+      "p_bronze": 0.0283
+    },
+    {
+      "team": "Iceland",
+      "team_is": "Ísland",
+      "p_champion": 0.0024,
+      "p_bronze": 0.0134
+    },
+    {
+      "team": "Australia",
+      "team_is": "Ástralía",
+      "p_champion": 0.0022,
+      "p_bronze": 0.0098
+    },
+    {
+      "team": "Republic of Ireland",
+      "team_is": "Írland",
+      "p_champion": 0.0022,
+      "p_bronze": 0.0076
+    },
+    {
+      "team": "North Korea",
+      "team_is": "Norður-Kórea",
+      "p_champion": 0.0008,
+      "p_bronze": 0.005
+    },
+    {
+      "team": "Colombia",
+      "team_is": "Kólumbía",
+      "p_champion": 0.0005,
+      "p_bronze": 0.003
+    },
+    {
+      "team": "Argentina",
+      "team_is": "Argentína",
+      "p_champion": 0.0004,
+      "p_bronze": 0.0024
+    },
+    {
+      "team": "Mexico",
+      "team_is": "Mexíkó",
+      "p_champion": 0.0003,
+      "p_bronze": 0.0013
+    },
+    {
+      "team": "Austria",
+      "team_is": "Austurríki",
+      "p_champion": 0.0003,
+      "p_bronze": 0.0011
+    },
+    {
+      "team": "China",
+      "team_is": "Kína",
+      "p_champion": 0.0001,
+      "p_bronze": 0.0004
+    },
+    {
+      "team": "Algeria",
+      "team_is": "Alsír",
+      "p_champion": 0,
+      "p_bronze": 0
+    },
+    {
+      "team": "Cameroon",
+      "team_is": "Kamerún",
+      "p_champion": 0,
+      "p_bronze": 0.0001
+    },
+    {
+      "team": "El Salvador",
+      "team_is": "El Salvador",
+      "p_champion": 0,
+      "p_bronze": 0
+    },
+    {
+      "team": "Ghana",
+      "team_is": "Gana",
+      "p_champion": 0,
+      "p_bronze": 0
+    },
+    {
+      "team": "Haiti",
+      "team_is": "Haítí",
+      "p_champion": 0,
+      "p_bronze": 0
+    },
+    {
+      "team": "Jamaica",
+      "team_is": "Jamaíka",
+      "p_champion": 0,
+      "p_bronze": 0
+    },
+    {
+      "team": "Malawi",
+      "team_is": "Malaví",
+      "p_champion": 0,
+      "p_bronze": 0
+    },
+    {
+      "team": "Morocco",
+      "team_is": "Marokkó",
+      "p_champion": 0,
+      "p_bronze": 0
+    },
+    {
+      "team": "New Zealand",
+      "team_is": "Nýja-Sjáland",
+      "p_champion": 0,
+      "p_bronze": 0
+    },
+    {
+      "team": "Philippines",
+      "team_is": "Filippseyjar",
+      "p_champion": 0,
+      "p_bronze": 0
+    },
+    {
+      "team": "South Africa",
+      "team_is": "Suður-Afríka",
+      "p_champion": 0,
+      "p_bronze": 0
+    },
+    {
+      "team": "South Korea",
+      "team_is": "Suður-Kórea",
+      "p_champion": 0,
+      "p_bronze": 0.0003
+    },
+    {
+      "team": "Venezuela",
+      "team_is": "Venesúela",
+      "p_champion": 0,
+      "p_bronze": 0.0001
+    }
+  ]
+}
