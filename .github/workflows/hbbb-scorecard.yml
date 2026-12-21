@@ -7,14 +7,15 @@ name: Handball Basketball Scorecard
 # its artifact, nothing is committed, no workflow is started, and no league's
 # engine changes.
 #
-# One job per cell, because the fits of all four together outlast the six
-# hours a hosted job may run. Each keeps its fits in the Actions cache: when a
-# cell runs out of time, "Re-run failed jobs" goes on where it stopped. The
-# window ends the day before the commit the run checked out, so every cell,
-# and a rerun days later, scores the same matches.
+# One job per cell, so that no cell nears the six hours a hosted job may run
+# as the season's fits add up: on 2026-12-21 a basketball date took 60 to 85
+# seconds (two fits) and a handball date 16, with 9 to 18 dates a cell. Each
+# keeps its fits in the Actions cache: when a cell does run out of time,
+# "Re-run failed jobs" goes on where it stopped. The window ends the day before
+# the commit the run checked out, so every cell, and a rerun days later, scores
+# the same matches.
 #
-# A pull request that touches the scorecard runs a short version: the newest
-# information date of each cell, enough to see that it works.
+# A pull request that touches the scorecard runs it too.
 # Pinned by tests/testthat/test-workflow-hbbb-scorecard.R.
 on:
   schedule:
@@ -108,12 +109,10 @@ jobs:
           restore-keys: hbbb-scorecard-${{ matrix.cell }}-
 
       - name: Fit and score the cell
-        env:
-          SMOKE: ${{ github.event_name == 'pull_request' && '--max-dates 1' || '' }}
         run: |
           to="$(date -u -d "$(git show -s --format=%cI HEAD) -1 day" +%F)"
           Rscript scripts/hbbb_v2_scorecard.R --cell "${{ matrix.cell }}" --to "$to" \
-            --cache "$RUNNER_TEMP/scorecard-fits" --parts "$RUNNER_TEMP/part" --max-minutes 300 $SMOKE
+            --cache "$RUNNER_TEMP/scorecard-fits" --parts "$RUNNER_TEMP/part" --max-minutes 300
 
       - name: Keep the fits for a rerun
         if: always()
@@ -164,14 +163,8 @@ jobs:
           path: ${{ runner.temp }}/parts
 
       - name: Put the scorecard together
-        env:
-          SMOKE: ${{ github.event_name == 'pull_request' }}
         run: |
           Rscript scripts/hbbb_v2_scorecard.R --combine --parts "$RUNNER_TEMP/parts" --out "$RUNNER_TEMP/scorecard"
-          if [ "$SMOKE" = true ]; then
-            echo "> Short version for a pull request: only each cell's newest information date." >> "$GITHUB_STEP_SUMMARY"
-            echo >> "$GITHUB_STEP_SUMMARY"
-          fi
           cat "$RUNNER_TEMP/scorecard/scorecard.md" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload the scorecard

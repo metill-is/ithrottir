@@ -13,15 +13,13 @@ read_scorecard_workflow <- function() {
 
 runs_of <- function(job) vapply(job$steps, function(s) s$run %||% "", character(1))
 
-test_that("the scorecard runs monthly, by hand, and in a short version on its own pull requests", {
+test_that("the scorecard runs monthly, by hand, and on its own pull requests", {
   skip_if_not(file.exists(scorecard_workflow), "workflow not present")
   yml <- read_scorecard_workflow()
   expect_setequal(names(yml$triggers), c("schedule", "workflow_dispatch", "pull_request"))
   expect_match(yml$triggers$schedule[[1]]$cron, "^[0-9]+ [0-9]+ [0-9]+ \\* \\*$")
   run <- grep("--cell", runs_of(yml$jobs$cell), value = TRUE)
   expect_length(run, 1L)
-  step <- yml$jobs$cell$steps[[which(grepl("--cell", runs_of(yml$jobs$cell)))]]
-  expect_identical(step$env$SMOKE, "${{ github.event_name == 'pull_request' && '--max-dates 1' || '' }}")
 })
 
 test_that("the scorecard cannot write to the repository or start another workflow", {

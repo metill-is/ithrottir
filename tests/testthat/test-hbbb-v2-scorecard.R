@@ -578,8 +578,6 @@ test_that("a cell is fitted once per information date, scored, and its fits are 
   expect_identical(calls, made)
   expect_identical(again$paired, part$paired)
 
-  # The smoke test fits only the newest date.
-  expect_identical(run(max_dates = 1)$fits$info_date, max(part$fits$info_date))
   # Out of time: no fit is started, and the part says so.
   late <- run(deadline = Sys.time() - 1)
   expect_false(late$complete)

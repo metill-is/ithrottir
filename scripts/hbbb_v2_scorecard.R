@@ -20,7 +20,6 @@
 #     --out D             the scorecard's folder
 #     --from D, --to D    match days scored (default: 2026-11-17 to yesterday)
 #     --draws N           draws per fit (default 4000)
-#     --max-dates N       only the newest N information dates (a smoke test)
 #     --max-minutes N     start no fit after this long; the part is then
 #                         incomplete and the exit status 1, and a rerun with
 #                         the same cache goes on from there
@@ -32,7 +31,7 @@ suppressPackageStartupMessages(devtools::load_all(here::here(), quiet = TRUE))
 cells <- c("handball-male", "handball-female", "basketball-male", "basketball-female")
 opt <- state_parse_cli(commandArgs(trailingOnly = TRUE), c(
   cell = "value", combine = "flag", parts = "value", cache = "value", out = "value",
-  from = "value", to = "value", draws = "value", "max-dates" = "value", "max-minutes" = "value"
+  from = "value", to = "value", draws = "value", "max-minutes" = "value"
 ))
 if (is.null(opt$parts) || is.null(opt$cell) == !opt$combine) {
   stop("Give --parts, and either --cell or --combine.", call. = FALSE)
@@ -54,7 +53,6 @@ if (opt$combine) {
     from = as.Date(opt$from %||% format(HBBB_SCORECARD_START)),
     to = as.Date(opt$to %||% format(Sys.Date() - 1L)),
     cache_dir = opt$cache, n_draws = as.integer(opt$draws %||% "4000"),
-    max_dates = as.numeric(opt$`max-dates` %||% "Inf"),
     deadline = if (!is.null(opt$`max-minutes`)) Sys.time() + 60 * as.numeric(opt$`max-minutes`)
   )
   saveRDS(part, file.path(opt$parts, paste0(opt$cell, ".rds")))

@@ -746,8 +746,6 @@ hbbb_scorecard_note <- function(meta, gate, cmp, accuracy, fits, paired, within 
 #'
 #' @param from,to First and last match day scored.
 #' @param cache_dir Folder of kept fits.
-#' @param max_dates Fit only the newest this many information dates (a smoke
-#'   test), or `Inf`.
 #' @param deadline `POSIXct` after which no new fit is started, or `NULL`.
 #' @return A list the combiner reads (`hbbb_scorecard_combine()`): `sport`,
 #'   `sex`, `from`, `to`, `n_draws`, `complete` (`FALSE` when the deadline
@@ -756,7 +754,7 @@ hbbb_scorecard_note <- function(meta, gate, cmp, accuracy, fits, paired, within 
 #'   `fits`, `within`, `within_fits` (`NULL` when empty).
 #' @noRd
 hbbb_scorecard_cell <- function(league, sex, from, to, cache_dir, root = here::here("data"),
-                                n_draws = 4000L, seed = 1L, max_dates = Inf, deadline = NULL) {
+                                n_draws = 4000L, seed = 1L, deadline = NULL) {
   t_start <- Sys.time()
   sport <- league$sport
   out <- list(
@@ -778,8 +776,7 @@ hbbb_scorecard_cell <- function(league, sex, from, to, cache_dir, root = here::h
   }
   prod$info_date <- hbbb_production_info_dates(prod$fit_date, league, sex, res, root = root)
   plan <- hbbb_scorecard_plan(prod)
-  use <- utils::tail(seq_along(plan$info_date), max_dates)
-  cli::cli_alert_info("{length(use)} information date{?s} of {length(plan$info_date)}")
+  cli::cli_alert_info("{length(plan$info_date)} information date{?s}")
 
   # One fit through the cache, with its row of the fits' log.
   fit_at <- function(info, fixtures, form, previous_sd) {
@@ -820,7 +817,7 @@ hbbb_scorecard_cell <- function(league, sex, from, to, cache_dir, root = here::h
   # passed, and a fit that did not pass publishes nothing, so is not scored.
   previous <- list(frozen = NULL, static = NULL)
   rows <- list(fits = list(), v2 = list(), within = list(), within_fits = list())
-  for (i in use) {
+  for (i in seq_along(plan$info_date)) {
     if (!is.null(deadline) && Sys.time() > deadline) {
       out$complete <- FALSE
       cli::cli_alert_warning("Out of time before {format(plan$info_date[i])}; the fits made so far are kept.")
@@ -842,7 +839,7 @@ hbbb_scorecard_cell <- function(league, sex, from, to, cache_dir, root = here::h
     rows$within[[length(rows$within) + 1L]] <- hbbb_within_pair(s, hbbb_v2_score_fit(b$fit, res), sex)
   }
 
-  out$info <- unique(prod[prod$info_date %in% plan$info_date[use], c("fit_date", "info_date")])
+  out$info <- unique(prod[, c("fit_date", "info_date")])
   out$fits <- do.call(rbind, rows$fits)
   out$within <- do.call(rbind, rows$within)
   out$within_fits <- do.call(rbind, rows$within_fits)
