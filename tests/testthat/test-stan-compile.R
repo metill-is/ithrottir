@@ -14,7 +14,7 @@ test_that("all three league Stan models compile", {
     )
 
     mod <- tryCatch(
-      cmdstanr::cmdstan_model(stan_path, compile = TRUE, quiet = TRUE),
+      cmdstanr::cmdstan_model(stan_path, quiet = TRUE),
       error = function(e) {
         fail(paste0("compile failed for ", k, ": ", conditionMessage(e)))
         NULL
