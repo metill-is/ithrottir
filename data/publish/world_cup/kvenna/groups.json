@@ -1,0 +1,433 @@
+{
+  "generated_at": "2026-12-21T22:02:25Z",
+  "fit_date": "2026-12-21",
+  "state_as_of": "2026-12-22",
+  "group_rule": "wwc_2023",
+  "groups": [
+    {
+      "group": "A",
+      "teams": [
+        {
+          "team": "Brazil",
+          "team_is": "Brasilía",
+          "placeholder": null,
+          "p_in_finals": 1,
+          "p_first": 0.8006,
+          "p_second": 0.1568,
+          "p_third": 0.036,
+          "p_fourth": 0.0066,
+          "p_advance": 0.9574
+        },
+        {
+          "team": "North Korea",
+          "team_is": "Norður-Kórea",
+          "placeholder": null,
+          "p_in_finals": 1,
+          "p_first": 0.1249,
+          "p_second": 0.4546,
+          "p_third": 0.2966,
+          "p_fourth": 0.124,
+          "p_advance": 0.5794
+        },
+        {
+          "team": "Austria",
+          "team_is": "Austurríki",
+          "placeholder": "Play-off 1",
+          "p_in_finals": 0.7505,
+          "p_first": 0.0611,
+          "p_second": 0.2572,
+          "p_third": 0.2917,
+          "p_fourth": 0.1405,
+          "p_advance": 0.3183
+        },
+        {
+          "team": "New Zealand",
+          "team_is": "Nýja-Sjáland",
+          "placeholder": null,
+          "p_in_finals": 1,
+          "p_first": 0.0106,
+          "p_second": 0.0984,
+          "p_third": 0.2824,
+          "p_fourth": 0.6086,
+          "p_advance": 0.109
+        },
+        {
+          "team": "El Salvador",
+          "team_is": "El Salvador",
+          "placeholder": "Play-off 1",
+          "p_in_finals": 0.2495,
+          "p_first": 0.0029,
+          "p_second": 0.0331,
+          "p_third": 0.0932,
+          "p_fourth": 0.1203,
+          "p_advance": 0.036
+        }
+      ]
+    },
+    {
+      "group": "B",
+      "teams": [
+        {
+          "team": "England",
+          "team_is": "England",
+          "placeholder": null,
+          "p_in_finals": 1,
+          "p_first": 0.5873,
+          "p_second": 0.34,
+          "p_third": 0.0662,
+          "p_fourth": 0.0065,
+          "p_advance": 0.9274
+        },
+        {
+          "team": "Denmark",
+          "team_is": "Danmörk",
+          "placeholder": null,
+          "p_in_finals": 1,
+          "p_first": 0.374,
+          "p_second": 0.4874,
+          "p_third": 0.1236,
+          "p_fourth": 0.015,
+          "p_advance": 0.8613
+        },
+        {
+          "team": "Colombia",
+          "team_is": "Kólumbía",
+          "placeholder": null,
+          "p_in_finals": 1,
+          "p_first": 0.0365,
+          "p_second": 0.1502,
+          "p_third": 0.6145,
+          "p_fourth": 0.1988,
+          "p_advance": 0.1867
+        },
+        {
+          "team": "Morocco",
+          "team_is": "Marokkó",
+          "placeholder": null,
+          "p_in_finals": 1,
+          "p_first": 0.0022,
+          "p_second": 0.0224,
+          "p_third": 0.1957,
+          "p_fourth": 0.7796,
+          "p_advance": 0.0246
+        }
+      ]
+    },
+    {
+      "group": "C",
+      "teams": [
+        {
+          "team": "Spain",
+          "team_is": "Spánn",
+          "placeholder": null,
+          "p_in_finals": 1,
+          "p_first": 0.9526,
+          "p_second": 0.0435,
+          "p_third": 0.0039,
+          "p_fourth": 0,
+          "p_advance": 0.9961
+        },
+        {
+          "team": "Australia",
+          "team_is": "Ástralía",
+          "placeholder": null,
+          "p_in_finals": 1,
+          "p_first": 0.0341,
+          "p_second": 0.604,
+          "p_third": 0.3365,
+          "p_fourth": 0.0255,
+          "p_advance": 0.6381
+        },
+        {
+          "team": "Argentina",
+          "team_is": "Argentína",
+          "placeholder": null,
+          "p_in_finals": 1,
+          "p_first": 0.0133,
+          "p_second": 0.3426,
+          "p_third": 0.5737,
+          "p_fourth": 0.0704,
+          "p_advance": 0.3559
+        },
+        {
+          "team": "Malawi",
+          "team_is": "Malaví",
+          "placeholder": null,
+          "p_in_finals": 1,
+          "p_first": 0,
+          "p_second": 0.0099,
+          "p_third": 0.086,
+          "p_fourth": 0.9041,
+          "p_advance": 0.0099
+        }
+      ]
+    },
+    {
+      "group": "D",
+      "teams": [
+        {
+          "team": "Canada",
+          "team_is": "Kanada",
+          "placeholder": null,
+          "p_in_finals": 1,
+          "p_first": 0.4915,
+          "p_second": 0.3584,
+          "p_third": 0.1139,
+          "p_fourth": 0.0362,
+          "p_advance": 0.8499
+        },
+        {
+          "team": "Italy",
+          "team_is": "Ítalía",
+          "placeholder": null,
+          "p_in_finals": 1,
+          "p_first": 0.431,
+          "p_second": 0.3902,
+          "p_third": 0.1377,
+          "p_fourth": 0.0411,
+          "p_advance": 0.8212
+        },
+        {
+          "team": "China",
+          "team_is": "Kína",
+          "placeholder": null,
+          "p_in_finals": 1,
+          "p_first": 0.0448,
+          "p_second": 0.1423,
+          "p_third": 0.4134,
+          "p_fourth": 0.3995,
+          "p_advance": 0.1872
+        },
+        {
+          "team": "Venezuela",
+          "team_is": "Venesúela",
+          "placeholder": "Play-off 2",
+          "p_in_finals": 0.6054,
+          "p_first": 0.0249,
+          "p_second": 0.0774,
+          "p_third": 0.2166,
+          "p_fourth": 0.2864,
+          "p_advance": 0.1023
+        },
+        {
+          "team": "South Africa",
+          "team_is": "Suður-Afríka",
+          "placeholder": "Play-off 2",
+          "p_in_finals": 0.3946,
+          "p_first": 0.0078,
+          "p_second": 0.0316,
+          "p_third": 0.1184,
+          "p_fourth": 0.2368,
+          "p_advance": 0.0394
+        }
+      ]
+    },
+    {
+      "group": "E",
+      "teams": [
+        {
+          "team": "Germany",
+          "team_is": "Þýskaland",
+          "placeholder": null,
+          "p_in_finals": 1,
+          "p_first": 0.7164,
+          "p_second": 0.2642,
+          "p_third": 0.0176,
+          "p_fourth": 0.0018,
+          "p_advance": 0.9806
+        },
+        {
+          "team": "Norway",
+          "team_is": "Noregur",
+          "placeholder": null,
+          "p_in_finals": 1,
+          "p_first": 0.2727,
+          "p_second": 0.629,
+          "p_third": 0.0842,
+          "p_fourth": 0.0141,
+          "p_advance": 0.9018
+        },
+        {
+          "team": "South Korea",
+          "team_is": "Suður-Kórea",
+          "placeholder": null,
+          "p_in_finals": 1,
+          "p_first": 0.0078,
+          "p_second": 0.0716,
+          "p_third": 0.5542,
+          "p_fourth": 0.3665,
+          "p_advance": 0.0794
+        },
+        {
+          "team": "Ghana",
+          "team_is": "Gana",
+          "placeholder": "Play-off 3",
+          "p_in_finals": 0.7282,
+          "p_first": 0.0031,
+          "p_second": 0.0333,
+          "p_third": 0.2974,
+          "p_fourth": 0.3944,
+          "p_advance": 0.0364
+        },
+        {
+          "team": "Haiti",
+          "team_is": "Haítí",
+          "placeholder": "Play-off 3",
+          "p_in_finals": 0.2718,
+          "p_first": 0,
+          "p_second": 0.0019,
+          "p_third": 0.0466,
+          "p_fourth": 0.2232,
+          "p_advance": 0.0019
+        }
+      ]
+    },
+    {
+      "group": "F",
+      "teams": [
+        {
+          "team": "France",
+          "team_is": "Frakkland",
+          "placeholder": null,
+          "p_in_finals": 1,
+          "p_first": 0.8151,
+          "p_second": 0.1691,
+          "p_third": 0.0148,
+          "p_fourth": 0.001,
+          "p_advance": 0.9842
+        },
+        {
+          "team": "Iceland",
+          "team_is": "Ísland",
+          "placeholder": null,
+          "p_in_finals": 1,
+          "p_first": 0.1673,
+          "p_second": 0.6504,
+          "p_third": 0.1518,
+          "p_fourth": 0.0306,
+          "p_advance": 0.8176
+        },
+        {
+          "team": "Cameroon",
+          "team_is": "Kamerún",
+          "placeholder": null,
+          "p_in_finals": 1,
+          "p_first": 0.0153,
+          "p_second": 0.137,
+          "p_third": 0.5497,
+          "p_fourth": 0.298,
+          "p_advance": 0.1523
+        },
+        {
+          "team": "Jamaica",
+          "team_is": "Jamaíka",
+          "placeholder": null,
+          "p_in_finals": 1,
+          "p_first": 0.0024,
+          "p_second": 0.0435,
+          "p_third": 0.2838,
+          "p_fourth": 0.6704,
+          "p_advance": 0.0459
+        }
+      ]
+    },
+    {
+      "group": "G",
+      "teams": [
+        {
+          "team": "Japan",
+          "team_is": "Japan",
+          "placeholder": null,
+          "p_in_finals": 1,
+          "p_first": 0.4801,
+          "p_second": 0.4094,
+          "p_third": 0.103,
+          "p_fourth": 0.0076,
+          "p_advance": 0.8894
+        },
+        {
+          "team": "Netherlands",
+          "team_is": "Holland",
+          "placeholder": null,
+          "p_in_finals": 1,
+          "p_first": 0.4687,
+          "p_second": 0.4166,
+          "p_third": 0.1063,
+          "p_fourth": 0.0084,
+          "p_advance": 0.8854
+        },
+        {
+          "team": "Mexico",
+          "team_is": "Mexíkó",
+          "placeholder": null,
+          "p_in_finals": 1,
+          "p_first": 0.0495,
+          "p_second": 0.1588,
+          "p_third": 0.6364,
+          "p_fourth": 0.1553,
+          "p_advance": 0.2083
+        },
+        {
+          "team": "Algeria",
+          "team_is": "Alsír",
+          "placeholder": null,
+          "p_in_finals": 1,
+          "p_first": 0.0017,
+          "p_second": 0.0152,
+          "p_third": 0.1543,
+          "p_fourth": 0.8288,
+          "p_advance": 0.0169
+        }
+      ]
+    },
+    {
+      "group": "H",
+      "teams": [
+        {
+          "team": "United States",
+          "team_is": "Bandaríkin",
+          "placeholder": null,
+          "p_in_finals": 1,
+          "p_first": 0.629,
+          "p_second": 0.2824,
+          "p_third": 0.0882,
+          "p_fourth": 0.0004,
+          "p_advance": 0.9114
+        },
+        {
+          "team": "Sweden",
+          "team_is": "Svíþjóð",
+          "placeholder": null,
+          "p_in_finals": 1,
+          "p_first": 0.293,
+          "p_second": 0.4679,
+          "p_third": 0.2362,
+          "p_fourth": 0.0029,
+          "p_advance": 0.761
+        },
+        {
+          "team": "Republic of Ireland",
+          "team_is": "Írland",
+          "placeholder": null,
+          "p_in_finals": 1,
+          "p_first": 0.078,
+          "p_second": 0.2487,
+          "p_third": 0.6534,
+          "p_fourth": 0.0199,
+          "p_advance": 0.3266
+        },
+        {
+          "team": "Philippines",
+          "team_is": "Filippseyjar",
+          "placeholder": null,
+          "p_in_finals": 1,
+          "p_first": 0,
+          "p_second": 0.001,
+          "p_third": 0.0221,
+          "p_fourth": 0.9768,
+          "p_advance": 0.001
+        }
+      ]
+    }
+  ]
+}
