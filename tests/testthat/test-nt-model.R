@@ -126,11 +126,13 @@ test_that("the Stan reference model is syntactically valid", {
     is.null(tryCatch(cmdstanr::cmdstan_path(), error = function(e) NULL)),
     "cmdstan not installed"
   )
-  mod <- cmdstanr::cmdstan_model(
-    here::here("Stan", "football_national", "nt_v2.stan"),
-    compile = FALSE
-  )
-  expect_true(suppressMessages(mod$check_syntax(quiet = TRUE)))
+  stan_file <- here::here("Stan", "football_national", "nt_v2.stan")
+  # cmdstanr 1.0.0 took `compile = FALSE` away and added this function.
+  check <- get0("check_syntax_stan_file", envir = asNamespace("cmdstanr"))
+  if (is.null(check)) {
+    check <- function(f, quiet) cmdstanr::cmdstan_model(f, compile = FALSE)$check_syntax(quiet = quiet)
+  }
+  expect_true(suppressMessages(check(stan_file, quiet = TRUE)))
 })
 
 test_that("a reproducible fit turns R-INLA's internal optimisation off and repeats its draws", {
