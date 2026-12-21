@@ -1,0 +1,183 @@
+name: Handball Basketball Scorecard
+
+# The monthly scorecard of the handball and basketball v2 models against
+# production: every match production forecast since 17 November 2026, scored by
+# its stored forecast and by v2 fitted on the same information
+# (R/hbbb-v2-scorecard.R). Read-only: the report goes to the run's summary and
+# its artifact, nothing is committed, no workflow is started, and no league's
+# engine changes.
+#
+# One job per cell, because the fits of all four together outlast the six
+# hours a hosted job may run. Each keeps its fits in the Actions cache: when a
+# cell runs out of time, "Re-run failed jobs" goes on where it stopped. The
+# window ends the day before the commit the run checked out, so every cell,
+# and a rerun days later, scores the same matches.
+#
+# A pull request that touches the scorecard runs a short version: the newest
+# information date of each cell, enough to see that it works.
+# Pinned by tests/testthat/test-workflow-hbbb-scorecard.R.
+on:
+  schedule:
+    - cron: '17 4 22 * *'
+  workflow_dispatch: {}
+  pull_request:
+    branches: [main]
+    paths:
+      - 'R/hbbb-v2-scorecard.R'
+      - 'scripts/hbbb_v2_scorecard.R'
+      - '.github/workflows/hbbb-scorecard.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hbbb-scorecard-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
+
+jobs:
+  cell:
+    name: ${{ matrix.cell }}
+    runs-on: ubuntu-latest
+    # The script stops starting fits after 300 minutes, so the kept fits are
+    # saved before GitHub's 360-minute ceiling.
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        cell: [handball-male, handball-female, basketball-male, basketball-female]
+
+    env:
+      # The same pin and repository as inla-engine.yml and fit.yml;
+      # test-workflow-hbbb-scorecard.R keeps them equal.
+      INLA_VERSION: '25.06.07'
+      INLA_REPO: 'https://inla.r-inla-download.org/R/stable'
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: '4.5.3' # pinned to the local R version, not 'release'
+          use-public-rspm: true
+
+      # INLA imports fmesher, which imports sf, and sf's binary loads GDAL,
+      # GEOS, PROJ and udunits. pak's own system-requirements step is off,
+      # so they are installed here.
+      - name: "R-INLA: install the system libraries sf loads"
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libgdal-dev libgeos-dev libproj-dev libudunits2-dev
+
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        env:
+          PKG_SYSREQS: "false"
+        with:
+          dependencies: '"hard"'
+          extra-packages: |
+            any::devtools
+            any::fmesher
+            any::MatrixModels
+            any::sn
+
+      - name: Reinstall V8 from source with bundled static libv8
+        env:
+          DOWNLOAD_STATIC_LIBV8: "1"
+        run: |
+          Rscript -e 'install.packages("V8", type = "source", repos = c(CRAN = "https://cloud.r-project.org"))'
+
+      # Not on CRAN and not in DESCRIPTION. The repository serves one tarball
+      # per release, so the pin is the file name.
+      - name: "R-INLA: install the pinned version"
+        run: |
+          Rscript -e 'install.packages(sprintf("%s/src/contrib/INLA_%s.tar.gz", Sys.getenv("INLA_REPO"), Sys.getenv("INLA_VERSION")), repos = NULL, type = "source")'
+          Rscript -e 'stopifnot(packageVersion("INLA") == Sys.getenv("INLA_VERSION")); cat("INLA", as.character(packageVersion("INLA")), "\n")'
+
+      # Production's stored forecasts, and how many matches each of its fits
+      # trained on (hbbb_production_info_dates()).
+      - name: Restore the archived forecasts and fit diagnostics
+        run: Rscript scripts/state_restore.R --stores archive,diagnostics --scope all --assert diagnostics
+
+      - name: Restore the fits an earlier run kept
+        uses: actions/cache/restore@v5
+        with:
+          path: ${{ runner.temp }}/scorecard-fits
+          key: hbbb-scorecard-${{ matrix.cell }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: hbbb-scorecard-${{ matrix.cell }}-
+
+      - name: Fit and score the cell
+        env:
+          SMOKE: ${{ github.event_name == 'pull_request' && '--max-dates 1' || '' }}
+        run: |
+          to="$(date -u -d "$(git show -s --format=%cI HEAD) -1 day" +%F)"
+          Rscript scripts/hbbb_v2_scorecard.R --cell "${{ matrix.cell }}" --to "$to" \
+            --cache "$RUNNER_TEMP/scorecard-fits" --parts "$RUNNER_TEMP/part" --max-minutes 300 $SMOKE
+
+      - name: Keep the fits for a rerun
+        if: always()
+        uses: actions/cache/save@v5
+        with:
+          path: ${{ runner.temp }}/scorecard-fits
+          key: hbbb-scorecard-${{ matrix.cell }}-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Upload the cell's part
+        uses: actions/upload-artifact@v7
+        with:
+          name: part-${{ matrix.cell }}
+          path: ${{ runner.temp }}/part
+          retention-days: 30
+          overwrite: true
+
+  scorecard:
+    needs: cell
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: '4.5.3' # pinned to the local R version, not 'release'
+          use-public-rspm: true
+
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        env:
+          PKG_SYSREQS: "false"
+        with:
+          dependencies: '"hard"'
+          extra-packages: |
+            any::devtools
+
+      - name: Reinstall V8 from source with bundled static libv8
+        env:
+          DOWNLOAD_STATIC_LIBV8: "1"
+        run: |
+          Rscript -e 'install.packages("V8", type = "source", repos = c(CRAN = "https://cloud.r-project.org"))'
+
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: part-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/parts
+
+      - name: Put the scorecard together
+        env:
+          SMOKE: ${{ github.event_name == 'pull_request' }}
+        run: |
+          Rscript scripts/hbbb_v2_scorecard.R --combine --parts "$RUNNER_TEMP/parts" --out "$RUNNER_TEMP/scorecard"
+          if [ "$SMOKE" = true ]; then
+            echo "> Short version for a pull request: only each cell's newest information date." >> "$GITHUB_STEP_SUMMARY"
+            echo >> "$GITHUB_STEP_SUMMARY"
+          fi
+          cat "$RUNNER_TEMP/scorecard/scorecard.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload the scorecard
+        uses: actions/upload-artifact@v7
+        with:
+          name: hbbb-scorecard
+          path: ${{ runner.temp }}/scorecard
+          retention-days: 90
+          overwrite: true
