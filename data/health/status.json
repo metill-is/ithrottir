@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T22:09:15Z",
+  "generated_at": "2026-12-21T20:49:19Z",
   "overall": "WARN",
   "n_fail": 0,
   "n_warn": 1,
@@ -8,14 +8,14 @@
       "check": "fit_freshness",
       "scope": "basketball_iceland male",
       "status": "OK",
-      "value": "1d old, current with results",
+      "value": "2d old, current with results",
       "threshold": "<= 2d"
     },
     {
       "check": "fit_freshness",
       "scope": "basketball_iceland female",
       "status": "OK",
-      "value": "1d old, current with results",
+      "value": "2d old, current with results",
       "threshold": "<= 2d"
     },
     {
@@ -176,28 +176,28 @@
       "check": "publish_freshness",
       "scope": "basketball_iceland male BD",
       "status": "OK",
-      "value": "1h old; 10 artefact(s)",
+      "value": "6h old; 10 artefact(s)",
       "threshold": "36h"
     },
     {
       "check": "publish_freshness",
       "scope": "basketball_iceland male 1D",
       "status": "OK",
-      "value": "1h old; 10 artefact(s)",
+      "value": "6h old; 10 artefact(s)",
       "threshold": "36h"
     },
     {
       "check": "publish_freshness",
       "scope": "basketball_iceland female BD",
       "status": "OK",
-      "value": "1h old; 10 artefact(s)",
+      "value": "6h old; 10 artefact(s)",
       "threshold": "36h"
     },
     {
       "check": "publish_freshness",
       "scope": "basketball_iceland female 1D",
       "status": "OK",
-      "value": "1h old; 10 artefact(s)",
+      "value": "6h old; 10 artefact(s)",
       "threshold": "36h"
     },
     {
@@ -386,7 +386,7 @@
       "check": "ih_tournament_freshness",
       "scope": "euro2026w",
       "status": "WARN",
-      "value": "253.5h old (generated 2026-12-10 08:40Z)",
+      "value": "276.1h old (generated 2026-12-10 08:40Z)",
       "threshold": "14h"
     },
     {
