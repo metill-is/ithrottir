@@ -97,3 +97,28 @@ test_that(".fit-completed.csv grows per target, so a run killed on cell 4 upload
   expect_lt(first_write, grep("run_fit_targets(", fit, fixed = TRUE)[1])
   expect_true(any(grepl("on_complete", fit, fixed = TRUE)))
 })
+
+test_that("the state store's directory walk lists what fs::dir_info() lists", {
+  skip_on_os("windows")
+  root <- withr::local_tempdir()
+  .r4_cell(root)
+  file.create(file.path(root, "latest", ".hidden"))
+  dir.create(file.path(root, ".stage.1", "empty"), recursive = TRUE)
+  outside <- withr::local_tempdir()
+  file.create(file.path(outside, "unrelated"))
+  file.symlink(outside, file.path(root, "link"))
+  file.symlink(file.path(root, "missing"), file.path(root, "dangling"))
+  key <- function(info) sort(paste(as.character(info$path), as.character(info$type)), method = "radix")
+  for (recurse in c(TRUE, FALSE)) {
+    expect_identical(
+      key(.state_dir_info(root, recurse = recurse)),
+      key(fs::dir_info(root, recurse = recurse, all = TRUE))
+    )
+  }
+  expect_identical(nrow(.state_dir_info(file.path(root, ".stage.1", "empty"))), 0L)
+})
+
+test_that("the state store does not walk directories with fs (fs 2.1.0 can crash R there)", {
+  src <- parse(test_path("..", "..", "R", "state-store.R"))
+  expect_false(any(c("dir_info", "dir_ls", "dir_map", "dir_walk") %in% all.names(src)))
+})
