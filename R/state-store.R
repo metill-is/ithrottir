@@ -149,6 +149,23 @@ state_partition_dir <- function(store, sport, country, sex, fit_date) {
   )
 }
 
+# Every entry under `dir`, hidden ones included, with its type; symlinks are
+# listed, never followed. Used instead of fs::dir_info(): fs 2.1.0 grows its
+# result list without protecting it from the garbage collector, so a directory
+# walk can crash R (.state_check_cache() lists the cache once per partition,
+# and that ended two scorecard runs on 2026-12-22). fs::file_info() does not
+# go through that list.
+.state_dir_info <- function(dir, recurse = FALSE) {
+  if (file.access(dir, 5L) != 0L) stop("Could not list ", dir, call. = FALSE)
+  paths <- list.files(dir, all.files = TRUE, full.names = TRUE, no.. = TRUE)
+  info <- fs::file_info(paths, fail = TRUE)[c("path", "type")]
+  if (!recurse) {
+    return(info)
+  }
+  dirs <- as.character(info$path[as.character(info$type) == "directory"])
+  do.call(rbind, c(list(info), lapply(dirs, .state_dir_info, recurse = TRUE)))
+}
+
 # Entries under `dir`, relative to it, without following symlinks. A symlink
 # or any entry that is neither a regular file nor a directory is an error, as
 # is a file whose real path leaves `root`. Hidden entries (and anything under
@@ -157,7 +174,7 @@ state_partition_dir <- function(store, sport, country, sex, fit_date) {
   if (!dir.exists(dir)) {
     return(character())
   }
-  info <- fs::dir_info(dir, recurse = TRUE, all = TRUE)
+  info <- .state_dir_info(dir, recurse = TRUE)
   rel <- as.character(fs::path_rel(info$path, dir))
   keep <- !grepl("(^|/)\\.", rel)
   info <- info[keep, ]
@@ -240,7 +257,7 @@ state_content_hash <- function(beliefs_root, rel_files) {
     sdir <- file.path(beliefs_root, store)
     if (fs::is_link(sdir)) stop("Refusing model state: ", store, "/ is a symlink", call. = FALSE)
     if (!dir.exists(sdir)) next
-    info <- fs::dir_info(sdir, recurse = TRUE, all = TRUE)
+    info <- .state_dir_info(sdir, recurse = TRUE)
     type <- as.character(info$type)
     rel <- as.character(fs::path_rel(info$path, sdir))
     odd <- !type %in% c("file", "directory")
@@ -685,7 +702,7 @@ state_select_scope <- function(resolved, scope, today = Sys.Date(), stores = .st
     return(invisible(cache))
   }
   if (!dir.exists(cache)) stop("Refusing model state: .state-cache is not a directory", call. = FALSE)
-  info <- fs::dir_info(cache, all = TRUE)
+  info <- .state_dir_info(cache)
   odd <- !as.character(info$type) %in% "file"
   if (any(odd)) {
     stop("Refusing model state: .state-cache/", basename(info$path[odd][[1]]), " is a ",
