@@ -1,21 +1,21 @@
 {
-  "generated_at": "2026-12-22T23:41:13Z",
+  "generated_at": "2026-12-23T18:41:12Z",
   "overall": "WARN",
   "n_fail": 0,
-  "n_warn": 4,
+  "n_warn": 6,
   "checks": [
     {
       "check": "fit_freshness",
       "scope": "basketball_iceland male",
       "status": "OK",
-      "value": "3d old, current with results",
+      "value": "4d old, current with results",
       "threshold": "<= 2d"
     },
     {
       "check": "fit_freshness",
       "scope": "basketball_iceland female",
       "status": "OK",
-      "value": "0d old, results pending fit",
+      "value": "1d old, current with results",
       "threshold": "<= 2d"
     },
     {
@@ -57,7 +57,7 @@
       "check": "rhat_drift",
       "scope": "basketball/iceland/female",
       "status": "OK",
-      "value": "1.008",
+      "value": "1.009",
       "threshold": "< 1.020"
     },
     {
@@ -134,70 +134,70 @@
       "check": "engine_reference",
       "scope": "football/iceland/male",
       "status": "WARN",
-      "value": "newest reference is 15 days old (2026-12-07: mean |p_INLA - p_NUTS| = 0.0030 over 528 fixtures (off-season pairings); NUTS 5 divergences, Rhat 1.015 (hyperparameters and states); INLA mode status 0)",
+      "value": "newest reference is 16 days old (2026-12-07: mean |p_INLA - p_NUTS| = 0.0030 over 528 fixtures (off-season pairings); NUTS 5 divergences, Rhat 1.015 (hyperparameters and states); INLA mode status 0)",
       "threshold": "<= 15 days old"
     },
     {
       "check": "engine_reference",
       "scope": "football/iceland/female",
       "status": "WARN",
-      "value": "newest reference is 15 days old (2026-12-07: mean |p_INLA - p_NUTS| = 0.0029 over 312 fixtures (off-season pairings); NUTS 0 divergences, Rhat 1.002 (hyperparameters and states); INLA mode status 0)",
+      "value": "newest reference is 16 days old (2026-12-07: mean |p_INLA - p_NUTS| = 0.0029 over 312 fixtures (off-season pairings); NUTS 0 divergences, Rhat 1.002 (hyperparameters and states); INLA mode status 0)",
       "threshold": "<= 15 days old"
     },
     {
       "check": "engine_reference",
       "scope": "handball/iceland/male",
       "status": "WARN",
-      "value": "newest reference is 15 days old (2026-12-07: mean |p_INLA - p_NUTS| = 0.0019 (result), 0.0038 (spread line), 0.0022 (total line); largest at one fixture 0.0087, 0.0094, 0.0068 over 25 fixtures (upcoming); NUTS 0 divergences, Rhat 1.003 (forecasts); INLA mode status 0)",
+      "value": "newest reference is 16 days old (2026-12-07: mean |p_INLA - p_NUTS| = 0.0019 (result), 0.0038 (spread line), 0.0022 (total line); largest at one fixture 0.0087, 0.0094, 0.0068 over 25 fixtures (upcoming); NUTS 0 divergences, Rhat 1.003 (forecasts); INLA mode status 0)",
       "threshold": "<= 15 days old"
     },
     {
       "check": "engine_reference",
       "scope": "handball/iceland/female",
       "status": "WARN",
-      "value": "newest reference is 15 days old (2026-12-07: mean |p_INLA - p_NUTS| = 0.0022 (result), 0.0043 (spread line), 0.0051 (total line); largest at one fixture 0.0102, 0.0123, 0.0157 over 18 fixtures (upcoming); NUTS 0 divergences, Rhat 1.002 (forecasts); INLA mode status 0)",
+      "value": "newest reference is 16 days old (2026-12-07: mean |p_INLA - p_NUTS| = 0.0022 (result), 0.0043 (spread line), 0.0051 (total line); largest at one fixture 0.0102, 0.0123, 0.0157 over 18 fixtures (upcoming); NUTS 0 divergences, Rhat 1.002 (forecasts); INLA mode status 0)",
       "threshold": "<= 15 days old"
     },
     {
       "check": "engine_reference",
       "scope": "basketball/iceland/male",
-      "status": "OK",
-      "value": "2026-12-07: mean |p_INLA - p_NUTS| = 0.0015 (result), 0.0028 (spread line), 0.0050 (total line); largest at one fixture 0.0074, 0.0079, 0.0134 over 24 fixtures (upcoming); NUTS 0 divergences, Rhat 1.005 (forecasts); INLA mode status 0",
-      "threshold": "mean: result <= 0.01, spread and total lines <= 0.025; one fixture: result <= 0.04, lines <= 0.075; NUTS divergences < 0.5%, Rhat <= 1.02; INLA mode found and gate passed"
+      "status": "WARN",
+      "value": "newest reference is 16 days old (2026-12-07: mean |p_INLA - p_NUTS| = 0.0015 (result), 0.0028 (spread line), 0.0050 (total line); largest at one fixture 0.0074, 0.0079, 0.0134 over 24 fixtures (upcoming); NUTS 0 divergences, Rhat 1.005 (forecasts); INLA mode status 0)",
+      "threshold": "<= 15 days old"
     },
     {
       "check": "engine_reference",
       "scope": "basketball/iceland/female",
-      "status": "OK",
-      "value": "2026-12-07: mean |p_INLA - p_NUTS| = 0.0019 (result), 0.0038 (spread line), 0.0021 (total line); largest at one fixture 0.0088, 0.0106, 0.0065 over 17 fixtures (upcoming); NUTS 0 divergences, Rhat 1.004 (forecasts); INLA mode status 0",
-      "threshold": "mean: result <= 0.01, spread and total lines <= 0.025; one fixture: result <= 0.04, lines <= 0.075; NUTS divergences < 0.5%, Rhat <= 1.02; INLA mode found and gate passed"
+      "status": "WARN",
+      "value": "newest reference is 16 days old (2026-12-07: mean |p_INLA - p_NUTS| = 0.0019 (result), 0.0038 (spread line), 0.0021 (total line); largest at one fixture 0.0088, 0.0106, 0.0065 over 17 fixtures (upcoming); NUTS 0 divergences, Rhat 1.004 (forecasts); INLA mode status 0)",
+      "threshold": "<= 15 days old"
     },
     {
       "check": "publish_freshness",
       "scope": "basketball_iceland male BD",
       "status": "OK",
-      "value": "10h old; 10 artefact(s)",
+      "value": "5h old; 10 artefact(s)",
       "threshold": "36h"
     },
     {
       "check": "publish_freshness",
       "scope": "basketball_iceland male 1D",
       "status": "OK",
-      "value": "10h old; 10 artefact(s)",
+      "value": "5h old; 10 artefact(s)",
       "threshold": "36h"
     },
     {
       "check": "publish_freshness",
       "scope": "basketball_iceland female BD",
       "status": "OK",
-      "value": "10h old; 10 artefact(s)",
+      "value": "5h old; 10 artefact(s)",
       "threshold": "36h"
     },
     {
       "check": "publish_freshness",
       "scope": "basketball_iceland female 1D",
       "status": "OK",
-      "value": "10h old; 10 artefact(s)",
+      "value": "5h old; 10 artefact(s)",
       "threshold": "36h"
     },
     {
