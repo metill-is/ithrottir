@@ -9,7 +9,10 @@
 # Usage:
 #   IH_DATA_DIR=... Rscript scripts/ih/run_tournament.R --tournament euro2026w \
 #     [--as-of 2026-12-03] [--n-sims 20000] [--draws 4000] [--seed 1] \
-#     [--h2h none|once|repeat] [--out data/publish]
+#     [--h2h none|once|repeat] [--out data/publish] [--allow-missing-results yes]
+# Stops before the fit when a match scheduled before the forecast's day has no
+# result in the table (ih_missing_results()); --allow-missing-results yes goes
+# on regardless, for a match that was called off.
 # --as-of D: the forecast knows every match up to and including D (the fit
 # trains on matches before D + 1, the simulation keeps the championship's
 # results from D) and is dated D (default: today in UTC). The date is the
@@ -29,10 +32,20 @@ n_sims <- as.integer(arg("n-sims", "20000"))
 n_draws <- as.integer(arg("draws", "4000"))
 seed <- as.integer(arg("seed", "1"))
 h2h <- arg("h2h", "none")
+allow_missing <- identical(arg("allow-missing-results", "no"), "yes")
 out_root <- arg("out", here::here("data", "publish"))
 
 spec <- ih_tournament_spec(id)
 matches <- ih_read_matches(spec$sex, forecast = spec)
+# Checked before the fit, which takes a minute or more.
+gone <- ih_missing_results(ih_tournament_results(matches[matches$match_date <= as_of, , drop = FALSE], spec), spec, as_of)
+if (length(gone)) {
+  msg <- c("The match table lacks results of matches already played.", stats::setNames(gone, rep("x", length(gone))))
+  if (!allow_missing) {
+    cli::cli_abort(c(msg, i = "Nothing published. If a match was called off, run again with {.code --allow-missing-results yes}."))
+  }
+  cli::cli_warn(msg)
+}
 t0 <- Sys.time()
 ff <- ih_forecast_fit(matches, spec, as_of, n_draws = n_draws, seed = seed)
 fit <- ff$fit

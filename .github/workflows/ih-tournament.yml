@@ -16,8 +16,10 @@ name: International Handball Forecast
 # (PLATFORM_DISPATCH_TOKEN: actions on metill-platform only). All four secrets
 # live in the environment ih-refresh, limited to the main branch, which the
 # job declares. Permissions are granted at job level, and every action is
-# pinned to a commit (its tag in the comment). ih_fit_check() is the publish
-# gate: a fit that fails it publishes nothing and fails the run.
+# pinned to a commit (its tag in the comment). Two publish gates, either of
+# which publishes nothing and fails the run: ih_missing_results(), a match
+# scheduled before the forecast's day has no result in the table, and
+# ih_fit_check(), the fit went wrong.
 #
 # Replay (input `replay`): a past championship (IH_REPLAYS, R/ih-replay.R)
 # is forecast day by day as if live (scripts/ih/replay_tournament.R), each

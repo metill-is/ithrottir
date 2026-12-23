@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-10T08:40:50Z",
+  "generated_at": "2026-12-21T23:20:40Z",
   "rounds": [
     {
       "code": "MR"
@@ -26,19 +26,19 @@
       "team": "Hungary",
       "team_is": "Ungverjaland",
       "round_name": "SF",
-      "probability": 0.064
+      "probability": 1
     },
     {
       "team": "Hungary",
       "team_is": "Ungverjaland",
       "round_name": "Final",
-      "probability": 0.0202
+      "probability": 0
     },
     {
       "team": "Hungary",
       "team_is": "Ungverjaland",
       "round_name": "Champion",
-      "probability": 0.004
+      "probability": 0
     },
     {
       "team": "Montenegro",
@@ -50,19 +50,19 @@
       "team": "Montenegro",
       "team_is": "Svartfjallaland",
       "round_name": "SF",
-      "probability": 0.0447
+      "probability": 0
     },
     {
       "team": "Montenegro",
       "team_is": "Svartfjallaland",
       "round_name": "Final",
-      "probability": 0.0074
+      "probability": 0
     },
     {
       "team": "Montenegro",
       "team_is": "Svartfjallaland",
       "round_name": "Champion",
-      "probability": 0.0008
+      "probability": 0
     },
     {
       "team": "Slovenia",
@@ -122,19 +122,19 @@
       "team": "Norway",
       "team_is": "Noregur",
       "round_name": "SF",
-      "probability": 0.9612
+      "probability": 1
     },
     {
       "team": "Norway",
       "team_is": "Noregur",
       "round_name": "Final",
-      "probability": 0.7418
+      "probability": 0
     },
     {
       "team": "Norway",
       "team_is": "Noregur",
       "round_name": "Champion",
-      "probability": 0.5252
+      "probability": 0
     },
     {
       "team": "Romania",
@@ -146,19 +146,19 @@
       "team": "Romania",
       "team_is": "Rúmenía",
       "round_name": "SF",
-      "probability": 0.0778
+      "probability": 0
     },
     {
       "team": "Romania",
       "team_is": "Rúmenía",
       "round_name": "Final",
-      "probability": 0.0163
+      "probability": 0
     },
     {
       "team": "Romania",
       "team_is": "Rúmenía",
       "round_name": "Champion",
-      "probability": 0.0019
+      "probability": 0
     },
     {
       "team": "Switzerland",
@@ -218,19 +218,19 @@
       "team": "Denmark",
       "team_is": "Danmörk",
       "round_name": "SF",
-      "probability": 0.8336
+      "probability": 0
     },
     {
       "team": "Denmark",
       "team_is": "Danmörk",
       "round_name": "Final",
-      "probability": 0.4882
+      "probability": 0
     },
     {
       "team": "Denmark",
       "team_is": "Danmörk",
       "round_name": "Champion",
-      "probability": 0.19
+      "probability": 0
     },
     {
       "team": "Spain",
@@ -242,19 +242,19 @@
       "team": "Spain",
       "team_is": "Spánn",
       "round_name": "SF",
-      "probability": 0.0186
+      "probability": 0
     },
     {
       "team": "Spain",
       "team_is": "Spánn",
       "round_name": "Final",
-      "probability": 0.0051
+      "probability": 0
     },
     {
       "team": "Spain",
       "team_is": "Spánn",
       "round_name": "Champion",
-      "probability": 0.0011
+      "probability": 0
     },
     {
       "team": "Turkey",
@@ -314,19 +314,19 @@
       "team": "Netherlands",
       "team_is": "Holland",
       "round_name": "SF",
-      "probability": 0.368
+      "probability": 0
     },
     {
       "team": "Netherlands",
       "team_is": "Holland",
       "round_name": "Final",
-      "probability": 0.0944
+      "probability": 0
     },
     {
       "team": "Netherlands",
       "team_is": "Holland",
       "round_name": "Champion",
-      "probability": 0.0263
+      "probability": 0
     },
     {
       "team": "Czech Republic",
@@ -386,7 +386,7 @@
       "team": "Croatia",
       "team_is": "Króatía",
       "round_name": "SF",
-      "probability": 0.001
+      "probability": 0
     },
     {
       "team": "Croatia",
@@ -410,19 +410,19 @@
       "team": "France",
       "team_is": "Frakkland",
       "round_name": "SF",
-      "probability": 0.7862
+      "probability": 1
     },
     {
       "team": "France",
       "team_is": "Frakkland",
       "round_name": "Final",
-      "probability": 0.3553
+      "probability": 1
     },
     {
       "team": "France",
       "team_is": "Frakkland",
       "round_name": "Champion",
-      "probability": 0.157
+      "probability": 1
     },
     {
       "team": "Poland",
@@ -434,13 +434,13 @@
       "team": "Poland",
       "team_is": "Pólland",
       "round_name": "SF",
-      "probability": 0.0091
+      "probability": 0
     },
     {
       "team": "Poland",
       "team_is": "Pólland",
       "round_name": "Final",
-      "probability": 0.0004
+      "probability": 0
     },
     {
       "team": "Poland",
@@ -506,19 +506,19 @@
       "team": "Sweden",
       "team_is": "Svíþjóð",
       "round_name": "SF",
-      "probability": 0.0945
+      "probability": 0
     },
     {
       "team": "Sweden",
       "team_is": "Svíþjóð",
       "round_name": "Final",
-      "probability": 0.0175
+      "probability": 0
     },
     {
       "team": "Sweden",
       "team_is": "Svíþjóð",
       "round_name": "Champion",
-      "probability": 0.0043
+      "probability": 0
     },
     {
       "team": "Germany",
@@ -530,19 +530,19 @@
       "team": "Germany",
       "team_is": "Þýskaland",
       "round_name": "SF",
-      "probability": 0.7411
+      "probability": 1
     },
     {
       "team": "Germany",
       "team_is": "Þýskaland",
       "round_name": "Final",
-      "probability": 0.2532
+      "probability": 1
     },
     {
       "team": "Germany",
       "team_is": "Þýskaland",
       "round_name": "Champion",
-      "probability": 0.0893
+      "probability": 0
     },
     {
       "team": "Slovakia",
@@ -595,54 +595,19 @@
   ],
   "summary": [
     {
-      "team": "Norway",
-      "team_is": "Noregur",
-      "p_champion": 0.5252
-    },
-    {
-      "team": "Denmark",
-      "team_is": "Danmörk",
-      "p_champion": 0.19
-    },
-    {
       "team": "France",
       "team_is": "Frakkland",
-      "p_champion": 0.157
-    },
-    {
-      "team": "Germany",
-      "team_is": "Þýskaland",
-      "p_champion": 0.0893
-    },
-    {
-      "team": "Netherlands",
-      "team_is": "Holland",
-      "p_champion": 0.0263
-    },
-    {
-      "team": "Sweden",
-      "team_is": "Svíþjóð",
-      "p_champion": 0.0043
+      "p_champion": 1
     },
     {
       "team": "Hungary",
       "team_is": "Ungverjaland",
-      "p_champion": 0.004
-    },
-    {
-      "team": "Romania",
-      "team_is": "Rúmenía",
-      "p_champion": 0.0019
-    },
-    {
-      "team": "Spain",
-      "team_is": "Spánn",
-      "p_champion": 0.0011
+      "p_champion": 0
     },
     {
       "team": "Montenegro",
       "team_is": "Svartfjallaland",
-      "p_champion": 0.0008
+      "p_champion": 0
     },
     {
       "team": "Slovenia",
@@ -652,6 +617,16 @@
     {
       "team": "Iceland",
       "team_is": "Ísland",
+      "p_champion": 0
+    },
+    {
+      "team": "Norway",
+      "team_is": "Noregur",
+      "p_champion": 0
+    },
+    {
+      "team": "Romania",
+      "team_is": "Rúmenía",
       "p_champion": 0
     },
     {
@@ -665,6 +640,16 @@
       "p_champion": 0
     },
     {
+      "team": "Denmark",
+      "team_is": "Danmörk",
+      "p_champion": 0
+    },
+    {
+      "team": "Spain",
+      "team_is": "Spánn",
+      "p_champion": 0
+    },
+    {
       "team": "Turkey",
       "team_is": "Tyrkland",
       "p_champion": 0
@@ -672,6 +657,11 @@
     {
       "team": "Greece",
       "team_is": "Grikkland",
+      "p_champion": 0
+    },
+    {
+      "team": "Netherlands",
+      "team_is": "Holland",
       "p_champion": 0
     },
     {
@@ -702,6 +692,16 @@
     {
       "team": "Ukraine",
       "team_is": "Úkraína",
+      "p_champion": 0
+    },
+    {
+      "team": "Sweden",
+      "team_is": "Svíþjóð",
+      "p_champion": 0
+    },
+    {
+      "team": "Germany",
+      "team_is": "Þýskaland",
       "p_champion": 0
     },
     {
