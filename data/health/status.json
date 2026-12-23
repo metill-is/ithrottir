@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T18:41:12Z",
+  "generated_at": "2026-12-23T23:41:15Z",
   "overall": "WARN",
   "n_fail": 0,
   "n_warn": 6,
@@ -176,28 +176,28 @@
       "check": "publish_freshness",
       "scope": "basketball_iceland male BD",
       "status": "OK",
-      "value": "5h old; 10 artefact(s)",
+      "value": "1h old; 10 artefact(s)",
       "threshold": "36h"
     },
     {
       "check": "publish_freshness",
       "scope": "basketball_iceland male 1D",
       "status": "OK",
-      "value": "5h old; 10 artefact(s)",
+      "value": "1h old; 10 artefact(s)",
       "threshold": "36h"
     },
     {
       "check": "publish_freshness",
       "scope": "basketball_iceland female BD",
       "status": "OK",
-      "value": "5h old; 10 artefact(s)",
+      "value": "1h old; 10 artefact(s)",
       "threshold": "36h"
     },
     {
       "check": "publish_freshness",
       "scope": "basketball_iceland female 1D",
       "status": "OK",
-      "value": "5h old; 10 artefact(s)",
+      "value": "1h old; 10 artefact(s)",
       "threshold": "36h"
     },
     {
