@@ -157,3 +157,43 @@ test_that("the two championships' specs read: every fixture names group teams", 
     expect_false(anyNA(spec$knockout$match_date))
   }
 })
+
+test_that("a match that should have been played but has no result is reported, by pair or by count", {
+  spec <- publish_fixture()$spec
+  row <- function(stage, date, h, a) {
+    data.frame(stage = stage, match_date = as.Date(date), home_team = h, away_team = a, stringsAsFactors = FALSE)
+  }
+  pre <- spec$prelim[order(spec$prelim$match_date), ]
+  # The table may list the two teams the other way round.
+  played <- row("preliminary", pre$match_date, pre$away_team, pre$home_team)
+  none <- played[0, ]
+
+  # Before the start and on the opening day nothing is due.
+  expect_length(ih_missing_results(none, spec, "2026-11-25"), 0L)
+  expect_length(ih_missing_results(none, spec, "2026-12-03"), 0L)
+  # The day after, the six opening matches are.
+  expect_match(ih_missing_results(none, spec, "2026-12-04"), "^preliminary: 6 of 6 played matches")
+  expect_length(ih_missing_results(played[played$match_date == "2026-12-03", ], spec, "2026-12-04"), 0L)
+  one_gone <- ih_missing_results(played[-1, ], spec, "2026-12-09")
+  expect_match(one_gone, "^preliminary: 1 of 36")
+  expect_match(one_gone, paste(sort(c(pre$home_team[1], pre$away_team[1])), collapse = " - "), fixed = TRUE)
+
+  # Main round and knockouts by count: the 24 main-round matches on 10 December.
+  main <- row("main", rep("2026-12-10", 24), "T01", "T02")
+  expect_match(ih_missing_results(rbind(played, main[-1, ]), spec, "2026-12-11"), "^main: 1 of 24")
+  expect_length(ih_missing_results(rbind(played, main), spec, "2026-12-11"), 0L)
+  semis <- row("knockout", rep("2026-12-18", 3), "T01", "T02")
+  expect_length(ih_missing_results(rbind(played, main, semis), spec, "2026-12-19"), 0L)
+  expect_match(ih_missing_results(rbind(played, main, semis), spec, "2026-12-21"), "^knockout: 2 of 5")
+})
+
+test_that("the forecast job checks for missing results before it fits, and stops on them", {
+  job <- readLines(here::here("scripts", "ih", "run_tournament.R"), warn = FALSE)
+  job <- sub("#.*$", "", job)
+  check <- grep("ih_missing_results(", job, fixed = TRUE)
+  expect_length(check, 1L)
+  expect_lt(check, grep("ih_forecast_fit(", job, fixed = TRUE))
+  expect_true(any(grepl("if (!allow_missing)", job, fixed = TRUE)))
+  # Nothing in the workflow may switch the check off.
+  expect_false(any(grepl("allow-missing", readLines(here::here(".github", "workflows", "ih-tournament.yml"), warn = FALSE))))
+})

@@ -375,6 +375,48 @@ ih_tournament_results <- function(matches, spec) {
   )]
 }
 
+#' Scheduled matches that should have been played but have no result
+#'
+#' Every fixture of the championship's own schedule dated before the
+#' forecast's day should be in the match table with a score. Without this
+#' check a table that has lost its results still fits, and the simulation
+#' plays the championship again from the start.
+#'
+#' A preliminary match is looked up by its two teams. The teams of a later
+#' match are not in the schedule, so those stages are compared by count.
+#' @param results [ih_tournament_results()] up to the forecast's day.
+#' @param spec [ih_tournament_spec()].
+#' @param as_of The forecast's day; its own matches may still be to come.
+#' @return Character vector describing what is missing, empty when nothing is.
+#' @noRd
+ih_missing_results <- function(results, spec, as_of) {
+  as_of <- as.Date(as_of)
+  before <- results[results$match_date < as_of, , drop = FALSE]
+  pair <- function(h, a) paste(pmin(h, a), pmax(h, a), sep = " - ")
+  # WHY every result, not only those before the day: the table may date a late
+  # match a day after the schedule does.
+  played <- results[results$stage == "preliminary", , drop = FALSE]
+  due <- spec$prelim[spec$prelim$match_date < as_of, , drop = FALSE]
+  gone <- setdiff(pair(due$home_team, due$away_team), pair(played$home_team, played$away_team))
+  out <- if (length(gone)) {
+    sprintf(
+      "preliminary: %d of %d played matches have no result (%s%s)", length(gone), nrow(due),
+      paste(utils::head(gone, 3L), collapse = ", "), if (length(gone) > 3L) ", ..." else ""
+    )
+  } else {
+    character()
+  }
+  dates <- list(main = spec$main_fixtures$match_date, knockout = spec$knockout$match_date)
+  for (stage in names(dates)) {
+    n_due <- sum(dates[[stage]] < as_of, na.rm = TRUE)
+    n_have <- sum(before$stage == stage)
+    if (n_have < n_due) {
+      out <- c(out, sprintf("%s: %d of %d played matches have no result", stage, n_due - n_have, n_due))
+    }
+  }
+  out
+}
+
 #' Put played results into simulated score matrices
 #'
 #' @param th,ta Team indices of the simulated pairings (n x m).

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "placeholder": false,
-  "generated_at": "2026-12-10T08:40:50Z",
-  "fit_date": "2026-12-10",
+  "generated_at": "2026-12-21T23:20:40Z",
+  "fit_date": "2026-12-21",
   "start_date": "2026-12-03",
   "end_date": "2026-12-20",
   "title": "Women's EHF EURO 2026",
@@ -14,16 +14,16 @@
   "focus_team": "Iceland",
   "focus_round": "MR",
   "champion_favourite": {
-    "team": "Norway",
-    "team_is": "Noregur",
-    "p_champion": 0.5252
+    "team": "France",
+    "team_is": "Frakkland",
+    "p_champion": 1
   },
   "model": {
     "engine": "inla",
     "model_version": "ih-v2.0",
-    "n_train": 4091,
-    "hfa": 1.158,
-    "sigma_margin": 5.298,
+    "n_train": 4201,
+    "hfa": 1.177,
+    "sigma_margin": 5.295,
     "h2h_reapply": "none"
   }
 }
